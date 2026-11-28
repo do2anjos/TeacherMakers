@@ -24,11 +24,11 @@ describe('catálogo pedagógico das conquistas (PB-07)', () => {
     }
   });
 
-  test('Primeiro Circuito é concedido pela prática de Eletrônica do conteúdo real', () => {
+  test('Primeiro Circuito é concedido pela prática de circuito do conteúdo real', () => {
     const badge = ACHIEVEMENT_CATALOG.find((item) => item.codigo === 'primeiro-circuito');
-    const eletronica = titulosReais.find((titulo) => normalizeTitle(titulo).includes('eletronica'));
-    expect(eletronica).toBeDefined();
-    expect(isSatisfiedBy(badge, [eletronica])).toBe(true);
+    const circuito = titulosReais.find((titulo) => normalizeTitle(titulo).includes('circuit'));
+    expect(circuito).toBeDefined();
+    expect(isSatisfiedBy(badge, [circuito])).toBe(true);
   });
 
   test('Pensador Computacional exige os quatro pilares, não apenas um', () => {

@@ -27,7 +27,6 @@ Thumbs.db
 Back/uploads/
 Back/logs/
 *.log
-db_dump.json
 
 # Test coverage
 coverage/

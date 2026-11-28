@@ -1,0 +1,1757 @@
+{
+  "modulos": [
+    {
+      "id": 0,
+      "titulo": "Introdução",
+      "descricao": "Boas-vindas à plataforma TeacherMakers, percurso formativo e como aplicar metodologias ativas.",
+      "cor": "#4f46e5",
+      "ordem": 0
+    },
+    {
+      "id": 1,
+      "titulo": "Pensamento Computacional",
+      "descricao": "Os quatro pilares fundamentais: Decomposição, Reconhecimento de Padrões, Abstração e Algoritmos.",
+      "cor": "#2eaa6f",
+      "ordem": 1
+    },
+    {
+      "id": 2,
+      "titulo": "Cultura Maker",
+      "descricao": "O poder do Faça Você Mesmo (DIY): Imaginar, Planejar, Criar, Testar, Melhorar e Compartilhar.",
+      "cor": "#4f6ef7",
+      "ordem": 2
+    },
+    {
+      "id": 3,
+      "titulo": "Robótica Educacional",
+      "descricao": "Circuitos elétricos simples, automação acessível e projetos de robótica criativa com sucata.",
+      "cor": "#ea580c",
+      "ordem": 3
+    }
+  ],
+  "opcoes": [
+    {
+      "id": 219,
+      "questoes_id": 61,
+      "texto": "Introdução seguida pelos módulos de Pensamento Computacional, Cultura Maker e Robótica Educacional.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 220,
+      "questoes_id": 61,
+      "texto": "Apenas aulas teóricas de programação em computadores de alta performance.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 221,
+      "questoes_id": 61,
+      "texto": "Módulos isolados sem conexão entre metodologias ativas e tecnologia.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 222,
+      "questoes_id": 61,
+      "texto": "Um curso exclusivamente voltado para aquisição de kits comerciais proprietários.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 223,
+      "questoes_id": 62,
+      "texto": "Integrando teoria objetiva, fixação por quizzes e práticas comprovadas com fotos e diário de bordo.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 224,
+      "questoes_id": 62,
+      "texto": "Exigindo provas escritas presenciais com reprovação imediata.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 225,
+      "questoes_id": 62,
+      "texto": "Disponibilizando apenas apostilas em PDF sem suporte a atividades manuais.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 226,
+      "questoes_id": 62,
+      "texto": "Substituindo o papel do educador por inteligência artificial autônoma.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 227,
+      "questoes_id": 63,
+      "texto": "Concluir 100% dos módulos curriculares e homologar as evidências práticas exigidas.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 228,
+      "questoes_id": 63,
+      "texto": "Apenas assistir aos vídeos sem responder a nenhum questionário.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 229,
+      "questoes_id": 63,
+      "texto": "Pagar uma taxa administrativa adicional de emissão.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 230,
+      "questoes_id": 63,
+      "texto": "Comprar equipamentos importados para a escola.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 231,
+      "questoes_id": 64,
+      "texto": "Dividir um problema complexo em partes menores, isoladas e mais fáceis de resolver.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 232,
+      "questoes_id": 64,
+      "texto": "Escrever um código de computador sem planejar a estrutura prévia.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 233,
+      "questoes_id": 64,
+      "texto": "Descartar partes do problema para reduzi-lo a uma resposta genérica.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 234,
+      "questoes_id": 64,
+      "texto": "Aumentar a complexidade da tarefa para testar a resiliência do aluno.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 235,
+      "questoes_id": 65,
+      "texto": "Permite testar e consertar subsistemas de forma independente antes da montagem final.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 236,
+      "questoes_id": 65,
+      "texto": "Torna o projeto mais caro e demorado para os estudantes.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 237,
+      "questoes_id": 65,
+      "texto": "Obriga o uso de ferramentas digitais avançadas como impressoras 3D.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 238,
+      "questoes_id": 65,
+      "texto": "Evita que os alunos trabalhem em equipe de forma colaborativa.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 239,
+      "questoes_id": 66,
+      "texto": "Separar o projeto em áreas: iluminação, vias de trânsito, prédios e usina de energia.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 240,
+      "questoes_id": 66,
+      "texto": "Pintar todos os prédios da mesma cor para economizar tinta.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 241,
+      "questoes_id": 66,
+      "texto": "Montar toda a estrutura em um único bloco rígido sem partes móveis.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 242,
+      "questoes_id": 66,
+      "texto": "Escolher o nome da cidade antes de saber seus objetivos.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 243,
+      "questoes_id": 67,
+      "texto": "Identificar semelhanças, regularidades e tendências para reutilizar soluções eficientes.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 244,
+      "questoes_id": 67,
+      "texto": "Decorar fórmulas matemáticas sem compreender sua aplicação.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 245,
+      "questoes_id": 67,
+      "texto": "Ignorar o histórico de erros cometidos em tentativas anteriores.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 246,
+      "questoes_id": 67,
+      "texto": "Fazer cada tarefa de uma forma totalmente diferente sem nenhum método.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 247,
+      "questoes_id": 68,
+      "texto": "Perceber a estrutura repetitiva em rimas poéticas ou compassos musicais.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 248,
+      "questoes_id": 68,
+      "texto": "Esquecer os materiais escolares no armário da sala.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 249,
+      "questoes_id": 68,
+      "texto": "Chegar em horários aleatórios a cada dia da semana.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 250,
+      "questoes_id": 68,
+      "texto": "Usar uma cor de caneta diferente para cada letra escrita.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 251,
+      "questoes_id": 69,
+      "texto": "Permite reutilizar o mesmo princípio de fixação de eixos e rodas em diferentes modelos.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 252,
+      "questoes_id": 69,
+      "texto": "Garante que o robô nunca precise de manutenção mecânica.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 253,
+      "questoes_id": 69,
+      "texto": "Exige que cada peça seja comprada pronta de fornecedores caros.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 254,
+      "questoes_id": 69,
+      "texto": "Elimina a necessidade de colocar baterias ou pilhas nos circuitos.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 255,
+      "questoes_id": 70,
+      "texto": "Focar nos elementos cruciais e filtrar características irrelevantes ou secundárias.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 256,
+      "questoes_id": 70,
+      "texto": "Preocupar-se intensamente com o acabamento antes da funcionalidade.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 257,
+      "questoes_id": 70,
+      "texto": "Trabalhar apenas com ideias abstratas sem jamais colocar a mão na massa.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 258,
+      "questoes_id": 70,
+      "texto": "Copiar um projeto alheio sem entender como ele opera por dentro.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 259,
+      "questoes_id": 71,
+      "texto": "Simplifica a topografia geográfica para destacar com precisão as estações e conexões.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 260,
+      "questoes_id": 71,
+      "texto": "Desenha em escala perfeita todas as árvores e edifícios da superfície.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 261,
+      "questoes_id": 71,
+      "texto": "Contém todas as informações geológicas do subsolo da cidade.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 262,
+      "questoes_id": 71,
+      "texto": "É impresso em papel preto e branco sem linhas coloridas.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 263,
+      "questoes_id": 72,
+      "texto": "Ao validar primeiro o circuito elétrico e a locomoção antes de decorar o boneco.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 264,
+      "questoes_id": 72,
+      "texto": "Ao desenhar os olhos do robô antes de saber se o motor funciona.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 265,
+      "questoes_id": 72,
+      "texto": "Ao gastar todo o tempo escolhendo adesivos brilhantes.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 266,
+      "questoes_id": 72,
+      "texto": "Ao desistir do projeto porque não encontrou o copo plástico da cor desejada.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 267,
+      "questoes_id": 73,
+      "texto": "Uma sequência finita, ordenada e não ambígua de instruções para solucionar um problema.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 268,
+      "questoes_id": 73,
+      "texto": "Um software misterioso que apenas programadores profissionais conseguem ler.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 269,
+      "questoes_id": 73,
+      "texto": "Um conjunto aleatório de palpites sem ordem de execução obrigatória.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 270,
+      "questoes_id": 73,
+      "texto": "Uma fórmula matemática complexa que necessita de supercomputadores.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 271,
+      "questoes_id": 74,
+      "texto": "Com dinâmicas de comandos corporais, receitas culinárias e roteiros passo a passo.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 272,
+      "questoes_id": 74,
+      "texto": "Obrigatoriamente através de telas de celulares e tablets de última geração.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 273,
+      "questoes_id": 74,
+      "texto": "Proibindo qualquer interação física entre os estudantes na sala.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 274,
+      "questoes_id": 74,
+      "texto": "Exigindo a memorização de códigos binários de zeros e uns.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 275,
+      "questoes_id": 75,
+      "texto": "Finitude, clareza lógica (não ambiguidade) e ordenação sequencial.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 276,
+      "questoes_id": 75,
+      "texto": "Infinitude, imprevisibilidade e complexidade técnica elevada.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 277,
+      "questoes_id": 75,
+      "texto": "Dependência de internet rápida, linguagem inglesa e custo alto.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 278,
+      "questoes_id": 75,
+      "texto": "Falta de precisão, improviso constante e ausência de regras.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 279,
+      "questoes_id": 76,
+      "texto": "O protagonismo do 'Faça Você Mesmo', transformando pessoas de consumidoras em criadoras.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 280,
+      "questoes_id": 76,
+      "texto": "A compra contínua de produtos eletrônicos importados para montagem.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 281,
+      "questoes_id": 76,
+      "texto": "A terceirização completa de serviços para técnicos especializados.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 282,
+      "questoes_id": 76,
+      "texto": "A proibição de compartilhar ideias para proteger segredos comerciais.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 283,
+      "questoes_id": 77,
+      "texto": "Estimula a criatividade, alinha o projeto a problemas reais e desperta o interesse do aluno.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 284,
+      "questoes_id": 77,
+      "texto": "Garante que o aluno termine a montagem em menos de 5 minutos.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 285,
+      "questoes_id": 77,
+      "texto": "Evita que os alunos precisem pensar em soluções originais.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 286,
+      "questoes_id": 77,
+      "texto": "Serve apenas para preencher o tempo inicial da aula expositiva.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 287,
+      "questoes_id": 78,
+      "texto": "Desenvolvendo autonomia, pensamento crítico, curiosidade científica e colaboração ativa.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 288,
+      "questoes_id": 78,
+      "texto": "Restringindo o currículo apenas ao treino para exames padronizados.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 289,
+      "questoes_id": 78,
+      "texto": "Eliminando as disciplinas de artes e humanidades da grade curricular.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 290,
+      "questoes_id": 78,
+      "texto": "Exigindo que cada aluno construa um robô industrial idêntico.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 291,
+      "questoes_id": 79,
+      "texto": "Ajuda a selecionar materiais adequados, dimensionar o tempo e antecipar desafios mecânicos.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 292,
+      "questoes_id": 79,
+      "texto": "Impede qualquer mudança criativa durante a execução do projeto.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 293,
+      "questoes_id": 79,
+      "texto": "Elimina totalmente a chance de qualquer erro no futuro.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 294,
+      "questoes_id": 79,
+      "texto": "Serve para burocratizar o processo e cansar os estudantes.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 295,
+      "questoes_id": 80,
+      "texto": "O aprendizado construído na reflexão e tentativas supera o valor estético do objeto pronto.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 296,
+      "questoes_id": 80,
+      "texto": "Se o protótipo não ficar perfeito como uma peça de fábrica, o aluno reprova.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 297,
+      "questoes_id": 80,
+      "texto": "Não importa se o aluno aprendeu nada, desde que o robô seja bonito para a foto.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 298,
+      "questoes_id": 80,
+      "texto": "Os protótipos devem ser descartados antes do teste de funcionamento.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 299,
+      "questoes_id": 81,
+      "texto": "Democratiza o acesso, reduz o medo do erro e estimula a consciência ecológica sustentável.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 300,
+      "questoes_id": 81,
+      "texto": "Deixa os projetos frágeis e inutilizáveis para qualquer demonstração.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 301,
+      "questoes_id": 81,
+      "texto": "Demonstra que a escola não valoriza a ciência contemporânea.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 302,
+      "questoes_id": 81,
+      "texto": "Aumenta os custos com reciclagem e logística reversa.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 303,
+      "questoes_id": 82,
+      "texto": "Como um dado valioso do processo de depuração e oportunidade real de aprendizagem.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 304,
+      "questoes_id": 82,
+      "texto": "Como evidência de incompetência e motivo de advertência ao cursista.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 305,
+      "questoes_id": 82,
+      "texto": "Como algo que deve ser ocultado dos colegas e professores.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 306,
+      "questoes_id": 82,
+      "texto": "Como uma perda irreversível de tempo que anula a nota do projeto.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 307,
+      "questoes_id": 83,
+      "texto": "Fazer perguntas investigativas provocadoras que levem o aluno a identificar a causa.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 308,
+      "questoes_id": 83,
+      "texto": "Assumir as ferramentas e consertar o projeto pelo aluno imediatamente.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 309,
+      "questoes_id": 83,
+      "texto": "Descartar o material no lixo e mandar o estudante para a biblioteca.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 310,
+      "questoes_id": 83,
+      "texto": "Ignorar a falha e aprovar o projeto mesmo sem funcionar.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 311,
+      "questoes_id": 84,
+      "texto": "Resiliência socioemocional, autogestão e mentalidade de crescimento (growth mindset).",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 312,
+      "questoes_id": 84,
+      "texto": "Dependência excessiva da autorização do professor para cada passo.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 313,
+      "questoes_id": 84,
+      "texto": "Competitividade tóxica e agressividade entre os grupos escolares.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 314,
+      "questoes_id": 84,
+      "texto": "Aversão à prática e preferência por aulas estritamente teóricas.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 315,
+      "questoes_id": 85,
+      "texto": "Permite a metacognição, documentando aprendizados, desafios superados e sentimentos.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 316,
+      "questoes_id": 85,
+      "texto": "Serve unicamente para comprovar frequência burocrática em listas de chamada.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 317,
+      "questoes_id": 85,
+      "texto": "É um texto decorativo que ninguém lê nem avalia na plataforma.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 318,
+      "questoes_id": 85,
+      "texto": "Obriga o aluno a escrever redações acadêmicas formais sem conexão com a prática.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 319,
+      "questoes_id": 86,
+      "texto": "Disponibilizar projetos, esquemas e roteiros para que outros possam replicar e aprimorar.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 320,
+      "questoes_id": 86,
+      "texto": "Cobrar mensalidades de outras escolas para ensinar a fazer dobraduras.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 321,
+      "questoes_id": 86,
+      "texto": "Proteger ideias com patentes caras e processos judiciais.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 322,
+      "questoes_id": 86,
+      "texto": "Trancar os materiais dos alunos no cofre para evitar plágio.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 323,
+      "questoes_id": 87,
+      "texto": "Estimula a empatia, a comunicação oral e a valorização das habilidades diversas dos colegas.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 324,
+      "questoes_id": 87,
+      "texto": "Gera comparações humilhantes entre os alunos que terminaram primeiro.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 325,
+      "questoes_id": 87,
+      "texto": "Faz com que os professores percam a autoridade na sala de aula.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 326,
+      "questoes_id": 87,
+      "texto": "Causa desorganização completa impossibilitando a avaliação justa.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 327,
+      "questoes_id": 88,
+      "texto": "Atua como uma ferramenta concreta para materializar ideias, unindo computação, design e ciência.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 328,
+      "questoes_id": 88,
+      "texto": "Limita o aprendizado apenas ao conserto de computadores estragados.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 329,
+      "questoes_id": 88,
+      "texto": "Substitui todas as matérias tradicionais por robôs inteligentes autônomos.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 330,
+      "questoes_id": 88,
+      "texto": "Exige que toda a escola possua kits importados de alto custo para funcionar.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 331,
+      "questoes_id": 89,
+      "texto": "Permite que qualquer escola pública participe com baixo orçamento e criatividade plena.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 332,
+      "questoes_id": 89,
+      "texto": "Elimina a necessidade de professores dedicados na sala.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 333,
+      "questoes_id": 89,
+      "texto": "Restringe a participação apenas a alunos com notas altas em matemática.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 334,
+      "questoes_id": 89,
+      "texto": "Impede o uso de materiais recicláveis em prol de plásticos caros.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 335,
+      "questoes_id": 90,
+      "texto": "Cultura Digital aliada a Pensamento Científico, Crítico e Criativo.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 336,
+      "questoes_id": 90,
+      "texto": "Apenas caligrafia manual e memorização de datas cívicas.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 337,
+      "questoes_id": 90,
+      "texto": "Desenho técnico geométrico restrito a pranchetas manuais.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 338,
+      "questoes_id": 90,
+      "texto": "Uso passivo de redes sociais para entretenimento sem foco educacional.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 339,
+      "questoes_id": 91,
+      "texto": "Uma fonte de tensão contínua e um circuito fechado contínuo entre polo positivo e negativo.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 340,
+      "questoes_id": 91,
+      "texto": "Um fio elétrico desencapado deixado no ar sem conexão com bateria.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 341,
+      "questoes_id": 91,
+      "texto": "Um microprocessador de computador conectado via internet Wi-Fi.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 342,
+      "questoes_id": 91,
+      "texto": "Uma tomada de alta tensão de 220V sem proteção ou resistor.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 343,
+      "questoes_id": 92,
+      "texto": "A perna mais longa (ânodo) conecta-se ao positivo (+) e a mais curta (cátodo) ao negativo (-).",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 344,
+      "questoes_id": 92,
+      "texto": "Tanto faz o lado, o LED acende em qualquer posição sem polaridade definida.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 345,
+      "questoes_id": 92,
+      "texto": "As duas pernas devem tocar juntas no polo negativo da bateria.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 346,
+      "questoes_id": 92,
+      "texto": "O LED só funciona se for ligado diretamente à tomada residencial de parede.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 347,
+      "questoes_id": 93,
+      "texto": "Mecanicamente abre ou fecha o caminho condutor da corrente elétrica sob comando.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 348,
+      "questoes_id": 93,
+      "texto": "Multiplica a voltagem da pilha por cem vezes instantaneamente.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 349,
+      "questoes_id": 93,
+      "texto": "Transforma a corrente contínua da bateria em corrente alternada de rádio.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 350,
+      "questoes_id": 93,
+      "texto": "Gera energia infinita sem consumir a carga química da pilha.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 351,
+      "questoes_id": 94,
+      "texto": "A vibração gerada por uma massa excêntrica (desbalanceada) acoplada ao eixo do motor DC.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 352,
+      "questoes_id": 94,
+      "texto": "Comandos de inteligência artificial enviados por satélite em tempo real.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 353,
+      "questoes_id": 94,
+      "texto": "Um conjunto de esteiras de borracha conectadas a esteiras hidráulicas.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 354,
+      "questoes_id": 94,
+      "texto": "A tinta das canetinhas que evapora e empurra o copo para frente.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 355,
+      "questoes_id": 95,
+      "texto": "Copos plásticos, papelão ondulado, tampinhas de garrafa PET e palitos de picolé.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 356,
+      "questoes_id": 95,
+      "texto": "Chapas de aço pesadas e blocos maciços de concreto de construção civil.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 357,
+      "questoes_id": 95,
+      "texto": "Garrafas de vidro quebradas e latas de alumínio enferrujadas com rebarbas cortantes.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 358,
+      "questoes_id": 95,
+      "texto": "Componentes proprietários lacrados que não podem ser perfurados com tesoura.",
+      "correta": 0,
+      "ordem": 4
+    },
+    {
+      "id": 359,
+      "questoes_id": 96,
+      "texto": "Conectar física (força, atrito e eletricidade), artes (design) e consciência ambiental.",
+      "correta": 1,
+      "ordem": 1
+    },
+    {
+      "id": 360,
+      "questoes_id": 96,
+      "texto": "Substituir a aula de ciências por brincadeiras livres sem mediação de conceitos.",
+      "correta": 0,
+      "ordem": 2
+    },
+    {
+      "id": 361,
+      "questoes_id": 96,
+      "texto": "Ensinar montagem de aparelhos de ar condicionado residencial.",
+      "correta": 0,
+      "ordem": 3
+    },
+    {
+      "id": 362,
+      "questoes_id": 96,
+      "texto": "Treinar os alunos para trabalhar em linhas de produção fabril repetitiva.",
+      "correta": 0,
+      "ordem": 4
+    }
+  ],
+  "praticas": [
+    {
+      "id": 1,
+      "modulo_id": 1,
+      "aula_id": 1,
+      "tipo": "regular",
+      "titulo": "Prática de Decomposição: O Desafio dos Subsistemas",
+      "subtitulo": "Planejamento e fragmentação de desafios escolares complexos",
+      "icone": "puzzle"
+    },
+    {
+      "id": 2,
+      "modulo_id": 1,
+      "aula_id": 2,
+      "tipo": "regular",
+      "titulo": "Prática de Reconhecimento de Padrões: Caça às Regularidades",
+      "subtitulo": "Identificação de semelhanças e tendências no ambiente escolar",
+      "icone": "search"
+    },
+    {
+      "id": 3,
+      "modulo_id": 1,
+      "aula_id": 3,
+      "tipo": "regular",
+      "titulo": "Prática de Abstração: Mapa e Modelo Conceitual",
+      "subtitulo": "Filtrando o essencial e simplificando representações",
+      "icone": "layers"
+    },
+    {
+      "id": 4,
+      "modulo_id": 1,
+      "aula_id": 4,
+      "tipo": "regular",
+      "titulo": "Prática de Algoritmos: O Robô Humano Desplugado",
+      "subtitulo": "Programando sequências lógicas passo a passo sem computador",
+      "icone": "terminal"
+    },
+    {
+      "id": 5,
+      "modulo_id": 2,
+      "aula_id": 5,
+      "tipo": "regular",
+      "titulo": "Prática Maker: Imaginar e Idealizar",
+      "subtitulo": "Brainstorming pedagógico e tempestade de ideias criativas",
+      "icone": "lightbulb"
+    },
+    {
+      "id": 6,
+      "modulo_id": 2,
+      "aula_id": 6,
+      "tipo": "regular",
+      "titulo": "Prática Maker: Planejar e Prototipar",
+      "subtitulo": "Esboço visual, lista de materiais e primeiros protótipos",
+      "icone": "tool"
+    },
+    {
+      "id": 7,
+      "modulo_id": 2,
+      "aula_id": 7,
+      "tipo": "integradora",
+      "titulo": "Projeto com Sucata: Prototipagem Maker Concluída",
+      "subtitulo": "Materialização de brinquedo ou dispositivo com material reciclável",
+      "icone": "trash-2"
+    },
+    {
+      "id": 8,
+      "modulo_id": 3,
+      "aula_id": 10,
+      "tipo": "regular",
+      "titulo": "Robótica Simples: Circuito Básico com LED",
+      "subtitulo": "Montagem de circuito elétrico seguro com pilha moeda e chave caseira",
+      "icone": "zap"
+    },
+    {
+      "id": 9,
+      "modulo_id": 3,
+      "aula_id": 11,
+      "tipo": "integradora",
+      "titulo": "Robô Desenhador com Sucata (DoodleBot)",
+      "subtitulo": "Robô autônomo com copo, canetinhas e micromotor vibratório",
+      "icone": "cpu"
+    }
+  ],
+  "etapas_pratica": [
+    {
+      "id": 24,
+      "pratica_id": 1,
+      "titulo": "Mapeamento do Problema",
+      "texto_instrucao": "Escolha um problema real da escola ou da comunidade (ex: desperdício na merenda ou organização de feira cultural) e liste as grandes áreas de atuação.",
+      "instrucao_professor": "Oriente os estudantes a identificarem ao menos 3 subsistemas que compõem o desafio macro.",
+      "ordem": 1
+    },
+    {
+      "id": 25,
+      "pratica_id": 1,
+      "titulo": "Divisão em Partes Menores",
+      "texto_instrucao": "Divida a turma em grupos, onde cada grupo se responsabiliza por detalhar e resolver uma das partes isoladas do problema.",
+      "instrucao_professor": "Incentive a mediação colaborativa para que os grupos percebam a conexão entre as partes decompostas.",
+      "ordem": 2
+    },
+    {
+      "id": 26,
+      "pratica_id": 1,
+      "titulo": "Registro e Compartilhamento",
+      "texto_instrucao": "Fotografe o mapa conceitual elaborado e elabore o registro reflexivo no Diário de Bordo com no mínimo 100 caracteres.",
+      "instrucao_professor": "Exija o preenchimento criterioso do Diário de Bordo destacando a facilidade encontrada após a decomposição.",
+      "ordem": 3
+    },
+    {
+      "id": 27,
+      "pratica_id": 2,
+      "titulo": "Observação Ativa",
+      "texto_instrucao": "Conduza os alunos em uma caminhada investigativa pela escola observando padrões arquitetônicos, horários ou comportamentais.",
+      "instrucao_professor": "Estimule a anotação de ao menos 3 repetições evidentes na rotina pedagógica.",
+      "ordem": 1
+    },
+    {
+      "id": 28,
+      "pratica_id": 2,
+      "titulo": "Catalogação e Síntese",
+      "texto_instrucao": "Crie uma tabela comparativa com os padrões detectados e como eles podem ser aproveitados para otimizar processos.",
+      "instrucao_professor": "Demonstre como o reconhecimento de padrões poupa trabalho na criação de novos roteiros de aula.",
+      "ordem": 2
+    },
+    {
+      "id": 29,
+      "pratica_id": 2,
+      "titulo": "Evidência Prática",
+      "texto_instrucao": "Envie a foto da tabela de padrões preenchida e registre no Diário de Bordo o impacto da atividade na turma.",
+      "instrucao_professor": "Garanta o relato detalhado no Diário de Bordo.",
+      "ordem": 3
+    },
+    {
+      "id": 30,
+      "pratica_id": 3,
+      "titulo": "Definição do Objeto",
+      "texto_instrucao": "Selecione um conceito curricular complexo (ex: ciclo da água, sistema solar ou circulação sanguínea).",
+      "instrucao_professor": "Converse com os alunos sobre o que é verdadeiramente essencial para compreender o fenômeno.",
+      "ordem": 1
+    },
+    {
+      "id": 31,
+      "pratica_id": 3,
+      "titulo": "Criação do Modelo Abstrato",
+      "texto_instrucao": "Construa um diagrama, mapa mental simplificado ou modelo visual utilizando apenas formas geométricas e setas.",
+      "instrucao_professor": "Desencoraje detalhes decorativos neste momento, focando estritamente na clareza conceitual.",
+      "ordem": 2
+    },
+    {
+      "id": 32,
+      "pratica_id": 3,
+      "titulo": "Finalização e Diário",
+      "texto_instrucao": "Fotografe o esquema e relate no Diário de Bordo como a abstração ajudou a esclarecer a dúvida dos alunos.",
+      "instrucao_professor": "Confira a síntese reflexiva.",
+      "ordem": 3
+    },
+    {
+      "id": 33,
+      "pratica_id": 4,
+      "titulo": "Desenho do Labirinto",
+      "texto_instrucao": "Trace um circuito simples no chão com fita crepe ou giz, com ponto de partida, obstáculos e chegada.",
+      "instrucao_professor": "Defina os comandos válidos permitidos: AVANÇAR, GIRAR 90° DIREITA, GIRAR 90° ESQUERDA.",
+      "ordem": 1
+    },
+    {
+      "id": 34,
+      "pratica_id": 4,
+      "titulo": "Escrita do Algoritmo e Execução",
+      "texto_instrucao": "Os alunos escrevem a sequência de comandos em cartões de papel e testam guiando um colega de olhos vendados.",
+      "instrucao_professor": "Ao encontrar um erro (colisão), promova a depuração (debugging) corrigindo o cartão de comando específico.",
+      "ordem": 2
+    },
+    {
+      "id": 35,
+      "pratica_id": 4,
+      "titulo": "Submissão de Evidência",
+      "texto_instrucao": "Fotografe a trilha com os alunos em ação e descreva no Diário de Bordo os aprendizados sobre precisão lógica.",
+      "instrucao_professor": "Mínimo de 100 caracteres obrigatórios.",
+      "ordem": 3
+    },
+    {
+      "id": 36,
+      "pratica_id": 5,
+      "titulo": "Roda de Ideias (Brainstorming)",
+      "texto_instrucao": "Apresente uma pergunta desafiadora aos alunos e registre todas as ideias em papéis autoadesivos sem censura ou julgamento prévio.",
+      "instrucao_professor": "Garanta um ambiente seguro e acolhedor onde todas as vozes sejam ouvidas.",
+      "ordem": 1
+    },
+    {
+      "id": 37,
+      "pratica_id": 5,
+      "titulo": "Agrupamento e Escolha da Ideia",
+      "texto_instrucao": "Agrupe as ideias semelhantes por afinidade e selecione por votação a proposta mais viável e inspiradora.",
+      "instrucao_professor": "Estimule critérios de sustentabilidade e uso de materiais recicláveis acessíveis.",
+      "ordem": 2
+    },
+    {
+      "id": 38,
+      "pratica_id": 5,
+      "titulo": "Envio de Evidência",
+      "texto_instrucao": "Fotografe o mural de ideias selecionadas e relate a dinâmica no Diário de Bordo.",
+      "instrucao_professor": "Verifique se o relato reflete o engajamento dos estudantes.",
+      "ordem": 3
+    },
+    {
+      "id": 39,
+      "pratica_id": 6,
+      "titulo": "Esboço no Papel (Blueprint)",
+      "texto_instrucao": "Desenhe um croqui ou esquema técnico da ideia contendo medidas aproximadas e indicação das peças.",
+      "instrucao_professor": "Ajude os alunos a pensarem na escala e na fixação das partes com cola ou fita adesiva.",
+      "ordem": 1
+    },
+    {
+      "id": 40,
+      "pratica_id": 6,
+      "titulo": "Coleta de Materiais de Baixo Custo",
+      "texto_instrucao": "Reúna papelão, caixas de leite, tampinhas, elásticos e tesouras de ponta redonda para a montagem.",
+      "instrucao_professor": "Reforce o uso seguro das ferramentas escolares.",
+      "ordem": 2
+    },
+    {
+      "id": 41,
+      "pratica_id": 6,
+      "titulo": "Conclusão da Etapa",
+      "texto_instrucao": "Fotografe a mesa com o esboço e os materiais organizados e registre o planejamento no Diário de Bordo.",
+      "instrucao_professor": "Conferência dos 100 caracteres mínimos.",
+      "ordem": 3
+    },
+    {
+      "id": 42,
+      "pratica_id": 7,
+      "titulo": "Construção Mão na Massa",
+      "texto_instrucao": "Corte, dobre, cole e una os materiais selecionados dando vida ao protótipo projetado pelos alunos.",
+      "instrucao_professor": "Permita que os estudantes enfrentem pequenas dificuldades construtivas para desenvolver autonomia.",
+      "ordem": 1
+    },
+    {
+      "id": 43,
+      "pratica_id": 7,
+      "titulo": "Teste e Refinamento",
+      "texto_instrucao": "Coloque o protótipo em funcionamento prático. Caso quebre ou falhe, aplique melhorias estruturais imediatamente.",
+      "instrucao_professor": "Trabalhe o acolhimento do erro como parte natural do aprimoramento contínuo.",
+      "ordem": 2
+    },
+    {
+      "id": 44,
+      "pratica_id": 7,
+      "titulo": "Submissão de Evidência Completa",
+      "texto_instrucao": "Fotografe o projeto finalizado em pleno funcionamento e redija um Diário de Bordo reflexivo e aprofundado.",
+      "instrucao_professor": "Critério eliminatório de homologação prática.",
+      "ordem": 3
+    },
+    {
+      "id": 45,
+      "pratica_id": 8,
+      "titulo": "Teste dos Componentes",
+      "texto_instrucao": "Pegue um LED difuso e uma bateria CR2032 de 3V. Encoste a perna longa no lado positivo (+) e a curta no negativo (-) para verificar o acendimento.",
+      "instrucao_professor": "Explique o princípio do diodo emissor de luz e a importância da polaridade correta.",
+      "ordem": 1
+    },
+    {
+      "id": 46,
+      "pratica_id": 8,
+      "titulo": "Inserção de Interruptor com Clipe",
+      "texto_instrucao": "Monte uma chave liga/desliga caseira utilizando um clipe de papel metálico sobre uma tira condutora de papel alumínio.",
+      "instrucao_professor": "Mostre como o contato mecânico do clipe fecha o circuito elétrico permitindo o fluxo da corrente.",
+      "ordem": 2
+    },
+    {
+      "id": 47,
+      "pratica_id": 8,
+      "titulo": "Documentação da Prática",
+      "texto_instrucao": "Fotografe o circuito montado com o LED aceso e registre a explicação conceitual no Diário de Bordo.",
+      "instrucao_professor": "Homologação obrigatória com foto comprobatória.",
+      "ordem": 3
+    },
+    {
+      "id": 48,
+      "pratica_id": 9,
+      "titulo": "Montagem do Chassi",
+      "texto_instrucao": "Fixe 3 ou 4 canetinhas hidrocor ao redor de um copo descartável invertido com fita adesiva, formando os pés do robô.",
+      "instrucao_professor": "Garanta que as pontas das canetinhas fiquem niveladas para garantir contato uniforme com o papel.",
+      "ordem": 1
+    },
+    {
+      "id": 49,
+      "pratica_id": 9,
+      "titulo": "Instalação do Motor e Vibração",
+      "texto_instrucao": "Fixe um pequeno motor DC no topo do copo. No eixo do motor, prenda um pedacinho de borracha escolar ou cola quente desbalanceada para gerar vibração excêntrica.",
+      "instrucao_professor": "Conecte os fios do motor à pilha de 1.5V ou bateria com segurança.",
+      "ordem": 2
+    },
+    {
+      "id": 50,
+      "pratica_id": 9,
+      "titulo": "Colocação em Marcha e Evidência",
+      "texto_instrucao": "Retire as tampas das canetinhas, coloque o robô sobre uma cartolina branca grande, ligue o circuito e observe os padrões desenhados.",
+      "instrucao_professor": "Fotografe o robô desenhando na folha e envie o Diário de Bordo com a análise pedagógica da atividade.",
+      "ordem": 3
+    }
+  ],
+  "aulas": [
+    {
+      "id": 0,
+      "modulo_id": 0,
+      "titulo": "Introdução à Formação TeacherMakers",
+      "subtitulo": "Boas-vindas, objetivos e percurso formativo",
+      "descricao": "Conheça a visão pedagógica da plataforma, estruturada em Pensamento Computacional, Cultura Maker e Robótica.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 1,
+      "resumo": "<h3>Boas-vindas à Formação TeacherMakers</h3>\n        <p>A plataforma <strong>TeacherMakers</strong> foi concebida para capacitar professores e educadores da Educação Básica na integração de metodologias ativas e tecnologia educacional acessível.</p>\n        <h4>Os 3 Grandes Pilares da Formação:</h4>\n        <ol>\n          <li><strong>Módulo 1 — Pensamento Computacional:</strong> Desenvolver o raciocínio analítico por meio dos quatro pilares: Decomposição, Reconhecimento de Padrões, Abstração e Algoritmos.</li>\n          <li><strong>Módulo 2 — Cultura Maker:</strong> Vivenciar a metodologia do \"Faça Você Mesmo\" (DIY) através do ciclo Imaginar, Planejar, Criar, Testar, Melhorar e Compartilhar.</li>\n          <li><strong>Módulo 3 — Robótica Educacional:</strong> Desmistificar a eletrônica e construir robôs pedagógicos com circuitos simples e materiais recicláveis (sucata limpa).</li>\n        </ol>\n        <h4>Ciclo de Aprendizagem Prática:</h4>\n        <p>Em cada aula, o cursista assiste a conceitos objetivos, fixa a aprendizagem com quizzes formativos e coloca a mão na massa através de práticas pedagógicas documentadas com Diário de Bordo e fotos.</p>"
+    },
+    {
+      "id": 1,
+      "modulo_id": 1,
+      "titulo": "Decomposição",
+      "subtitulo": "Dividindo problemas complexos em partes menores",
+      "descricao": "Aprenda a quebrar desafios complexos em partes menores e gerenciáveis para resolução estruturada.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 1,
+      "resumo": "<h3>Decomposição: Dividir para Conquistar</h3>\n        <p>A <strong>Decomposição</strong> é o primeiro grande pilar do Pensamento Computacional. Trata-se da habilidade analítica de quebrar um problema complexo, amplo ou desestruturado em partes menores, delimitadas e gerenciáveis.</p>\n        <h4>Aplicação no Contexto Maker e Escolar:</h4>\n        <p>Diante do desafio de construir um carrinho movido a energia elástica ou planejar uma aula interdisciplinar, a decomposição orienta o olhar do professor e dos alunos para os subsistemas independentes:</p>\n        <ul>\n          <li><strong>Sistema de Tração:</strong> O elástico e o eixo motor;</li>\n          <li><strong>Chassi:</strong> A rigidez do papelão e distribuição de peso;</li>\n          <li><strong>Rodas e Mancais:</strong> O atrito do piso e o alinhamento das tampinhas.</li>\n        </ul>\n        <p>Ao isolar cada subsistema, o estudante resolve um desafio de cada vez, evitando sobrecarga cognitiva e facilitando a localização de falhas no projeto.</p>"
+    },
+    {
+      "id": 2,
+      "modulo_id": 1,
+      "titulo": "Reconhecimento de Padrões",
+      "subtitulo": "Identificando regularidades e estruturas comuns",
+      "descricao": "Identifique semelhanças, tendências e repetições para otimizar a criação de soluções.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 2,
+      "resumo": "<h3>Reconhecimento de Padrões: A Inteligência da Repetição</h3>\n        <p>O <strong>Reconhecimento de Padrões</strong> consiste na capacidade de identificar regularidades, semelhanças, simetrias ou comportamentos recorrentes em diferentes problemas e conjuntos de dados.</p>\n        <h4>Por que essa habilidade é essencial?</h4>\n        <p>Identificar um padrão permite transferir uma solução já testada no passado para um novo desafio inédito, economizando energia e tempo de projeto.</p>\n        <h4>Exemplos em Sala de Aula:</h4>\n        <ul>\n          <li>Identificar a estrutura repetitiva em cantigas de roda e rimas;</li>\n          <li>Reconhecer que circuitos elétricos sempre necessitam de um caminho fechado contínuo entre polo positivo e negativo;</li>\n          <li>Notar que todos os carros de brinquedo necessitam de eixos livres de atrito excessivo.</li>\n        </ul>\n        <p>Na computação desplugada, o reconhecimento de padrões antecipa a criação de laços de repetição (loops) e reaproveitamento de código e materiais.</p>"
+    },
+    {
+      "id": 3,
+      "modulo_id": 1,
+      "titulo": "Abstração",
+      "subtitulo": "Filtrando o essencial e simplificando a complexidade",
+      "descricao": "Foque nos elementos verdadeiramente essenciais de um problema e ignore detalhes irrelevantes.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 3,
+      "resumo": "<h3>Abstração: Filtrando o Essencial</h3>\n        <p>A <strong>Abstração</strong> é a competência de separar as características cruciais de um objeto ou problema daqueles detalhes secundários ou acessórios que podem ser ignorados sem prejuízo à compreensão.</p>\n        <h4>O Mapa versus o Território:</h4>\n        <p>Um mapa do transporte metropolitano é o exemplo clássico de abstração: ele não desenha cada curva de rua ou árvore, mas representa precisamente as estações e conexões necessárias para o usuário navegar.</p>\n        <h4>Abstração no Processo de Prototipagem Maker:</h4>\n        <p>Ao construir um protótipo inicial com sucata, o foco do aluno deve estar na <em>função</em> do mecanismo (ex: conseguir se locomover) e não no acabamento estético ou pintura nos primeiros minutos. A abstração protege o estudante do perfeccionismo paralisante.</p>"
+    },
+    {
+      "id": 4,
+      "modulo_id": 1,
+      "titulo": "Algoritmos",
+      "subtitulo": "Sequências lógicas e passos ordenados na educação",
+      "descricao": "Construa instruções passo a passo finitas e ordenadas para resolver problemas e automatizar processos.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 4,
+      "resumo": "<h3>Algoritmos: O Roteiro Lógico da Ação</h3>\n        <p>Um <strong>Algoritmo</strong> é definido formalmente como uma sequência finita, ordenada e não ambígua de instruções claras que conduz à resolução de um problema ou à realização de uma tarefa específica.</p>\n        <h4>Computação Desplugada e Prática Docente:</h4>\n        <p>Não é preciso computadores caros para ensinar algoritmos. Atividades como:</p>\n        <ul>\n          <li><strong>O Robô Humano:</strong> Um estudante programa o colega vendado para atravessar um labirinto na sala usando comandos (\"avance 2 passos\", \"gire 90° à direita\");</li>\n          <li><strong>Receitas e Roteiros de Montagem:</strong> A redação de manuais passo a passo para dobraduras de origami ou montagens de sucata.</li>\n        </ul>\n        <p>Ao praticar a elaboração e o teste de algoritmos, o cursista aprende a pensar criticamente sobre precisão de linguagem, clareza lógica e depuração de erros.</p>"
+    },
+    {
+      "id": 5,
+      "modulo_id": 2,
+      "titulo": "O que é Cultura Maker e o Imaginar",
+      "subtitulo": "A premissa criativa do Faça Você Mesmo e o papel da imaginação",
+      "descricao": "O ato de imaginar como ponto de partida da Cultura Maker e da criatividade docente.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 1,
+      "resumo": "<h3>Imaginar: O Ponto de Partida Maker</h3>\n        <p>O ato de imaginar é o grande ponto de partida da Cultura Maker. Sob a ótica da criatividade, o movimento defende que tudo o que pode ser imaginado e concebido pode ser construído e materializado com as próprias mãos.</p>\n        <h4>Dimensões no Ambiente Educacional:</h4>\n        <ul>\n          <li><strong>Espaços de Expressão (Makerspaces):</strong> Ambientes preparados para inspirar a experimentação e autonomia discente;</li>\n          <li><strong>Alinhamento com a BNCC:</strong> A imaginação mobiliza diferentes linguagens e desperta a curiosidade investigativa frente aos desafios da sociedade contemporânea;</li>\n          <li><strong>Metodologias Ativas:</strong> Em vez de receber respostas passivas, o aluno projeta hipóteses criativas a partir de problemas reais.</li>\n        </ul>"
+    },
+    {
+      "id": 6,
+      "modulo_id": 2,
+      "titulo": "Planejamento e Criação Maker",
+      "subtitulo": "Do planejamento de espaços ao ato de criar protótipos reais",
+      "descricao": "Planejamento de espaços, levantamento de recursos e a transição de consumidor para criador.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 2,
+      "resumo": "<h3>Planejar e Criar: Da Ideia ao Protótipo Físico</h3>\n        <p>O ato de <strong>planejar</strong> estrutura os objetivos, levantamento de materiais de baixo custo e zonas de trabalho. Em seguida, o ato de <strong>criar</strong> concretiza a filosofia do <em>Do It Yourself</em> (Faça Você Mesmo).</p>\n        <h4>De Consumidores a Produtores de Tecnologia:</h4>\n        <p>A Cultura Maker combate a passividade digital, incentivando crianças e professores a repararem, transformarem e inventarem objetos e dispositivos práticos.</p>\n        <h4>O Processo é Mais Valioso que o Produto Final:</h4>\n        <p>O foco pedagógico reside na reflexão, resolução de impasses e construção de autonomia ao longo da execução, e não na perfeição plástica do objeto concluído.</p>"
+    },
+    {
+      "id": 7,
+      "modulo_id": 2,
+      "titulo": "Testar, Melhorar e a Cultura do Erro",
+      "subtitulo": "Experimentação contínua, resiliência e o erro como ferramenta",
+      "descricao": "Ciclos de tentativa e refinamento, feedbacks reais e o desenvolvimento da persistência.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 3,
+      "resumo": "<h3>Testar e Melhorar: O Erro como Oportunidade Pedagógica</h3>\n        <p>O ato de <strong>testar</strong> coloca o protótipo em atrito direto com a realidade. Se a estrutura cede ou o mecanismo emperra, entra em ação a fase de <strong>melhorar</strong> (iteração).</p>\n        <h4>O Laboratório de Erros Controlados:</h4>\n        <p>Na escola maker, o erro não gera punição ou nota baixa; ele fornece dados objetivos para depuração. O estudante aprende a:</p>\n        <ul>\n          <li>Acolher o feedback físico e dos pares com maturidade socioemocional;</li>\n          <li>Desenvolver a mentalidade de crescimento (mindset) e a persistência;</li>\n          <li>Ajustar protótipos em ciclos rápidos e acessíveis de iteração.</li>\n        </ul>"
+    },
+    {
+      "id": 8,
+      "modulo_id": 2,
+      "titulo": "Compartilhar e Comunidades de Aprendizagem",
+      "subtitulo": "Código aberto, colaboração entre pares e redes de troca",
+      "descricao": "A ética do compartilhamento no movimento maker e a construção coletiva do conhecimento.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 4,
+      "resumo": "<h3>Compartilhar: A Ética da Colaboração Aberta</h3>\n        <p>Compartilhar é o pilar que transforma o trabalho individual em benefício comunitário. Na Cultura Maker, o conhecimento deve circular livremente através de documentação aberta (Open Source).</p>\n        <h4>Aprendizagem Entre Pares (Peer Learning):</h4>\n        <ul>\n          <li>Estudantes ensinam uns aos outros soluções que descobriram na prática;</li>\n          <li>O Diário de Bordo atua como instrumento de metacognição e registro histórico do projeto;</li>\n          <li>A empatia e a comunicação são exercitadas na apresentação dos resultados à comunidade escolar.</li>\n        </ul>"
+    },
+    {
+      "id": 9,
+      "modulo_id": 3,
+      "titulo": "Cultura Maker e Robótica na Escola",
+      "subtitulo": "A robótica como ferramenta materializadora do aprendizado",
+      "descricao": "A relação complementar entre Cultura Maker e Robótica e seu potencial transformador.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 1,
+      "resumo": "<h3>Cultura Maker e Robótica: Uma Aliança Transformadora</h3>\n        <p>A <strong>Robótica Educacional</strong> encontra na Cultura Maker o seu ambiente ideal de florescimento: ela deixa de ser uma disciplina teórica restrita a computadores sofisticados e passa a ser uma tecnologia viva nas mãos de professores e alunos.</p>\n        <h4>Desmistificando a Tecnologia:</h4>\n        <p>Com componentes elementares (pilhas, fios de cobre, pequenos motores de brinquedos quebrados e LEDs), é possível ensinar princípios de física, lógica e design sem a exigência de laboratórios milionários.</p>"
+    },
+    {
+      "id": 10,
+      "modulo_id": 3,
+      "titulo": "Circuitos Simples e Eletricidade Básica",
+      "subtitulo": "LEDs, resistores, baterias e circuitos de baixo custo sem medo",
+      "descricao": "Fundamentos elétricos acessíveis para professores sem formação prévia em exatas.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 2,
+      "resumo": "<h3>Circuitos Elétricos Básicos na Sala de Aula</h3>\n        <p>Um circuito funcional requer três elementos fundamentais: uma <strong>fonte de energia</strong> (pilha moeda CR2032 ou bateria AA), uma <strong>carga condutora</strong> (LED ou motor DC) e um <strong>caminho condutor fechado</strong>.</p>\n        <h4>Dicas Práticas de Segurança e Eficiência:</h4>\n        <ul>\n          <li><strong>Polaridade do LED:</strong> A perna mais longa (ânodo) conecta-se ao polo positivo (+); a mais curta (cátodo) ao polo negativo (-);</li>\n          <li><strong>Interruptores Caseiros:</strong> Um simples clipe de papel ou prendedor de roupas com papel alumínio atua perfeitamente como chave liga/desliga;</li>\n          <li><strong>Papel Condutivo e Fita de Cobre:</strong> Circuitos em papel (Paper Circuits) unem desenho artístico com ciência exata.</li>\n        </ul>"
+    },
+    {
+      "id": 11,
+      "modulo_id": 3,
+      "titulo": "Robótica com Sucata e Automação Criativa",
+      "subtitulo": "Construindo robôs com materiais recicláveis e motores DC",
+      "descricao": "Criação de robôs desenhadores, carrinhos sustentáveis e dispositivos móveis acessíveis.",
+      "tipo": "aula",
+      "url_video": null,
+      "duracao_min": 15,
+      "ordem": 3,
+      "resumo": "<h3>Robótica com Sucata: Inovação Sustentável</h3>\n        <p>A união entre reciclagem e robótica gera os projetos de maior engajamento pedagógico. Ao utilizar potes plásticos, tampinhas, papelão e motores DC com eixo excêntrico (vibração), os alunos constroem robôs autônomos fascinantes.</p>\n        <h4>O Robô Desenhador (ArtBot / DoodleBot):</h4>\n        <p>Um copo descartável invertido com três canetinhas hidrocor fazendo as vezes de pernas e um micromotor vibratório acoplado no topo gera movimentos aleatórios espirais, pintando padrões artísticos surpreendentes na folha de papel.</p>"
+    }
+  ],
+  "questoes": [
+    {
+      "id": 61,
+      "quiz_id": 9,
+      "pergunta": "Qual é a composição estrutural da trilha formativa da plataforma TeacherMakers?",
+      "ordem": 1
+    },
+    {
+      "id": 62,
+      "quiz_id": 9,
+      "pergunta": "Como a metodologia da plataforma apoia o trabalho do professor em sala de aula?",
+      "ordem": 2
+    },
+    {
+      "id": 63,
+      "quiz_id": 9,
+      "pergunta": "Qual é o requisito obrigatório para a emissão do certificado digital de 40 horas?",
+      "ordem": 3
+    },
+    {
+      "id": 64,
+      "quiz_id": 10,
+      "pergunta": "O que caracteriza fundamentalmente o pilar da Decomposição no Pensamento Computacional?",
+      "ordem": 1
+    },
+    {
+      "id": 65,
+      "quiz_id": 10,
+      "pergunta": "Por que a decomposição é vantajosa na prototipagem maker em sala de aula?",
+      "ordem": 2
+    },
+    {
+      "id": 66,
+      "quiz_id": 10,
+      "pergunta": "Ao planejar uma maquete de cidade inteligente, qual ação exemplifica diretamente a Decomposição?",
+      "ordem": 3
+    },
+    {
+      "id": 67,
+      "quiz_id": 11,
+      "pergunta": "O que define a habilidade de Reconhecimento de Padrões no Pensamento Computacional?",
+      "ordem": 1
+    },
+    {
+      "id": 68,
+      "quiz_id": 11,
+      "pergunta": "Qual exemplo no cotidiano escolar representa o Reconhecimento de Padrões?",
+      "ordem": 2
+    },
+    {
+      "id": 69,
+      "quiz_id": 11,
+      "pergunta": "Como o reconhecimento de padrões auxilia na construção de robôs pedagógicos?",
+      "ordem": 3
+    },
+    {
+      "id": 70,
+      "quiz_id": 12,
+      "pergunta": "O que significa aplicar o conceito de Abstração na resolução de problemas pedagógicos?",
+      "ordem": 1
+    },
+    {
+      "id": 71,
+      "quiz_id": 12,
+      "pergunta": "Um mapa de metrô é considerado um exemplo clássico de Abstração porque:",
+      "ordem": 2
+    },
+    {
+      "id": 72,
+      "quiz_id": 12,
+      "pergunta": "Em um protótipo de robô com sucata, em que momento a Abstração é exercitada pelo aluno?",
+      "ordem": 3
+    },
+    {
+      "id": 73,
+      "quiz_id": 13,
+      "pergunta": "No Pensamento Computacional, um Algoritmo é formalmente conceituado como:",
+      "ordem": 1
+    },
+    {
+      "id": 74,
+      "quiz_id": 13,
+      "pergunta": "Na computação desplugada, como os algoritmos podem ser trabalhados eficazmente?",
+      "ordem": 2
+    },
+    {
+      "id": 75,
+      "quiz_id": 13,
+      "pergunta": "Quais são as três características indispensáveis de um bom algoritmo pedagógico?",
+      "ordem": 3
+    },
+    {
+      "id": 76,
+      "quiz_id": 14,
+      "pergunta": "Qual é a premissa central e a atitude fundamental que orienta a Cultura Maker?",
+      "ordem": 1
+    },
+    {
+      "id": 77,
+      "quiz_id": 14,
+      "pergunta": "No ciclo pedagógico maker, qual é a relevância de iniciar pela etapa de Imaginar?",
+      "ordem": 2
+    },
+    {
+      "id": 78,
+      "quiz_id": 14,
+      "pergunta": "Como a Cultura Maker se conecta diretamente com a BNCC na Educação Básica?",
+      "ordem": 3
+    },
+    {
+      "id": 79,
+      "quiz_id": 15,
+      "pergunta": "Por que a fase de Planejamento é indispensável antes de colocar a mão na massa?",
+      "ordem": 1
+    },
+    {
+      "id": 80,
+      "quiz_id": 15,
+      "pergunta": "O que significa afirmar que no movimento maker 'o processo é mais importante que o produto'?",
+      "ordem": 2
+    },
+    {
+      "id": 81,
+      "quiz_id": 15,
+      "pergunta": "Qual é a vantagem de utilizar materiais de baixo custo e sucatas limpas na etapa de Criação?",
+      "ordem": 3
+    },
+    {
+      "id": 82,
+      "quiz_id": 16,
+      "pergunta": "Como a 'cultura do erro' é compreendida e acolhida dentro da metodologia Maker?",
+      "ordem": 1
+    },
+    {
+      "id": 83,
+      "quiz_id": 16,
+      "pergunta": "Após a falha de um mecanismo na etapa de Testar, qual deve ser a postura pedagógica do educador?",
+      "ordem": 2
+    },
+    {
+      "id": 84,
+      "quiz_id": 16,
+      "pergunta": "O ciclo iterativo 'Testar -> Refletir -> Ajustar -> Melhorar' desenvolve principalmente:",
+      "ordem": 3
+    },
+    {
+      "id": 85,
+      "quiz_id": 17,
+      "pergunta": "Qual é o valor pedagógico do Diário de Bordo no encerramento de um projeto maker?",
+      "ordem": 1
+    },
+    {
+      "id": 86,
+      "quiz_id": 17,
+      "pergunta": "O que representa a filosofia do Open Source (Código Aberto) no contexto escolar maker?",
+      "ordem": 2
+    },
+    {
+      "id": 87,
+      "quiz_id": 17,
+      "pergunta": "Como o compartilhamento entre pares (peer learning) fortalece o ambiente escolar?",
+      "ordem": 3
+    },
+    {
+      "id": 88,
+      "quiz_id": 18,
+      "pergunta": "Qual é o papel da Robótica Educacional quando articulada com a Cultura Maker?",
+      "ordem": 1
+    },
+    {
+      "id": 89,
+      "quiz_id": 18,
+      "pergunta": "Como a robótica com sucata e materiais simples promove a inclusão escolar?",
+      "ordem": 2
+    },
+    {
+      "id": 90,
+      "quiz_id": 18,
+      "pergunta": "Qual competência da BNCC é intensamente trabalhada ao integrar robótica e cultura maker?",
+      "ordem": 3
+    },
+    {
+      "id": 91,
+      "quiz_id": 19,
+      "pergunta": "O que é indispensável para que uma corrente elétrica flua e acenda um LED?",
+      "ordem": 1
+    },
+    {
+      "id": 92,
+      "quiz_id": 19,
+      "pergunta": "Ao conectar um LED a uma bateria moeda de 3V (CR2032), qual é a regra de polaridade?",
+      "ordem": 2
+    },
+    {
+      "id": 93,
+      "quiz_id": 19,
+      "pergunta": "Como um interruptor caseiro com clipe de papel atua no circuito simples?",
+      "ordem": 3
+    },
+    {
+      "id": 94,
+      "quiz_id": 20,
+      "pergunta": "O que faz um Robô Desenhador (DoodleBot) se mover e criar traços circulares na folha?",
+      "ordem": 1
+    },
+    {
+      "id": 95,
+      "quiz_id": 20,
+      "pergunta": "Quais materiais de sucata são ideais para a estrutura física de robôs móveis simples?",
+      "ordem": 2
+    },
+    {
+      "id": 96,
+      "quiz_id": 20,
+      "pergunta": "Qual é o principal ganho interdisciplinar ao construir robôs com sucata na escola?",
+      "ordem": 3
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 9,
+      "aula_id": 0
+    },
+    {
+      "id": 10,
+      "aula_id": 1
+    },
+    {
+      "id": 11,
+      "aula_id": 2
+    },
+    {
+      "id": 12,
+      "aula_id": 3
+    },
+    {
+      "id": 13,
+      "aula_id": 4
+    },
+    {
+      "id": 14,
+      "aula_id": 5
+    },
+    {
+      "id": 15,
+      "aula_id": 6
+    },
+    {
+      "id": 16,
+      "aula_id": 7
+    },
+    {
+      "id": 17,
+      "aula_id": 8
+    },
+    {
+      "id": 18,
+      "aula_id": 9
+    },
+    {
+      "id": 19,
+      "aula_id": 10
+    },
+    {
+      "id": 20,
+      "aula_id": 11
+    }
+  ]
+}
