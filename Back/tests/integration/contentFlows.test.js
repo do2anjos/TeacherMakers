@@ -86,6 +86,28 @@ describe('PB-11 — contentController / contentService', () => {
       expect(modulos[1].acesso).toBe('available');
       expect(modulos[1].bloqueado).toBe(false);
     });
+
+    test('reflete progresso de aulas e práticas na trilha', async () => {
+      const user = await createUser('progresso-trilha@test.local');
+      await run("INSERT INTO progresso_aula (usuario_id, aula_id, status, video_assistido) VALUES (?, 1, 'concluido', 1)", [user.id]);
+      await run("INSERT INTO progresso_pratica (usuario_id, pratica_id, status, etapa_atual) VALUES (?, 1, 'concluido', 100)", [user.id]);
+      const modulos = await contentService.getModulosComProgresso(user.id);
+      expect(modulos[0].trilha.find((item) => item.tipo === 'aula').status).toBe('concluido');
+      expect(modulos[0].trilha.find((item) => item.tipo === 'pratica').status).toBe('concluido');
+    });
+
+    test('gate do pré-teste bloqueia módulo não-intro com 403 DIAGNOSTIC_REQUIRED', async () => {
+      const user = await createUser('gate-coverage@test.local');
+      process.env.REQUIRE_DIAGNOSTIC_PRETEST = 'true';
+      try {
+        const response = await request(app).get('/api/content/modulos/2/aulas')
+          .set('Authorization', `Bearer ${tokenFor(user.id)}`);
+        expect(response.status).toBe(403);
+        expect(response.body.erro).toMatch(/pré-teste/i);
+      } finally {
+        delete process.env.REQUIRE_DIAGNOSTIC_PRETEST;
+      }
+    });
   });
 
   describe('assertModuleAvailable (contentService)', () => {
