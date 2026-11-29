@@ -1,4 +1,4 @@
-const { initDatabase } = require('./config/database');
+const { initDatabase, isTurso, databaseMode } = require('./config/database');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -87,7 +87,11 @@ app.get('/health', (req, res) => {
   res.status(200).json({
     sucesso: true,
     mensagem: 'API TeacherMakers operante!',
-    autenticacaoDisponivel: Boolean(process.env.JWT_SECRET)
+    autenticacaoDisponivel: Boolean(process.env.JWT_SECRET),
+    // PB-10: torna observável o modo de persistência. Em produção, false
+    // indicaria fallback local (bloqueado no carregamento de database.js).
+    persistenciaRemota: isTurso,
+    modoBanco: databaseMode
   });
 });
 
@@ -109,6 +113,7 @@ if (require.main === module) {
 
   logger.info('runtime_environment', {
     environment: process.env.NODE_ENV || 'development',
+    databaseMode,
     jwtSecretConfigured: Boolean(process.env.JWT_SECRET),
     diagnosticQuestionsConfigured: Boolean(process.env.DIAGNOSTIC_QUESTIONS_FILE),
     draftAuthorizationEnabled: process.env.DIAGNOSTIC_ALLOW_DRAFT_CONTENT === 'true'
