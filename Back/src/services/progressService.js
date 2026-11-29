@@ -116,15 +116,24 @@ const progressService = {
     };
   },
 
-  finalizarPratica: async (userId, praticaId, diarioBordo, fotoPath) => {
+  finalizarPratica: async (userId, praticaId, diarioBordo, foto) => {
     if (!Number.isInteger(Number(userId)) || Number(userId) <= 0) {
       const erro = new Error('Usuário inválido.'); erro.status = 401; throw erro;
     }
     if (typeof diarioBordo !== 'string' || Array.from(diarioBordo.trim()).length < 100) {
       const erro = new Error('O Diário de Bordo deve conter pelo menos 100 caracteres.'); erro.status = 422; throw erro;
     }
+    // Defesa em profundidade: o limite do multer protege a rota HTTP, mas o
+    // serviço também pode ser chamado diretamente. Nunca grave um BLOB maior
+    // que o limite configurado nem um buffer inválido.
+    if (!foto || !Buffer.isBuffer(foto.buffer)) {
+      const erro = new Error('É obrigatório anexar uma imagem.'); erro.status = 400; throw erro;
+    }
+    if (foto.buffer.length > storage.maxUploadBytes) {
+      const erro = new Error('A imagem excede o tamanho máximo permitido.'); erro.status = 413; throw erro;
+    }
     const { validateImage } = require('../utils/imageValidation');
-    const imageError = validateImage(fotoPath);
+    const imageError = validateImage(foto);
     if (imageError) { const erro = new Error(imageError); erro.status = 415; throw erro; }
 
     const practice = await contentModel.findPraticaById(praticaId);
@@ -136,8 +145,8 @@ const progressService = {
     // A imagem é gravada como BLOB no banco (Turso/SQLite), sem depender de disco local.
     // Isso elimina a perda de evidências em filesystems efêmeros (ex.: Render free).
     const fotoToken = crypto.randomUUID();
-    const fotoMime = fotoPath.mimetype || 'application/octet-stream';
-    const fotoBuffer = Buffer.from(fotoPath.buffer);
+    const fotoMime = foto.mimetype || 'application/octet-stream';
+    const fotoBuffer = Buffer.from(foto.buffer);
 
     try {
       const result = await db.withTransaction(async (tx) => {
@@ -151,18 +160,19 @@ const progressService = {
         const progresso = await queryGet(tx, 'SELECT id FROM progresso_pratica WHERE usuario_id = ? AND pratica_id = ?', [userId, praticaId]);
         if (!progresso) throw new Error('Não foi possível localizar o progresso recém-salvo.');
 
+        const contexto = await buildEvidenceContext(tx, userId, practice);
+        // PB-10: leitura + escrita atômicas. Duas submissões concorrentes da
+        // mesma prática devem devolver a evidência já persistida, sem gravar
+        // um segundo BLOB (o índice UNIQUE de 006 é a última linha de defesa).
+        const existente = await findEvidenceByProgress(tx, progresso.id);
+        if (existente) return idempotentEvidenceResult(existente, contexto, praticaId, practice);
+
         const evidence = await queryRun(tx, `
           INSERT INTO evidencias (progresso_pratica_id, diario_bordo, foto_url, foto_blob, foto_mime, foto_token)
           VALUES (?, ?, ?, ?, ?, ?)
         `, [progresso.id, diarioBordo.trim(), `/api/progress/evidencias/${fotoToken}/foto`, fotoBuffer, fotoMime, fotoToken]);
         const saved = await queryGet(tx, 'SELECT data_envio FROM evidencias WHERE id = ?', [evidence.lastID]);
-
         const newBadges = await awardPracticeAchievements(tx, userId);
-        const moduleProgress = await queryGet(tx, 'SELECT status, percentual FROM progresso_modulo WHERE usuario_id = ? AND modulo_id = ?', [userId, practice.modulo_id]);
-        const modules = await queryAll(tx, 'SELECT id, titulo, ordem FROM modulos ORDER BY ordem ASC', []);
-        const nextModule = moduleProgress?.status === 'concluido' && Number(moduleProgress.percentual) === 100
-          ? modules.find((module) => module.ordem > practice.modulo_ordem) || null
-          : { id: practice.modulo_id, titulo: practice.modulo_titulo, continuarNoModulo: true };
 
         return {
           sucesso: true,
@@ -172,13 +182,28 @@ const progressService = {
           protocolo: `TM-E-${evidence.lastID}`,
           fotoUrl: `/api/progress/evidencias/${fotoToken}/foto`,
           dataEnvio: saved?.data_envio || new Date().toISOString(),
-          progressoModulo: moduleProgress || { status: 'em_andamento', percentual: 0 },
-          proximoPasso: nextModule ? { moduloId: nextModule.id, titulo: nextModule.titulo } : null,
+          progressoModulo: contexto.progressoModulo,
+          proximoPasso: contexto.proximoPasso,
           novasConquistas: newBadges
         };
       });
       return result;
     } catch (error) {
+      // Se o índice UNIQUE (ou um conflito de transação concorrente) impedir a
+      // inserção, outra requisição já gravou a evidência: devolve a original.
+      if (isEvidenceRaceError(error)) {
+        const existente = await queryGet(db, `
+          SELECT e.id, e.foto_url, e.foto_token, e.data_envio
+            FROM evidencias e
+            JOIN progresso_pratica pp ON pp.id = e.progresso_pratica_id
+           WHERE pp.usuario_id = ? AND pp.pratica_id = ?
+           ORDER BY e.id ASC LIMIT 1
+        `, [userId, praticaId]);
+        if (existente) {
+          const contexto = await buildEvidenceContext(db, userId, practice);
+          return idempotentEvidenceResult(existente, contexto, praticaId, practice);
+        }
+      }
       throw error;
     }
   },
@@ -299,6 +324,51 @@ function queryRun(executor, sql, params) {
   return new Promise((resolve, reject) => executor.run(sql, params, function(error) {
     if (error) reject(error); else resolve({ lastID: this.lastID, changes: this.changes });
   }));
+}
+
+async function buildEvidenceContext(executor, userId, practice) {
+  const moduleProgress = await queryGet(executor, 'SELECT status, percentual FROM progresso_modulo WHERE usuario_id = ? AND modulo_id = ?', [userId, practice.modulo_id]);
+  const modules = await queryAll(executor, 'SELECT id, titulo, ordem FROM modulos ORDER BY ordem ASC', []);
+  const nextModule = moduleProgress?.status === 'concluido' && Number(moduleProgress.percentual) === 100
+    ? modules.find((module) => module.ordem > practice.modulo_ordem) || null
+    : { id: practice.modulo_id, titulo: practice.modulo_titulo, continuarNoModulo: true };
+  return {
+    progressoModulo: moduleProgress || { status: 'em_andamento', percentual: 0 },
+    proximoPasso: nextModule ? { moduloId: nextModule.id, titulo: nextModule.titulo } : null
+  };
+}
+
+function findEvidenceByProgress(executor, progressoId) {
+  return queryGet(executor, `
+    SELECT id, foto_url, foto_token, data_envio FROM evidencias
+     WHERE progresso_pratica_id = ? ORDER BY id ASC LIMIT 1
+  `, [progressoId]);
+}
+
+function idempotentEvidenceResult(existente, contexto, praticaId, practice) {
+  return {
+    sucesso: true,
+    praticaId,
+    moduloId: practice.modulo_id,
+    evidenciaId: existente.id,
+    protocolo: `TM-E-${existente.id}`,
+    fotoUrl: existente.foto_url || (existente.foto_token ? `/api/progress/evidencias/${existente.foto_token}/foto` : null),
+    dataEnvio: existente.data_envio || new Date().toISOString(),
+    progressoModulo: contexto.progressoModulo,
+    proximoPasso: contexto.proximoPasso,
+    novasConquistas: []
+  };
+}
+
+// Reconhece a violação do índice UNIQUE(progresso_pratica_id) e conflitos de
+// escrita concorrente (SQLite/libsql), tratados como idempotência, não como 500.
+function isEvidenceRaceError(error) {
+  if (!error) return false;
+  const code = String(error.code || '').toUpperCase();
+  const message = String(error.message || '');
+  if (code.startsWith('SQLITE_CONSTRAINT') ||
+      ['SQLITE_BUSY', 'SQLITE_BUSY_SNAPSHOT', 'SQLITE_LOCKED'].includes(code)) return true;
+  return /UNIQUE constraint failed:\s*evidencias\.progresso_pratica_id/i.test(message);
 }
 
 async function awardPracticeAchievements(executor, userId) {
