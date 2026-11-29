@@ -11,7 +11,9 @@
     "uploads:migrate:dry": "node src/utils/migrateUploads.js",
     "uploads:migrate:apply": "node src/utils/migrateUploads.js --apply",
     "test": "jest --runInBand",
-    "test:coverage": "jest --runInBand --coverage"
+    "test:coverage": "jest --runInBand --coverage",
+    "pb10:verify:local": "node scripts/pb10-local-restart-check.js",
+    "pb10:verify:remote": "node scripts/pb10-remote-verify.js"
   },
   "keywords": [],
   "author": "",
