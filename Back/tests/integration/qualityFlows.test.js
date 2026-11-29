@@ -84,6 +84,46 @@ afterAll(async () => {
 });
 
 describe('fluxos críticos isolados do TeacherMakers', () => {
+  test('persistência de progresso preserva isolamento, atualizações e erros de integridade', async () => {
+    const model = require('../../src/models/progressModel');
+    const user = await createUser('model-progress@test.local');
+    await model.upsertModuloProgress(user.id, 1, 'em_andamento', 50);
+    await model.upsertModuloProgress(user.id, 1, 'concluido', 100);
+    expect(await model.getUserModulosProgress(user.id)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ modulo_id: 1, status: 'concluido', percentual: 100 })
+    ]));
+    await model.upsertProgressoPratica(user.id, 1, 'em_andamento', 2);
+    await model.upsertProgressoPratica(user.id, 1, 'concluido', 100);
+    const progress = await model.findProgressoPratica(user.id, 1);
+    expect(progress).toMatchObject({ status: 'concluido', etapa_atual: 100 });
+    const evidenceId = await model.saveEvidencia(progress.id, validDiary, '/legacy/test.png');
+    expect(await all('SELECT diario_bordo FROM evidencias WHERE id = ?', [evidenceId]))
+      .toEqual([{ diario_bordo: validDiary }]);
+    expect(await model.findProgressoPratica(-1, 1)).toBeUndefined();
+    await model.createCertificado(user.id, 'TM-MODEL-TEST', 40);
+    expect(await model.findCertificadoByUser(user.id)).toMatchObject({ codigo_validacao: 'TM-MODEL-TEST' });
+    await expect(model.createCertificado(user.id, 'TM-MODEL-DUPLICATE', 40)).rejects.toThrow();
+    await expect(model.upsertModuloProgress(-1, 1, 'concluido', 100)).rejects.toThrow();
+    await expect(model.upsertProgressoPratica(-1, 1, 'concluido', 100)).rejects.toThrow();
+    await expect(model.saveEvidencia(-1, validDiary, '/invalid.png')).rejects.toThrow();
+    await expect(model.upsertAulaProgress(-1, 1, 'concluido', false)).rejects.toThrow();
+    await expect(model.saveRespostaQuiz(-1, 1, 1, false)).rejects.toThrow();
+    await run('DELETE FROM evidencias WHERE id = ?', [evidenceId]);
+  });
+
+  test('serviço bloqueia conclusão sem quiz e valida chamadas diretas antes de gravar', async () => {
+    const service = require('../../src/services/progressService');
+    const user = await createUser('service-progress@test.local');
+    await expect(service.completarAula(user.id, 1)).rejects.toMatchObject({ status: 403 });
+    await expect(service.submeterRespostaQuiz(user.id, 99999, 1)).rejects.toMatchObject({ status: 404 });
+    await expect(service.finalizarPratica(-1, 1, validDiary, { buffer: png, mimetype: 'image/png' }))
+      .rejects.toMatchObject({ status: 401 });
+    await expect(service.finalizarPratica(user.id, 1, 'curto', { buffer: png, mimetype: 'image/png' }))
+      .rejects.toMatchObject({ status: 422 });
+    expect(await all('SELECT * FROM progresso_aula WHERE usuario_id = ?', [user.id])).toHaveLength(0);
+    expect(await all('SELECT * FROM progresso_pratica WHERE usuario_id = ?', [user.id])).toHaveLength(0);
+  });
+
   test('rejeita envio sem arquivo e sem persistir progresso', async () => {
     const user = await createUser('sem-arquivo@test.local');
     const response = await request(app).post('/api/progress/pratica/finish')

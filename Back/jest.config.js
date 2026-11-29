@@ -14,9 +14,14 @@ module.exports = {
     'src/services/authService.js',
     'src/services/contentService.js',
     'src/services/diagnosticService.js',
+    'src/services/progressService.js',
+    'src/models/progressModel.js',
+    'src/models/diagnosticModel.js',
     'src/middlewares/errorHandler.js'
   ],
   coverageThreshold: {
+    'src/services/progressService.js': { statements: 85, branches: 70, functions: 90, lines: 90 },
+    'src/models/progressModel.js': { statements: 90, branches: 80, functions: 100, lines: 95 },
     'src/controllers/progressController.js': { statements: 80, branches: 70, functions: 80, lines: 80 },
     'src/controllers/authController.js': { statements: 90, branches: 80, functions: 100, lines: 90 },
     'src/controllers/contentController.js': { statements: 90, branches: 90, functions: 90, lines: 90 },
