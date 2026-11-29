@@ -25,7 +25,7 @@ Para garantir a rastreabilidade da evolução do software sem perda de integrida
 
 | Arquivo | Localização | Natureza | Versão | Data de Referência | SHA-256 |
 |---|---|---|:---:|:---:|---|
-| `Matriz_Consolidada_de_Problemas.xlsx` | `analise/matrizes/` | **Canônica (Viva)** | 2.3 | 29/11/2026 | `802047A065C95AEF648D4B3ABD689A8F59F5139A13A3A6FBDC17A3BF81546509` |
+| `Matriz_Consolidada_de_Problemas.xlsx` | `analise/matrizes/` | **Canônica (Viva)** | 2.3 | 29/11/2026 | `730F08CA024D1B7427E9F55BC876D3617F05D90BCE52FEB049B6ED8B9950BC10` |
 | `Matriz_Consolidada_de_Problemas.md` | `analise/matrizes/` | **Canônica (Viva)** | 2.3 | 29/11/2026 | *Texto Markdown espelho da planilha canônica* |
 | `Matriz_Consolidada_de_Problemas.xlsx` | `Dossie_Avaliacao_Qualidade/04_EVIDENCIAS_E_PROBLEMAS/` | Snapshot Histórico | 1.0 | 20/10/2026 | `A282E52DD80CA6C02D723101CF15AA1BF174D62D1824DE5810AAFE8E1B8EB6A4` |
 | `Matriz_de_Avaliacao.xlsx` | `analise/matrizes/` | **Canônica (Viva)** | 1.0 | 20/10/2026 | `6B3212A90CDC922BCBEA7DCF927765F5C21801CC553718A370630DF26061A717` |
