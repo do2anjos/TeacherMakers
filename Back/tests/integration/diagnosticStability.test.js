@@ -334,3 +334,76 @@ test('constraint migration preserves diagnostic attempts and answers while allow
     await new Promise((resolve) => legacy.close(resolve));
   }
 });
+
+test('REM-09: tentativa completed não é bloqueada por banco inválido/ausente; usuário novo recebe 503 legível', async () => {
+  const completedUser = await userModel.create({ nome: 'Synthetic Completed', email: 'rem09-completed@test.local', senha: 'hash', nivel_ensino: 'Fundamental I' });
+  const newUser = await userModel.create({ nome: 'Synthetic New', email: 'rem09-new@test.local', senha: 'hash', nivel_ensino: 'Fundamental I' });
+  const completedAuth = `Bearer ${jwt.sign({ id: completedUser.id }, process.env.JWT_SECRET)}`;
+  const newAuth = `Bearer ${jwt.sign({ id: newUser.id }, process.env.JWT_SECRET)}`;
+  const completedAttempt = await run(
+    "INSERT INTO diagnosticos (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, data_conclusao, versao_conteudo) VALUES (?, 'pre', 7, 10, 'completed', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'test-legacy')",
+    [completedUser.id]
+  );
+
+  const invalidBank = path.join(dataRoot, 'rem09-invalid.json');
+  fs.writeFileSync(invalidBank, JSON.stringify({ metadata: { status: 'approved', version: 'bad' }, questions: [] }));
+  const configuracoes = [
+    ['ausente', path.join(dataRoot, 'rem09-inexistente.json')],
+    ['inválido', invalidBank]
+  ];
+
+  for (const [descricao, arquivo] of configuracoes) {
+    await withEnvironment({ DIAGNOSTIC_QUESTIONS_FILE: arquivo }, async () => {
+      const existente = await request(app).get('/api/diagnostic').set('Authorization', completedAuth);
+      expect(existente.status).toBe(200);
+      expect(existente.body.dados.status).toBe('completed');
+      expect(existente.body.dados.attemptId).toBe(completedAttempt.lastID);
+
+      const novo = await request(app).get('/api/diagnostic').set('Authorization', newAuth);
+      expect(novo.status).toBe(503);
+      expect(novo.body.erro).toMatch(/(pré-teste|banco de questões|indisponível|configurad)/i);
+      expect(novo.text).not.toContain('diagnosticService');
+    });
+  }
+
+  const tentativasDoNovo = await new Promise((resolve, reject) => db.get(
+    'SELECT count(*) AS total FROM diagnosticos WHERE usuario_id = ?',
+    [newUser.id],
+    (error, row) => error ? reject(error) : resolve(row.total)
+  ));
+  expect(tentativasDoNovo).toBe(0);
+});
+
+test('Divergência de versão em tentativa completed responde 409, sem vazar path/stack', async () => {
+  const bancoNovo = questionBankFile('new-version-diagnostic.json', 'approved', 'v2-new');
+  const user = await userModel.create({ nome: 'Synthetic Version', email: 'version-mismatch@test.local', senha: 'hash', nivel_ensino: 'Fundamental I' });
+  const auth = `Bearer ${jwt.sign({ id: user.id }, process.env.JWT_SECRET)}`;
+  const tentativa = await run(
+    "INSERT INTO diagnosticos (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, data_conclusao, versao_conteudo) VALUES (?, 'pre', 6, 10, 'completed', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'v1-old')",
+    [user.id]
+  );
+  await run(
+    "INSERT INTO respostas_diagnostico (diagnostico_id, questao_codigo, resposta, correta) VALUES (?, 'q1', 'A', 1)",
+    [tentativa.lastID]
+  );
+
+  await withEnvironment({ DIAGNOSTIC_QUESTIONS_FILE: bancoNovo }, async () => {
+    const response = await request(app).get('/api/diagnostic').set('Authorization', auth);
+    expect(response.status).toBe(409);
+    expect(response.body.sucesso).toBe(false);
+    expect(response.body.code).toBe('DIAGNOSTIC_CONTENT_VERSION_MISMATCH');
+    expect(response.body.erro).toMatch(/outra versão/i);
+    expect(response.body.erro).not.toContain('v1-old');
+    expect(response.body.erro).not.toContain('v2-new');
+    expect(response.text).not.toContain('diagnosticService');
+    expect(response.text).not.toContain(dataRoot);
+    expect(response.text).not.toMatch(/\bat\s+\S+\s+\(/);
+  });
+
+  const persistido = await new Promise((resolve, reject) => db.get(
+    'SELECT status, versao_conteudo FROM diagnosticos WHERE id = ?',
+    [tentativa.lastID],
+    (error, row) => error ? reject(error) : resolve(row)
+  ));
+  expect(persistido).toMatchObject({ status: 'completed', versao_conteudo: 'v1-old' });
+});

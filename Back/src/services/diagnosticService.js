@@ -151,6 +151,33 @@ function assertAttemptBelongsToUser(attempt, userId) {
   return attempt;
 }
 
+// Erros de configuração do banco de questões são conhecidos e não devem bloquear
+// a revisão de uma tentativa já concluída (REM-09). A divergência de versão NÃO
+// é configuração: é conflito de estado (409) e precisa chegar ao cliente, senão
+// questões da versão nova seriam exibidas junto com respostas da versão antiga.
+function isKnownConfigurationError(error) {
+  const code = error && error.code;
+  if (code === 'DIAGNOSTIC_CONTENT_VERSION_MISMATCH') return false;
+  return typeof code === 'string' &&
+    (code.startsWith('DIAGNOSTIC_CONTENT_') || code.startsWith('DIAGNOSTIC_DRAFT_'));
+}
+
+function montarRespostaDiagnostico(attempt, bank, answers, bancoIndisponivel = false) {
+  const resposta = {
+    attemptId: attempt.id,
+    status: attempt.status,
+    versaoConteudo: attempt.versao_conteudo || null,
+    pontuacao: attempt.status === 'completed' ? attempt.pontuacao : null,
+    totalQuestoes: 10,
+    answers: Object.fromEntries(answers.map((answer) => [answer.questao_codigo, answer.resposta])),
+    // As questões são devolvidas também após a conclusão para permitir a consulta das respostas.
+    // Nunca expomos correctOptionId: o pré-teste é instrumento de percepção, não avaliativo.
+    questions: bank ? bank.questions.map(({ id, prompt, options }) => ({ id, prompt, options })) : []
+  };
+  if (bancoIndisponivel) resposta.bancoIndisponivel = true;
+  return resposta;
+}
+
 const diagnosticService = {
   initialize: async () => {
     try {
@@ -169,8 +196,34 @@ const diagnosticService = {
 
   getForUser: async (userId) => {
     userId = await requireActiveUserId(userId);
-    const bank = loadQuestionBank();
+    // REM-09: a tentativa é consultada ANTES do banco de questões. Quem já concluiu
+    // não pode ser bloqueado por uma configuração inválida/ausente do pré-teste.
     let attempt = await queryGet(db, "SELECT * FROM diagnosticos WHERE usuario_id = ? AND tipo = 'pre'", [userId]);
+
+    if (attempt && attempt.status === 'completed') {
+      let bank = null;
+      let bancoIndisponivel = false;
+      try {
+        bank = loadQuestionBank();
+        // A checagem de versão é preservada quando o banco está disponível.
+        if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) {
+          throw versionMismatch();
+        }
+      } catch (error) {
+        if (!isKnownConfigurationError(error)) throw error;
+        // O aluno já concluiu: mantemos a revisão disponível, sem inventar questões.
+        // Aviso controlado, sem path/stack (o problema é de configuração do servidor).
+        logger.warn('diagnostic_review_bank_unavailable', { attemptId: attempt.id, code: error.code });
+        bancoIndisponivel = true;
+      }
+      attempt = assertAttemptBelongsToUser(attempt, userId);
+      const answers = await queryAll(db, 'SELECT questao_codigo, resposta FROM respostas_diagnostico WHERE diagnostico_id = ?', [attempt.id]);
+      return montarRespostaDiagnostico(attempt, bank, answers, bancoIndisponivel);
+    }
+
+    // Sem tentativa ou com tentativa in_progress o banco continua sendo necessário
+    // para criar/atualizar a tentativa: a indisponibilidade segue como 503 legível.
+    const bank = loadQuestionBank();
     if (!attempt) {
       attempt = await db.withTransaction(async (tx) => {
         await tx.run("INSERT OR IGNORE INTO diagnosticos (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, versao_conteudo) VALUES (?, 'pre', NULL, 10, 'in_progress', CURRENT_TIMESTAMP, ?)", [userId, bank.metadata.version]);
@@ -187,17 +240,7 @@ const diagnosticService = {
     attempt = assertAttemptBelongsToUser(attempt, userId);
 
     const answers = await queryAll(db, 'SELECT questao_codigo, resposta FROM respostas_diagnostico WHERE diagnostico_id = ?', [attempt.id]);
-    return {
-      attemptId: attempt.id,
-      status: attempt.status,
-      versaoConteudo: attempt.versao_conteudo || null,
-      pontuacao: attempt.status === 'completed' ? attempt.pontuacao : null,
-      totalQuestoes: 10,
-      answers: Object.fromEntries(answers.map((answer) => [answer.questao_codigo, answer.resposta])),
-      // As questões são devolvidas também após a conclusão para permitir a consulta das respostas.
-      // Nunca expomos correctOptionId: o pré-teste é instrumento de percepção, não avaliativo.
-      questions: bank.questions.map(({ id, prompt, options }) => ({ id, prompt, options }))
-    };
+    return montarRespostaDiagnostico(attempt, bank, answers);
   },
 
   submit: async (userId, submittedAnswers) => {
