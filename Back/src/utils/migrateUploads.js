@@ -11,6 +11,18 @@ function queryAll(sql, params = []) {
   return new Promise((resolve, reject) => db.all(sql, params, (error, rows) => error ? reject(error) : resolve(rows)));
 }
 
+// REM-19: evidências já migradas para BLOB são servidas em
+// /api/progress/evidencias/:token/foto (progressService.js:157). Antes essa URL
+// era tratada como caminho de arquivo legado e classificada como "missing".
+function isMigratedBlobUrl(raw) {
+  try {
+    const pathname = new URL(raw, 'http://local.invalid').pathname;
+    return /^\/api\/progress\/evidencias\/[^/]+\/foto\/?$/.test(pathname);
+  } catch (_) {
+    return false;
+  }
+}
+
 async function main() {
   await db.initDatabase();
   const references = await queryAll('SELECT id, foto_url FROM evidencias WHERE foto_url IS NOT NULL AND foto_url <> \'\' ORDER BY id');
@@ -18,7 +30,7 @@ async function main() {
 
   for (const reference of references) {
     const raw = String(reference.foto_url);
-    if (raw.startsWith('/uploads/')) { report.alreadyMigrated++; continue; }
+    if (raw.startsWith('/uploads/') || isMigratedBlobUrl(raw)) { report.alreadyMigrated++; continue; }
     const relative = raw.replace(/^[/\\]+/, '').replace(/^uploads[/\\]/i, '');
     const source = path.resolve(path.isAbsolute(raw) ? raw : path.join(legacyUploadsDir, relative));
     if (!source.startsWith(`${legacyUploadsDir}${path.sep}`)) { report.unsafe.push(reference.id); continue; }
