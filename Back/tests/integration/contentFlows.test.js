@@ -169,6 +169,9 @@ describe('PB-11 — contentController / contentService', () => {
       expect(response.body.dados.quiz).toHaveLength(1);
       expect(response.body.dados.quiz[0].opcoes).toHaveLength(1);
       expect(response.body.dados.quiz[0].opcoes[0].texto).toBe('Resposta certa');
+      // P0: a projeção pública nunca deve expor o gabarito.
+      expect(response.body.dados.quiz[0].opcoes[0]).not.toHaveProperty('correta');
+      expect(Object.keys(response.body.dados.quiz[0].opcoes[0]).sort()).toEqual(['id', 'ordem', 'questoes_id', 'texto']);
     });
   });
 
