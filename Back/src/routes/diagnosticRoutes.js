@@ -7,6 +7,59 @@ router.use(authMiddleware);
 
 /**
  * @openapi
+ * /diagnostic/answers:
+ *   put:
+ *     tags: [Diagnostic]
+ *     summary: Salva respostas parciais sem concluir a tentativa (interrupção/retomada)
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       '200': { description: Tentativa in_progress com as respostas já gravadas }
+ *       '401': { description: Token ausente, inválido ou de conta removida }
+ *       '409': { description: Tentativa concluída ou versão divergente }
+ *       '422': { description: Respostas vazias, duplicadas ou fora do banco apresentado }
+ *       '503': { description: Banco de questões indisponível }
+ */
+router.put('/answers', diagnosticController.saveAnswers);
+
+/**
+ * @openapi
+ * /diagnostic/attempt/{tipo}:
+ *   get:
+ *     tags: [Diagnostic]
+ *     summary: Consulta somente leitura de tentativa pre ou pos do usuário autenticado
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: tipo
+ *         required: true
+ *         schema: { type: string, enum: [pre, pos] }
+ *     responses:
+ *       '200': { description: Tentativa com questões e respostas, sem gabarito }
+ *       '400': { description: Tipo inválido }
+ *       '401': { description: Token ausente, inválido ou de conta removida }
+ *       '404': { description: Nenhuma tentativa deste tipo para a conta }
+ *       '409': { description: Versão do conteúdo diferente da tentativa }
+ */
+router.get('/attempt/:tipo', diagnosticController.getAttempt);
+
+/**
+ * @openapi
+ * /diagnostic/pareamento:
+ *   get:
+ *     tags: [Diagnostic]
+ *     summary: Pareamento técnico das tentativas pre e pos da conta autenticada
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       '200': { description: Resumo das tentativas pre/pos (nulas quando inexistentes) }
+ *       '401': { description: Token ausente, inválido ou de conta removida }
+ */
+router.get('/pareamento', diagnosticController.getPair);
+
+/**
+ * @openapi
  * /diagnostic/:
  *   get:
  *     tags: [Diagnostic]

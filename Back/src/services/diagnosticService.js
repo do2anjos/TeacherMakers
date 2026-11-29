@@ -3,6 +3,7 @@ const path = require('path');
 const db = require('../config/database');
 const logger = require('../config/logger');
 const userModel = require('../models/userModel');
+const diagnosticModel = require('../models/diagnosticModel');
 
 const backendRoot = path.resolve(__dirname, '../..');
 const optionIds = ['A', 'B', 'C', 'D'];
@@ -162,6 +163,66 @@ function isKnownConfigurationError(error) {
     (code.startsWith('DIAGNOSTIC_CONTENT_') || code.startsWith('DIAGNOSTIC_DRAFT_'));
 }
 
+function validationError(message) {
+  const error = new Error(message);
+  error.status = 422;
+  return error;
+}
+
+// partial=true: 1..N respostas salvas sem fechar a tentativa (interrupção/retomada).
+// partial=false: as 10 questões devem ser respondidas antes da conclusão.
+function validateAnswers(submittedAnswers, questions, partial = false) {
+  const tamanhoValido = Array.isArray(submittedAnswers) && (partial
+    ? submittedAnswers.length >= 1 && submittedAnswers.length <= questions.length
+    : submittedAnswers.length === questions.length);
+  if (!tamanhoValido) {
+    throw validationError(partial
+      ? 'Informe ao menos uma resposta válida do pré-teste.'
+      : 'Responda às 10 questões antes de concluir o pré-teste.');
+  }
+
+  const answerMap = new Map();
+  for (const answer of submittedAnswers) {
+    if (!answer?.questionId || !answer?.optionId || answerMap.has(answer.questionId)) {
+      throw validationError('As respostas do pré-teste são inválidas ou duplicadas.');
+    }
+    answerMap.set(answer.questionId, answer.optionId);
+  }
+  if (!partial && questions.some((question) => !answerMap.has(question.id))) {
+    throw validationError('É necessário responder a todas as questões.');
+  }
+
+  const questionsById = new Map(questions.map((question) => [question.id, question]));
+  for (const [questionId, optionId] of answerMap) {
+    const question = questionsById.get(questionId);
+    if (!question || !question.options.some((option) => option.id === optionId)) {
+      throw validationError('Uma ou mais alternativas não pertencem às questões apresentadas.');
+    }
+  }
+  return answerMap;
+}
+
+function alreadyCompletedError() {
+  const error = new Error('O pré-teste deste perfil já foi concluído.');
+  error.status = 409;
+  error.code = 'DIAGNOSTIC_ALREADY_COMPLETED';
+  return error;
+}
+
+function attemptNotFoundError() {
+  const error = new Error('Nenhuma tentativa diagnóstica foi registrada para este perfil.');
+  error.status = 404;
+  error.code = 'DIAGNOSTIC_ATTEMPT_NOT_FOUND';
+  return error;
+}
+
+function invalidAttemptTypeError() {
+  const error = new Error('Tipo de tentativa diagnóstica inválido. Use pre ou pos.');
+  error.status = 400;
+  error.code = 'DIAGNOSTIC_INVALID_TYPE';
+  return error;
+}
+
 function montarRespostaDiagnostico(attempt, bank, answers, bancoIndisponivel = false) {
   const resposta = {
     attemptId: attempt.id,
@@ -198,7 +259,7 @@ const diagnosticService = {
     userId = await requireActiveUserId(userId);
     // REM-09: a tentativa é consultada ANTES do banco de questões. Quem já concluiu
     // não pode ser bloqueado por uma configuração inválida/ausente do pré-teste.
-    let attempt = await queryGet(db, "SELECT * FROM diagnosticos WHERE usuario_id = ? AND tipo = 'pre'", [userId]);
+    let attempt = await diagnosticModel.findAttempt(userId, 'pre');
 
     if (attempt && attempt.status === 'completed') {
       let bank = null;
@@ -217,7 +278,7 @@ const diagnosticService = {
         bancoIndisponivel = true;
       }
       attempt = assertAttemptBelongsToUser(attempt, userId);
-      const answers = await queryAll(db, 'SELECT questao_codigo, resposta FROM respostas_diagnostico WHERE diagnostico_id = ?', [attempt.id]);
+      const answers = await diagnosticModel.findAnswers(attempt.id);
       return montarRespostaDiagnostico(attempt, bank, answers, bancoIndisponivel);
     }
 
@@ -225,21 +286,19 @@ const diagnosticService = {
     // para criar/atualizar a tentativa: a indisponibilidade segue como 503 legível.
     const bank = loadQuestionBank();
     if (!attempt) {
-      attempt = await db.withTransaction(async (tx) => {
-        await tx.run("INSERT OR IGNORE INTO diagnosticos (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, versao_conteudo) VALUES (?, 'pre', NULL, 10, 'in_progress', CURRENT_TIMESTAMP, ?)", [userId, bank.metadata.version]);
-        return tx.get("SELECT * FROM diagnosticos WHERE usuario_id = ? AND tipo = 'pre'", [userId]);
-      });
-    } else if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) {
-      throw versionMismatch();
+      attempt = await db.withTransaction((tx) => diagnosticModel.ensureAttempt(tx, userId, 'pre', bank.metadata.version));
     } else if (!attempt.versao_conteudo && attempt.status === 'in_progress') {
-      attempt = await db.withTransaction(async (tx) => {
-        await tx.run('UPDATE diagnosticos SET versao_conteudo = ? WHERE id = ? AND versao_conteudo IS NULL', [bank.metadata.version, attempt.id]);
-        return tx.get('SELECT * FROM diagnosticos WHERE id = ? AND usuario_id = ?', [attempt.id, userId]);
-      });
+      attempt = await db.withTransaction((tx) => diagnosticModel.setVersionIfNull(tx, userId, attempt.id, bank.metadata.version));
     }
     attempt = assertAttemptBelongsToUser(attempt, userId);
+    // INSERT OR IGNORE pode ter encontrado uma linha criada por outra requisição
+    // (troca de versão durante o deploy). Nunca entregue questões de um banco
+    // diferente do registrado na tentativa: isso misturaria instrumento e histórico.
+    if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) {
+      throw versionMismatch();
+    }
 
-    const answers = await queryAll(db, 'SELECT questao_codigo, resposta FROM respostas_diagnostico WHERE diagnostico_id = ?', [attempt.id]);
+    const answers = await diagnosticModel.findAnswers(attempt.id);
     return montarRespostaDiagnostico(attempt, bank, answers);
   },
 
@@ -247,47 +306,104 @@ const diagnosticService = {
     userId = await requireActiveUserId(userId);
     const bank = loadQuestionBank();
     const questions = bank.questions;
-    if (!Array.isArray(submittedAnswers) || submittedAnswers.length !== 10) {
-      const error = new Error('Responda às 10 questões antes de concluir o pré-teste.'); error.status = 422; throw error;
-    }
-    const answerMap = new Map();
-    for (const answer of submittedAnswers) {
-      if (!answer?.questionId || !answer?.optionId || answerMap.has(answer.questionId)) {
-        const error = new Error('As respostas do pré-teste são inválidas ou duplicadas.'); error.status = 422; throw error;
-      }
-      answerMap.set(answer.questionId, answer.optionId);
-    }
-    if (questions.some((question) => !answerMap.has(question.id))) {
-      const error = new Error('É necessário responder a todas as questões.'); error.status = 422; throw error;
-    }
-    for (const question of questions) {
-      if (!question.options.some((option) => option.id === answerMap.get(question.id))) {
-        const error = new Error('Uma ou mais alternativas não pertencem às questões apresentadas.'); error.status = 422; throw error;
-      }
-    }
+    const answerMap = validateAnswers(submittedAnswers, questions, false);
 
     return db.withTransaction(async (tx) => {
-      await tx.run("INSERT OR IGNORE INTO diagnosticos (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, versao_conteudo) VALUES (?, 'pre', NULL, 10, 'in_progress', CURRENT_TIMESTAMP, ?)", [userId, bank.metadata.version]);
-      const attempt = assertAttemptBelongsToUser(await tx.get("SELECT * FROM diagnosticos WHERE usuario_id = ? AND tipo = 'pre'", [userId]), userId);
-      if (attempt.status === 'completed') { const error = new Error('O pré-teste deste perfil já foi concluído.'); error.status = 409; throw error; }
+      const attempt = assertAttemptBelongsToUser(
+        await diagnosticModel.ensureAttempt(tx, userId, 'pre', bank.metadata.version), userId
+      );
+      if (attempt.status === 'completed') throw alreadyCompletedError();
       if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) throw versionMismatch();
       if (!attempt.versao_conteudo) {
-        await tx.run('UPDATE diagnosticos SET versao_conteudo = ? WHERE id = ?', [bank.metadata.version, attempt.id]);
+        await diagnosticModel.setVersionIfNull(tx, userId, attempt.id, bank.metadata.version);
       }
       let score = 0;
+      const answers = [];
       for (const question of questions) {
         const selected = answerMap.get(question.id);
         const correct = selected === question.correctOptionId;
         score += correct ? 1 : 0;
-        await tx.run(`
-          INSERT INTO respostas_diagnostico (diagnostico_id, questao_codigo, resposta, correta)
-          VALUES (?, ?, ?, ?)
-          ON CONFLICT(diagnostico_id, questao_codigo) DO UPDATE SET resposta = excluded.resposta, correta = excluded.correta
-        `, [attempt.id, question.id, selected, correct ? 1 : 0]);
+        answers.push({ questao_codigo: question.id, resposta: selected, correta: correct ? 1 : 0 });
       }
-      await tx.run("UPDATE diagnosticos SET pontuacao = ?, status = 'completed', data_conclusao = CURRENT_TIMESTAMP WHERE id = ?", [score, attempt.id]);
+      await diagnosticModel.upsertAnswers(tx, attempt.id, answers);
+      await diagnosticModel.completeAttempt(tx, attempt.id, score);
       return { attemptId: attempt.id, versaoConteudo: bank.metadata.version, pontuacao: score, totalQuestoes: 10, percentual: score * 10, status: 'completed' };
     });
+  },
+
+  // Interrupção/retomada: grava respostas parciais sem calcular nota nem fechar a
+  // tentativa. O GET seguinte devolve essas respostas ao mesmo usuário autenticado.
+  saveAnswers: async (userId, submittedAnswers) => {
+    userId = await requireActiveUserId(userId);
+    const bank = loadQuestionBank();
+    const answerMap = validateAnswers(submittedAnswers, bank.questions, true);
+
+    return db.withTransaction(async (tx) => {
+      let attempt = assertAttemptBelongsToUser(
+        await diagnosticModel.ensureAttempt(tx, userId, 'pre', bank.metadata.version), userId
+      );
+      if (attempt.status === 'completed') throw alreadyCompletedError();
+      if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) throw versionMismatch();
+      if (!attempt.versao_conteudo) {
+        // A linha devolvida pelo modelo já contém a versão gravada: usá-la evita
+        // responder versaoConteudo: null para uma tentativa recém-versionada.
+        attempt = assertAttemptBelongsToUser(
+          await diagnosticModel.setVersionIfNull(tx, userId, attempt.id, bank.metadata.version), userId
+        );
+      }
+      const questionsById = new Map(bank.questions.map((question) => [question.id, question]));
+      const answers = [...answerMap].map(([questao_codigo, resposta]) => ({
+        questao_codigo,
+        resposta,
+        correta: resposta === questionsById.get(questao_codigo).correctOptionId ? 1 : 0
+      }));
+      await diagnosticModel.upsertAnswers(tx, attempt.id, answers);
+      return montarRespostaDiagnostico(attempt, bank, await diagnosticModel.findAnswers(attempt.id, tx));
+    });
+  },
+
+  // Consulta somente leitura de uma tentativa por tipo ('pre'/'pos'). Não cria
+  // tentativa, não expõe gabarito e nunca inventa pós-teste inexistente.
+  getAttemptForUser: async (userId, tipo) => {
+    userId = await requireActiveUserId(userId);
+    const normalizedTipo = typeof tipo === 'string' ? tipo.toLowerCase() : '';
+    if (!['pre', 'pos'].includes(normalizedTipo)) throw invalidAttemptTypeError();
+    const attempt = await diagnosticModel.findAttempt(userId, normalizedTipo);
+    if (!attempt) throw attemptNotFoundError();
+
+    let bank = null;
+    let bancoIndisponivel = false;
+    try {
+      bank = loadQuestionBank();
+      if (attempt.versao_conteudo && attempt.versao_conteudo !== bank.metadata.version) throw versionMismatch();
+    } catch (error) {
+      if (!isKnownConfigurationError(error)) throw error;
+      logger.warn('diagnostic_attempt_bank_unavailable', { attemptId: attempt.id, tipo: normalizedTipo, code: error.code });
+      bancoIndisponivel = true;
+    }
+
+    assertAttemptBelongsToUser(attempt, userId);
+    return montarRespostaDiagnostico(attempt, bank, await diagnosticModel.findAnswers(attempt.id), bancoIndisponivel);
+  },
+
+  // Pareamento técnico: as duas tentativas da MESMA conta, sem expor e-mail ou
+  // dados de outras contas. 'pareado' indica presença das duas linhas, não juízo
+  // sobre a qualidade/colheita científica dos dados.
+  getPairForUser: async (userId) => {
+    userId = await requireActiveUserId(userId);
+    const pair = await diagnosticModel.findPair(userId);
+    const summarize = (attempt) => attempt ? {
+      attemptId: attempt.id,
+      tipo: attempt.tipo,
+      status: attempt.status,
+      versaoConteudo: attempt.versao_conteudo || null,
+      pontuacao: attempt.status === 'completed' ? attempt.pontuacao : null,
+      dataInicio: attempt.data_inicio || null,
+      dataConclusao: attempt.data_conclusao || null
+    } : null;
+    const pre = summarize(pair.pre);
+    const pos = summarize(pair.pos);
+    return { pre, pos, pareado: Boolean(pre && pos) };
   }
 };
 
