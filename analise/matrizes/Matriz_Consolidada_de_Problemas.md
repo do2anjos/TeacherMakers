@@ -1,11 +1,10 @@
 # Matriz Consolidada de Problemas e Plano de Ação
-## Sistema: TeacherMakers (v2.0 — atualizada em 25/11/2026)
+## Sistema: TeacherMakers (v2.3 — atualizada em 29/11/2026)
 
-**Versão:** 2.0 (atualização da matriz v1.0)
-**Data de atualização:** 25 de novembro de 2026
+**Versão:** 2.3 (consolidação final PB-10)
+**Data de atualização:** 29 de novembro de 2026
 **Fonte canônica:** `analise/matrizes/Matriz_Consolidada_de_Problemas.xlsx`
 **Cópia histórica preservada:** `Dossie_Avaliacao_Qualidade/04_EVIDENCIAS_E_PROBLEMAS/Matriz_Consolidada_de_Problemas.xlsx` (não alterada)
-
 **Finalidade:** manter a rastreabilidade da evolução do TeacherMakers, distinguindo problemas resolvidos, parcialmente resolvidos, pendentes e não validados, com evidência verificável para cada registro.
 
 ---
@@ -68,13 +67,13 @@
 | Históricos preservados (PB-01 a PB-08) | 8 |
 | Incorporados do backlog (PB-09 a PB-12) | 4 |
 | Novos nesta auditoria (PB-13 a PB-18) | 6 |
-| Resolvidos | 14 |
-| Parcialmente resolvidos | 3 |
+| Resolvidos | 16 |
+| Parcialmente resolvidos | 0 |
 | Pendentes | 1 |
 | Não validados | 1 |
 | Superados / duplicados / reavaliar | 0 |
 
-**Painel de acompanhamento (planilha):** a aba `Painel de acompanhamento` consolida a situação em Realizado (14), Em análise (3), Pendente (1) e Passível de eliminação (0), com o detalhamento por código.
+**Painel de acompanhamento (planilha):** Realizado (16), Em análise (1), Pendente (1) e Passível de eliminação (0). Em análise agrega parcialmente resolvidos e não validados.
 
 ---
 
