@@ -21,6 +21,9 @@ module.exports = {
     'src/controllers/authController.js': { statements: 90, branches: 80, functions: 100, lines: 90 },
     'src/controllers/contentController.js': { statements: 90, branches: 90, functions: 90, lines: 90 },
     'src/services/authService.js': { statements: 95, branches: 95, functions: 100, lines: 95 },
-    'src/services/contentService.js': { statements: 90, branches: 75, functions: 85, lines: 90 }
+    'src/services/contentService.js': { statements: 90, branches: 75, functions: 85, lines: 90 },
+    'src/services/diagnosticService.js': { statements: 85, branches: 75, functions: 90, lines: 85 },
+    'src/controllers/diagnosticController.js': { statements: 90, branches: 90, functions: 90, lines: 90 },
+    'src/middlewares/errorHandler.js': { statements: 90, branches: 85, functions: 90, lines: 90 }
   }
 };
