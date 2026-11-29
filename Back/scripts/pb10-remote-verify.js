@@ -86,7 +86,7 @@ function newChildReader(token, userId, praticaId) {
 
 async function callRenderRestart(serviceId) {
   if (typeof fetch !== 'function') return fail('runtime sem fetch para o restart opcional do Render');
-  const response = await fetch(`https://api.render.com/v1/services/${encodeURIComponent(serviceId)}/restarts`, {
+  const response = await fetch(`https://api.render.com/v1/services/${encodeURIComponent(serviceId)}/restart`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.RENDER_API_KEY}`,
