@@ -12,9 +12,13 @@ if (!Number.isSafeInteger(maxUploadBytes) || maxUploadBytes < 1024 || maxUploadB
   throw new Error('UPLOAD_MAX_BYTES must be an integer between 1024 and 52428800.');
 }
 const configuredDatabase = process.env.DATABASE_URL;
-const databasePath = configuredDatabase
-  ? path.resolve(path.isAbsolute(configuredDatabase) ? configuredDatabase : path.join(dataRoot, configuredDatabase))
-  : path.join(dataRoot, 'database.sqlite');
+// ':memory:' é um valor especial do sqlite3, não um nome de arquivo. Resolvê-lo
+// como caminho (especialmente no Windows) gera SQLITE_CANTOPEN no boot local.
+const databasePath = configuredDatabase === ':memory:'
+  ? ':memory:'
+  : configuredDatabase
+    ? path.resolve(path.isAbsolute(configuredDatabase) ? configuredDatabase : path.join(dataRoot, configuredDatabase))
+    : path.join(dataRoot, 'database.sqlite');
 
 async function ensureStorage() {
   // As evidências são gravadas como BLOB no banco; disco local é opcional.
