@@ -43,6 +43,13 @@ const authService = {
       throw erro;
     }
 
+    // Nunca deixe o jsonwebtoken lançar um erro cru (500) quando a chave estiver ausente.
+    if (!process.env.JWT_SECRET) {
+      const erro = new Error('Serviço de autenticação indisponível. Contate o suporte.');
+      erro.status = 503;
+      throw erro;
+    }
+
     const token = jwt.sign(
       { id: usuario.id, email: usuario.email },
       process.env.JWT_SECRET,
