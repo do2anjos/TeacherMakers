@@ -18,9 +18,49 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Back/package-lock.json
+          cache-dependency-path: |
+            Back/package-lock.json
+            Front/package-lock.json
       - run: npm ci
+      - name: Install frontend dependencies (jsdom harness)
+        working-directory: .
+        run: npm ci --prefix Front
       - run: npm run test:coverage
         env:
           NODE_ENV: test
           JWT_SECRET: ci-test-secret
+      # Gate explícito por pacote: o step anterior rodava no working-directory
+      # padrão (Back) mas com nome genérico, deixando Front de fora e tornando
+      # impossível conferir o escopo auditado. A raiz não declara dependências
+      # de produção (package.json sem "dependencies" e lockfile só com a entrada
+      # ""), então não há superfície para `npm audit --omit=dev` ali; o step
+      # abaixo apenas guarda essa premissa e documenta a decisão.
+      - name: Dependency audit (produção — Back)
+        working-directory: Back
+        run: npm audit --omit=dev --audit-level=high
+      - name: Dependency audit (produção — Front)
+        working-directory: Front
+        run: npm audit --omit=dev --audit-level=high
+      - name: Root production dependencies check (audit não aplicável na raiz)
+        working-directory: .
+        shell: bash
+        run: |
+          node -e '
+            const p = require("./package.json");
+            const total = Object.keys(p.dependencies || {}).length;
+            if (total > 0) {
+              console.error("Root passou a ter dependências de produção; inclua a raiz no gate de auditoria.");
+              process.exit(1);
+            }
+            console.log("Root sem dependências de produção: auditoria --omit=dev aplicada apenas a Back e Front.");
+          '
+      - name: Frontend DOM tests (jsdom, scripts reais)
+        working-directory: .
+        run: npm test --prefix Front
+      - name: Frontend syntax check
+        working-directory: .
+        shell: bash
+        run: |
+          for file in Front/public/script/*.js; do
+            node --check "$file"
+          done
