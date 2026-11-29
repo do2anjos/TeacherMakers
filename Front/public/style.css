@@ -20,6 +20,7 @@
   --text-muted:    #555;
   --text-light:    #666;
   --bg:            #fafafa;
+  --bg-soft:       #f4f5f9; /* superfície secundária: cards de auth, ilhas de conteúdo */
   --white:         #fff;
   --border:        #e8e8e8;
   --destructive:   #e53e3e;
@@ -27,6 +28,12 @@
   --shadow-sm:     0 2px 8px  rgba(0,0,0,.05);
   --shadow-md:     0 4px 20px rgba(0,0,0,.08);
   --shadow-lg:     0 8px 30px rgba(0,0,0,.12);
+  --feedback-ok-bg:     #ecfdf5;
+  --feedback-ok-border: #10b981;
+  --feedback-ok-text:   #065f46;
+  --feedback-err-bg:     #fef2f2;
+  --feedback-err-border: #ef4444;
+  --feedback-err-text:   #b91c1c;
 }
 
 /* ═══════════════════════════════════════════
@@ -795,15 +802,46 @@ body.modal-open                { overflow: hidden; }
 /* ═══════════════════════════════════════════
    DASHBOARD LAYOUT — Sidebar + Content
 ═══════════════════════════════════════════ */
+/* ── Botão hambúrguer (3 barras → X) ── */
 .sidebar-toggle {
-  display: none;
-  background: none;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-right: .75rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
   cursor: pointer;
-  padding: .25rem;
   color: var(--text);
+  transition: background .2s ease, border-color .2s ease;
 }
+.sidebar-toggle:hover { background: var(--bg); border-color: var(--border); }
+.sidebar-toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .sidebar-toggle svg { width: 1.4rem; height: 1.4rem; }
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 22px;
+  height: 22px;
+}
+.hamburger > span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.sidebar-toggle.open .hamburger > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.sidebar-toggle.open .hamburger > span:nth-child(2) { opacity: 0; }
+.sidebar-toggle.open .hamburger > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 .dashboard-wrapper {
   display: flex;
@@ -868,6 +906,22 @@ body.modal-open                { overflow: hidden; }
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  transition: width .25s ease, opacity .2s ease, border-color .2s ease;
+}
+
+/* Desktop: o hambúrguer recolhe a sidebar e o conteúdo ocupa a largura toda. */
+@media (min-width: 769px) {
+  .dashboard-wrapper.sidebar-collapsed .sidebar {
+    width: 0;
+    min-width: 0;
+    opacity: 0;
+    border-right-color: transparent;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* O overlay só faz sentido no layout mobile (deslizamento).
+     Mais específico que a regra geral para não ser sobrescrito por ela. */
+  body .sidebar-overlay.open { display: none; }
 }
 
 .sidebar-nav {
@@ -1092,8 +1146,9 @@ body.modal-open                { overflow: hidden; }
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.35);
-  z-index: 49;
+  /* Não escurece a página: serve apenas para capturar o clique de fechar. */
+  background: transparent;
+  z-index: 90;
 }
 .sidebar-overlay.open { display: block; }
 
@@ -1321,19 +1376,26 @@ body.modal-open                { overflow: hidden; }
 /* ═══════════════════════════════════════════
    DARK MODE
 ═══════════════════════════════════════════ */
-body.dark {
+html.dark {
   --bg:        #0f1117;
+  --bg-soft:   #1a1d2e; /* REM-11: --bg-soft não existia e deixava .auth-card transparente */
   --white:     #1a1d2e;
   --text:      #e8eaf0;
   --text-muted:#9aa0b4;
   --text-light:#9aa0b4;
   --border:    #2a2d3e;
+  --feedback-ok-bg:     rgba(22, 163, 74, 0.16);
+  --feedback-ok-border: #16a34a;
+  --feedback-ok-text:   #bbf7d0;
+  --feedback-err-bg:     rgba(220, 38, 38, 0.16);
+  --feedback-err-border: #b91c1c;
+  --feedback-err-text:   #fca5a5;
 }
-body.dark nav,
-body.dark .navbar    { background: var(--white); }
-body.dark .sidebar   { background: var(--white); }
-body.dark .dash-header { background: var(--white); border-color: var(--border); }
-body.dark .auth-card {
+html.dark nav,
+html.dark .navbar    { background: var(--white); }
+html.dark .sidebar   { background: var(--white); }
+html.dark .dash-header { background: var(--white); border-color: var(--border); }
+html.dark .auth-card {
   background: var(--bg-soft);
   border-color: var(--border);
 }
@@ -1357,18 +1419,18 @@ body.dark .auth-card {
     padding: 4rem 1rem 3rem;
   }
   
-  /* Sidebar (Esconder em mobile por padrão - requer JS futuro se quiser toggle-able) */
+  /* Sidebar desliza para fora da tela; o hambúrguer a traz de volta. */
   .sidebar {
     position: fixed;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform .25s ease, box-shadow .25s ease;
     z-index: 9999;
   }
   .sidebar.open {
     transform: translateX(0);
   }
   .sidebar-toggle {
-    display: block; /* Mostra botão hambúrguer no header */
+    display: inline-flex; /* botão hambúrguer sempre disponível */
   }
 
   /* Dashboard Header e Coluna Principal */
@@ -1412,9 +1474,6 @@ body.dark .auth-card {
 }
 
 @media (max-width: 768px) {
-  /* Toggle aparece no header — só mostrar (o header já gerencia o layout) */
-  .sidebar-toggle { display: block; }
-
   /* Header mais compacto no mobile */
   .dash-header { padding: .9rem 1rem; }
   .dash-greeting-title { font-size: 1.1rem; }
@@ -1422,16 +1481,17 @@ body.dark .auth-card {
 
   .sidebar {
     position: fixed;
-    left: -260px;
     top: 0;
-    z-index: 200;
-    width: 240px;
+    left: 0;
+    z-index: 9999;
+    width: min(280px, 85vw);
     height: 100vh;
-    transition: left .25s ease;
+    transform: translateX(-100%);
+    transition: transform .25s ease, box-shadow .25s ease;
     box-shadow: none;
   }
   .sidebar.open {
-    left: 0;
+    transform: translateX(0);
     box-shadow: var(--shadow-lg);
   }
 
@@ -1967,6 +2027,16 @@ body.dark .auth-card {
 .video-play-btn:hover { transform: scale(1.1); background: var(--primary-dark); }
 .video-play-btn svg { width: 1.8rem; height: 1.8rem; fill: #fff; margin-left: .2rem; }
 
+/* REM-22: estado visível quando não há URL de vídeo válida */
+.video-unavailable {
+  margin: 0;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: #e8eaf0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 /* Quiz layout */
 .quiz-question { margin-bottom: 2rem; }
 .quiz-question h4 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--text); }
@@ -1983,7 +2053,19 @@ body.dark .auth-card {
 }
 .quiz-opt:hover { background: var(--bg); }
 .quiz-opt.selected { border-color: var(--primary); background: var(--primary-light); }
-.quiz-opt input { display: none; }
+/* Mantém o input focável para leitor de tela/teclado, sem exibi-lo visualmente. */
+.quiz-opt { position: relative; }
+.quiz-opt input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.quiz-opt:focus-within {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
 .quiz-opt-marker {
   width: 1.25rem; height: 1.25rem;
   border-radius: 50%;
@@ -2921,96 +3003,151 @@ textarea.form-textarea:focus { border-color: var(--primary); outline: none; }
 }
 
 /* ── DARK MODE ── */
-body.dark .diagnostic-summary.is-pending {
+html.dark .diagnostic-summary.is-pending {
   background: linear-gradient(110deg, rgba(220, 38, 38, 0.16) 0%, var(--white) 70%);
   border-color: #7f1d1d;
   border-left-color: #ef4444;
 }
 
-body.dark .diagnostic-summary.is-pending .diagnostic-status {
+html.dark .diagnostic-summary.is-pending .diagnostic-status {
   background: rgba(220, 38, 38, 0.25);
   color: #fca5a5;
   border-color: #7f1d1d;
 }
 
-body.dark .diagnostic-summary.is-completed {
+html.dark .diagnostic-summary.is-completed {
   background: linear-gradient(110deg, rgba(22, 163, 74, 0.16) 0%, var(--white) 70%);
   border-color: #14532d;
   border-left-color: #22c55e;
 }
 
-body.dark .diagnostic-summary.is-completed .diagnostic-status {
+html.dark .diagnostic-summary.is-completed .diagnostic-status {
   background: rgba(22, 163, 74, 0.25);
   color: #86efac;
   border-color: #14532d;
 }
 
-body.dark .diagnostic-summary.is-unavailable {
+html.dark .diagnostic-summary.is-unavailable {
   background: linear-gradient(110deg, rgba(217, 119, 6, 0.16) 0%, var(--white) 70%);
   border-color: #78350f;
   border-left-color: #f59e0b;
 }
 
-body.dark .diagnostic-summary h2 {
+html.dark .diagnostic-summary h2 {
   color: var(--text);
 }
 
-body.dark .diagnostic-summary p {
+html.dark .diagnostic-summary p {
   color: var(--text-muted);
 }
 
-body.dark .dashboard-carousel-position {
+html.dark .dashboard-carousel-position {
   color: var(--text-muted);
 }
 
-body.dark .dashboard-carousel-arrow {
+html.dark .dashboard-carousel-arrow {
   background: var(--white);
   border-color: var(--border);
   color: var(--text);
 }
 
-body.dark .dashboard-carousel-arrow:hover:not(:disabled) {
+html.dark .dashboard-carousel-arrow:hover:not(:disabled) {
   background: var(--bg);
   color: var(--primary);
 }
 
-body.dark .achievement-summary-pill {
+html.dark .achievement-summary-pill {
   background: var(--white);
   border-color: var(--border);
   color: var(--text-muted);
 }
 
-body.dark .achievement-card {
+html.dark .achievement-card {
   background: var(--white);
   border-color: var(--border);
 }
 
-body.dark .achievement-card.is-unlocked {
+html.dark .achievement-card.is-unlocked {
   background: linear-gradient(145deg, var(--white) 0%, rgba(22, 163, 74, 0.12) 100%);
   border-color: rgba(34, 197, 94, 0.4);
 }
 
-body.dark .achievement-card.is-locked {
+html.dark .achievement-card.is-locked {
   background: var(--white);
   border-color: var(--border);
 }
 
-body.dark .achievement-title {
+html.dark .achievement-title {
   color: var(--text);
 }
 
-body.dark .achievement-desc {
+html.dark .achievement-desc {
   color: var(--text-muted);
 }
 
-body.dark .achievement-badge-pill.locked {
+html.dark .achievement-badge-pill.locked {
   background: var(--bg);
   border-color: var(--border);
   color: var(--text-muted);
 }
 
-body.dark .achievement-card-footer {
+html.dark .achievement-card-footer {
   border-top-color: var(--border);
+}
+
+/* ── REM-11: ilhas claras que ainda ignoravam o tema ── */
+html.dark .content-modal-list,
+html.dark .module-drawer-row,
+html.dark .aula-step-sidebar,
+html.dark .syllabus-card.locked,
+html.dark .intro-highlight-box,
+html.dark .pratica-dialog-box,
+html.dark .game-level.locked .level-circle {
+  background: var(--bg-soft);
+}
+
+html.dark .achievement-panel,
+html.dark .diagnostic-card,
+html.dark .practice-success-dialog {
+  background: var(--white);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.dark .achievement-panel h2,
+html.dark .achievement-card,
+html.dark .diagnostic-card h1,
+html.dark .diagnostic-kicker {
+  color: var(--text);
+}
+
+html.dark .diagnostic-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html.dark .diagnostic-option {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.dark .diagnostic-option input { accent-color: var(--primary); }
+
+html.dark .module-content-drawer.done .module-drawer-title,
+html.dark .module-drawer-row.done .aula-module-tag,
+html.dark .module-drawer-row.done .aula-title { color: #86efac; }
+
+html.dark .practice-feedback,
+html.dark #diagnostic-alert:not([hidden]) {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #b91c1c;
+}
+
+html.dark .diagnostic-success {
+  color: #bbf7d0 !important;
+  background: rgba(22, 163, 74, 0.18) !important;
+  border-color: #16a34a !important;
 }
 
 /* ── RESPONSIVO ── */
