@@ -5,13 +5,14 @@
   "main": "index.js",
   "scripts": {
     "start": "live-server public --port=3000",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/dom.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "jsdom": "^24.1.3",
     "live-server": "^1.2.2"
   }
 }
