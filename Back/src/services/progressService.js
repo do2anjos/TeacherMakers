@@ -1,5 +1,6 @@
 const progressModel = require('../models/progressModel');
 const contentModel = require('../models/contentModel');
+const userModel = require('../models/userModel');
 const contentService = require('./contentService');
 const db = require('../config/database');
 const storage = require('../config/storage');
@@ -183,14 +184,25 @@ const progressService = {
   },
 
   emitirCertificado: async (userId) => {
-    const [modulos, progressoModulos] = await Promise.all([
+    // Reemissão não revalida o progresso (comportamento anterior preservado).
+    const preexistente = await progressModel.findCertificadoByUser(userId);
+    if (preexistente) return certificateResponse(preexistente, true);
+
+    const [modulos, progressoModulos, user] = await Promise.all([
       contentModel.findAllModulos(),
-      progressModel.getUserModulosProgress(userId)
+      progressModel.getUserModulosProgress(userId),
+      userModel.findById(userId)
     ]);
 
-    const todosConcluidos = modulos.every(m => {
-      const p = progressoModulos.find(prog => prog.modulo_id === m.id);
-      return p && p.status === 'concluido' && p.percentual === 100;
+    const todosConcluidos = modulos.every((modulo) => {
+      const progresso = progressoModulos.find((p) => Number(p.modulo_id) === Number(modulo.id));
+      // Espelha contentService.js:116 (moduleComplete): o módulo intro é
+      // concluído por usuarios.onboarding_concluido, sem linha em progresso_modulo.
+      const concluidoPorOnboarding = isIntroModule(modulo) && !!user?.onboarding_concluido;
+      const concluidoPorProgresso = !!progresso
+        && progresso.status === 'concluido'
+        && Number(progresso.percentual) === 100;
+      return concluidoPorOnboarding || concluidoPorProgresso;
     });
 
     if (!todosConcluidos) {
@@ -199,11 +211,37 @@ const progressService = {
       throw erro;
     }
 
-    const codigo = `TM-${userId}-${Date.now().toString(36).toUpperCase()}`;
+    const codigo = `TM-${userId}-${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
 
-    await progressModel.createCertificado(userId, codigo, CERTIFICATE_HOURS);
+    try {
+      return await db.withTransaction(async (tx) => {
+        // Leitura + inserção atômicas: duas requisições paralelas não geram
+        // dois registros (a tabela tem UNIQUE(usuario_id)).
+        const existente = await progressModel.findCertificadoByUser(userId, tx);
+        if (existente) return certificateResponse(existente, true);
 
-    return { codigo, cargaHoraria: CERTIFICATE_HOURS, dataEmissao: new Date() };
+        await progressModel.createCertificado(userId, codigo, CERTIFICATE_HOURS, tx);
+        return { codigo, cargaHoraria: CERTIFICATE_HOURS, dataEmissao: new Date(), jaEmitido: false };
+      });
+    } catch (error) {
+      // Violação de UNIQUE(usuario_id) (ou conflito de escrita concorrente)
+      // significa que outra requisição emitiu primeiro: devolve o mesmo código.
+      if (isCertificateRaceError(error)) {
+        const existente = await progressModel.findCertificadoByUser(userId);
+        if (existente) return certificateResponse(existente, true);
+      }
+      throw error;
+    }
+  },
+
+  obterCertificado: async (userId) => {
+    const existente = await progressModel.findCertificadoByUser(userId);
+    if (!existente) return null;
+    return {
+      codigo: existente.codigo_validacao,
+      cargaHoraria: existente.carga_horaria,
+      dataEmissao: existente.data_emissao
+    };
   },
 
   reconciliarArquivosOrfaos: async (executor = db) => {
@@ -282,6 +320,31 @@ async function awardPracticeAchievements(executor, userId) {
     if (result.changes > 0) awarded.push(badge);
   }
   return awarded;
+}
+
+// Mesma regra de contentService.js:9-11 para identificar o módulo introdutório.
+function isIntroModule(modulo) {
+  return Number(modulo.id) === 0 || String(modulo.titulo || '').toLowerCase().includes('introdução');
+}
+
+function certificateResponse(registro, jaEmitido) {
+  return {
+    codigo: registro.codigo_validacao,
+    cargaHoraria: registro.carga_horaria,
+    dataEmissao: registro.data_emissao,
+    jaEmitido
+  };
+}
+
+// Reconhece violação de UNIQUE(usuario_id) e conflitos de transação concorrente
+// (SQLite/libsql), que devem ser tratados como idempotência, não como 500.
+function isCertificateRaceError(error) {
+  if (!error) return false;
+  const code = String(error.code || '').toUpperCase();
+  const message = String(error.message || '');
+  if (code.startsWith('SQLITE_CONSTRAINT') ||
+      ['SQLITE_BUSY', 'SQLITE_BUSY_SNAPSHOT', 'SQLITE_LOCKED'].includes(code)) return true;
+  return /UNIQUE constraint failed:\s*certificados\.(usuario_id|codigo_validacao)/i.test(message);
 }
 
 module.exports = progressService;

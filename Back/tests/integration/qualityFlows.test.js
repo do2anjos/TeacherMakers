@@ -245,6 +245,16 @@ delete process.env.REQUIRE_DIAGNOSTIC_PRETEST;
     const certificate = await request(app).post('/api/progress/certificado/emitir').set('Authorization', auth);
     expect(certificate.status).toBe(201);
     expect(certificate.body.dados.codigo).toMatch(/^TM-/);
+    expect(certificate.body.dados.jaEmitido).toBe(false);
+
+    const consult = await request(app).get('/api/progress/certificado').set('Authorization', auth);
+    expect(consult.status).toBe(200);
+    expect(consult.body.dados.codigo).toBe(certificate.body.dados.codigo);
+
+    const secondEmission = await request(app).post('/api/progress/certificado/emitir').set('Authorization', auth);
+    expect(secondEmission.status).toBe(200);
+    expect(secondEmission.body.dados.jaEmitido).toBe(true);
+    expect(secondEmission.body.dados.codigo).toBe(certificate.body.dados.codigo);
   });
 
   test('rejeita prática inexistente e diário ausente sem salvar evidência', async () => {
@@ -318,10 +328,43 @@ delete process.env.REQUIRE_DIAGNOSTIC_PRETEST;
     delete process.env.DIAGNOSTIC_QUESTIONS_FILE;
   });
 
-  test('onboarding remains available without a diagnostic attempt', async () => {
-    const user = await createUser('onboarding-without-diagnostic@test.local');
+  test('onboarding exige pré-teste concluído: sem tentativa responde 403 e não conclui', async () => {
+    // Alinhamento do gate: 'true' é o único valor que exige o pré-teste,
+    // tal qual contentService.pretesteGateAtivo() (ausente = não exigir).
+    const original = process.env.REQUIRE_DIAGNOSTIC_PRETEST;
+    process.env.REQUIRE_DIAGNOSTIC_PRETEST = 'true';
+    try {
+      const user = await createUser('onboarding-without-diagnostic@test.local');
+      const response = await request(app).patch('/api/auth/onboarding').set('Authorization', `Bearer ${tokenFor(user.id)}`);
+
+      expect(response.status).toBe(403);
+      // O errorHandler central não serializa `code` no corpo (apenas status + mensagem),
+      // então o contrato observável é status 403 + mensagem de exigência do pré-teste.
+      // Se passar a serializar `code`, a asserção extra abaixo passa a valer também.
+      if (Object.prototype.hasOwnProperty.call(response.body, 'code')) {
+        expect(response.body.code).toBe('DIAGNOSTIC_REQUIRED');
+      } else {
+        expect(response.body.erro).toMatch(/pré-teste diagnóstico/i);
+      }
+      expect(response.body.sucesso).toBe(false);
+      expect((await all('SELECT onboarding_concluido FROM usuarios WHERE id = ?', [user.id]))[0].onboarding_concluido).toBe(0);
+    } finally {
+      if (original === undefined) delete process.env.REQUIRE_DIAGNOSTIC_PRETEST;
+      else process.env.REQUIRE_DIAGNOSTIC_PRETEST = original;
+    }
+  });
+
+  test('onboarding é concluído quando a tentativa de pré-teste está completed', async () => {
+    const user = await createUser('onboarding-after-diagnostic@test.local');
+    // Mesmo padrão de fixture de authFlows.test.js: tentativa 'pre' já concluída,
+    // sem depender da leitura do banco de questões nem de submit HTTP.
+    await run(`INSERT INTO diagnosticos
+      (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, data_conclusao, versao_conteudo)
+      VALUES (?, 'pre', 10, 10, 'completed', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'fixture-1.0')`, [user.id]);
+
     const response = await request(app).patch('/api/auth/onboarding').set('Authorization', `Bearer ${tokenFor(user.id)}`);
     expect(response.status).toBe(200);
+    expect(response.body.sucesso).toBe(true);
     expect((await all('SELECT onboarding_concluido FROM usuarios WHERE id = ?', [user.id]))[0].onboarding_concluido).toBe(1);
   });
   test('concede Pensador Computacional somente após os quatro pilares e sem duplicar a conquista', async () => {
@@ -347,5 +390,91 @@ delete process.env.REQUIRE_DIAGNOSTIC_PRETEST;
     const badges = await request(app).get('/api/progress/conquistas').set('Authorization', auth);
     expect(badges.body.dados.find((badge) => badge.codigo === 'pensador-computacional').desbloqueado).toBe(true);
     expect(await all('SELECT * FROM conquistas_usuario WHERE usuario_id = ? AND codigo = ?', [user.id, 'pensador-computacional'])).toHaveLength(1);
+  });
+
+  // REM-17: fixtures locais para levar um perfil ao estado de emissão usando apenas
+  // as rotas da aplicação — nenhum UPDATE manual em progresso_modulo da intro.
+  async function prepararUsuarioElegivelParaCertificado(email) {
+    const user = await createUser(email);
+    const auth = `Bearer ${tokenFor(user.id)}`;
+    await run(`INSERT INTO diagnosticos
+      (usuario_id, tipo, pontuacao, total_questoes, status, data_inicio, data_conclusao, versao_conteudo)
+      VALUES (?, 'pre', 10, 10, 'completed', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'fixture-1.0')`, [user.id]);
+    const onboarding = await request(app).patch('/api/auth/onboarding').set('Authorization', auth);
+    expect(onboarding.status).toBe(200);
+    const pratica = await request(app).post('/api/progress/pratica/finish').set('Authorization', auth)
+      .field('praticaId', '2').field('diarioBordo', validDiary)
+      .attach('foto', png, { filename: 'certificado.png', contentType: 'image/png' });
+    expect(pratica.status).toBe(201);
+    return { user, auth };
+  }
+
+  test('foto de evidência com token inexistente responde 404 sem expor detalhes internos', async () => {
+    const user = await createUser('foto-token-inexistente@test.local');
+    const response = await request(app).get('/api/progress/evidencias/token-inexistente/foto')
+      .set('Authorization', `Bearer ${tokenFor(user.id)}`)
+      .buffer(true);
+
+    expect(response.status).toBe(404);
+    expect(response.body.sucesso).toBe(false);
+    expect(response.body.erro).toMatch(/não encontrada/i);
+    expect(response.text).not.toContain('getEvidenciaFoto');
+  });
+
+  test('consulta de certificado sem emissão prévia responde 200 com dados nulo', async () => {
+    const user = await createUser('certificado-sem-emissao@test.local');
+    const response = await request(app).get('/api/progress/certificado')
+      .set('Authorization', `Bearer ${tokenFor(user.id)}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body.sucesso).toBe(true);
+    expect(Object.prototype.hasOwnProperty.call(response.body, 'dados')).toBe(true);
+    expect(response.body.dados).toBeNull();
+  });
+
+  test('praticaId inválido é rejeitado (400/404) sem gravar progresso ou evidência', async () => {
+    const user = await createUser('pratica-id-malformado@test.local');
+    const auth = `Bearer ${tokenFor(user.id)}`;
+
+    const naoNumerico = await request(app).post('/api/progress/pratica/finish').set('Authorization', auth)
+      .field('praticaId', 'abc').field('diarioBordo', validDiary)
+      .attach('foto', png, { filename: 'invalida.png', contentType: 'image/png' });
+    expect(naoNumerico.status).toBe(400);
+
+    const inexistente = await request(app).post('/api/progress/pratica/finish').set('Authorization', auth)
+      .field('praticaId', '999').field('diarioBordo', validDiary)
+      .attach('foto', png, { filename: 'inexistente.png', contentType: 'image/png' });
+    expect(inexistente.status).toBe(404);
+
+    expect(await all('SELECT * FROM progresso_pratica WHERE usuario_id = ?', [user.id])).toHaveLength(0);
+    expect(await all('SELECT e.* FROM evidencias e LEFT JOIN progresso_pratica pp ON pp.id = e.progresso_pratica_id WHERE pp.usuario_id = ?', [user.id])).toHaveLength(0);
+  });
+
+  test('emite certificado com intro concluída por onboarding, sem UPDATE manual em progresso_modulo', async () => {
+    const { user, auth } = await prepararUsuarioElegivelParaCertificado('certificado-sem-update-intro@test.local');
+
+    const intro = (await all('SELECT status, percentual FROM progresso_modulo WHERE usuario_id = ? AND modulo_id = 1', [user.id]))[0];
+    expect(intro).toMatchObject({ status: 'pendente', percentual: 0 });
+    const moduloDois = (await all('SELECT status, percentual FROM progresso_modulo WHERE usuario_id = ? AND modulo_id = 2', [user.id]))[0];
+    expect(moduloDois).toMatchObject({ status: 'concluido', percentual: 100 });
+
+    const emissao = await request(app).post('/api/progress/certificado/emitir').set('Authorization', auth);
+    expect(emissao.status).toBe(201);
+    expect(emissao.body.dados.codigo).toMatch(new RegExp(`^TM-${user.id}-[0-9A-F]{12}$`));
+    expect(emissao.body.dados.cargaHoraria).toBe(40);
+    expect(emissao.body.dados.jaEmitido).toBe(false);
+  });
+
+  test('emissões paralelas retornam o mesmo código (201 e 200) sem 500 nem duplicação', async () => {
+    const { user, auth } = await prepararUsuarioElegivelParaCertificado('certificado-concorrente@test.local');
+
+    const [primeira, segunda] = await Promise.all([
+      request(app).post('/api/progress/certificado/emitir').set('Authorization', auth),
+      request(app).post('/api/progress/certificado/emitir').set('Authorization', auth)
+    ]);
+
+    expect([primeira.status, segunda.status].sort()).toEqual([200, 201]);
+    expect(primeira.body.dados.codigo).toBe(segunda.body.dados.codigo);
+    expect(await all('SELECT codigo_validacao FROM certificados WHERE usuario_id = ?', [user.id])).toHaveLength(1);
   });
 });

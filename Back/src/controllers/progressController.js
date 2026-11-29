@@ -109,7 +109,18 @@ const progressController = {
     try {
       const userId = req.user.id;
       const resultado = await progressService.emitirCertificado(userId);
-      return responseHelper.sucesso(res, resultado, 201, 'Certificado gerado com sucesso!');
+      const status = resultado.jaEmitido ? 200 : 201;
+      const mensagem = resultado.jaEmitido ? 'Certificado já emitido anteriormente.' : 'Certificado gerado com sucesso!';
+      return responseHelper.sucesso(res, resultado, status, mensagem);
+    } catch (erro) {
+      next(erro);
+    }
+  },
+
+  obterCertificado: async (req, res, next) => {
+    try {
+      const resultado = await progressService.obterCertificado(req.user.id);
+      return responseHelper.sucesso(res, resultado);
     } catch (erro) {
       next(erro);
     }
