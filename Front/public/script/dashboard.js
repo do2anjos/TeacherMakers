@@ -21,6 +21,119 @@ function corSegura(cor) {
     return 'var(--primary)';
 }
 
+// ── PB-04: instrumentação de tempo até o primeiro clique ─────────────────────
+// Mede apenas tempo e origem da interação; nenhum dado pessoal é registrado.
+// `window.__tmDashboardTiming` é legível pelo facilitador da sessão cronometrada
+// e `performance.mark`/`measure` expõem os marcos ao DevTools/Firefox Profiler.
+const TM_MARK_PRONTO = 'tm-dashboard-pronto';
+const TM_MARK_RENDER = 'tm-modulos-renderizados';
+const TM_MARK_CLICK = 'tm-primeiro-clique-modulo';
+let tmPrimeiroCliqueRegistrado = false;
+let ultimoFocoAntesModal = null;
+
+function tmAgora() {
+    return (typeof performance !== 'undefined' && typeof performance.now === 'function')
+        ? performance.now()
+        : Date.now();
+}
+
+function tmMarcar(nome) {
+    try {
+        if (typeof performance !== 'undefined' && typeof performance.mark === 'function') {
+            const jaExiste = typeof performance.getEntriesByName === 'function'
+                && performance.getEntriesByName(nome).length > 0;
+            if (!jaExiste) performance.mark(nome);
+        }
+    } catch (_) { /* instrumentação nunca pode quebrar a página */ }
+}
+
+function marcarDashboardPronto() {
+    const agora = tmAgora();
+    window.__tmDashboardReadyAt = agora;
+    window.__tmDashboardTiming = Object.assign({}, window.__tmDashboardTiming, {
+        prontoEmMs: Math.round(agora),
+        renderizadoEmMs: null,
+        primeiroCliqueEmMs: null,
+        atePrimeiroCliqueMs: null,
+        aposRenderizacaoMs: null,
+        origem: null
+    });
+    tmMarcar(TM_MARK_PRONTO);
+}
+
+function marcarModulosRenderizados() {
+    const agora = tmAgora();
+    window.__tmModulosRenderizadosAt = agora;
+    if (window.__tmDashboardTiming) {
+        window.__tmDashboardTiming.renderizadoEmMs = Math.round(agora);
+    }
+    tmMarcar(TM_MARK_RENDER);
+}
+
+function registrarPrimeiroCliqueModulo(origem) {
+    if (tmPrimeiroCliqueRegistrado) return;
+    tmPrimeiroCliqueRegistrado = true;
+
+    const agora = tmAgora();
+    const inicio = Number.isFinite(window.__tmDashboardReadyAt) ? window.__tmDashboardReadyAt : agora;
+    const render = Number.isFinite(window.__tmModulosRenderizadosAt) ? window.__tmModulosRenderizadosAt : null;
+    const dados = {
+        atePrimeiroCliqueMs: Math.max(0, Math.round(agora - inicio)),
+        aposRenderizacaoMs: render === null ? null : Math.max(0, Math.round(agora - render)),
+        origem: String(origem || 'modulo')
+    };
+
+    window.__tmFirstModuleClickMs = dados.atePrimeiroCliqueMs;
+    if (window.__tmDashboardTiming) {
+        Object.assign(window.__tmDashboardTiming, dados, { primeiroCliqueEmMs: Math.round(agora) });
+    }
+
+    tmMarcar(TM_MARK_CLICK);
+    try {
+        if (typeof performance !== 'undefined' && typeof performance.measure === 'function'
+            && typeof performance.getEntriesByName === 'function'
+            && !performance.getEntriesByName('tm-tempo-primeiro-clique').length) {
+            performance.measure('tm-tempo-primeiro-clique', TM_MARK_PRONTO, TM_MARK_CLICK);
+        }
+    } catch (_) { /* measurement é best-effort */ }
+
+    try {
+        window.dispatchEvent(new CustomEvent('tm:first-module-click', { detail: dados }));
+    } catch (_) { /* CustomEvent pode não existir em ambientes antigos */ }
+
+    console.info('[PB-04] Tempo até o primeiro clique em módulo disponível:', dados.atePrimeiroCliqueMs, 'ms');
+}
+
+window.tmGetFirstModuleClickMs = () => (
+    Number.isFinite(window.__tmFirstModuleClickMs) ? window.__tmFirstModuleClickMs : null
+);
+
+// Erro de carregamento: substitui o alert() bloqueante por estado visível e
+// recuperável, sem deixar a trilha vazia com números obsoletos ("0").
+function renderDashboardError(erro) {
+    const grid = document.getElementById('home-modules-grid');
+    if (!grid) return;
+    grid.removeAttribute('aria-busy');
+    grid.innerHTML = '';
+
+    const caixa = document.createElement('div');
+    caixa.className = 'dashboard-error';
+    caixa.setAttribute('role', 'alert');
+
+    const mensagem = document.createElement('p');
+    mensagem.textContent = 'Não foi possível carregar sua trilha. ' + ((erro && erro.message) || 'Tente novamente em instantes.');
+
+    const tentar = document.createElement('button');
+    tentar.type = 'button';
+    tentar.className = 'btn btn-primary btn-sm';
+    tentar.textContent = 'Tentar novamente';
+    tentar.addEventListener('click', () => window.location.reload());
+
+    caixa.appendChild(mensagem);
+    caixa.appendChild(tentar);
+    grid.appendChild(caixa);
+}
+
 function initDashboardIcons() {
   if (typeof icons === 'undefined') return;
 
@@ -50,6 +163,7 @@ function initDashboardIcons() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    marcarDashboardPronto();
     initDashboardIcons();
     const parametrosUrl = new URLSearchParams(window.location.search);
     const showDashboardPanel = initializeDashboardCarousel();
@@ -69,6 +183,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     loadDiagnosticSummary();
 
+    const gridInicial = document.getElementById('home-modules-grid');
+    if (gridInicial) gridInicial.setAttribute('aria-busy', 'true');
+
     
     const greetingTitle = document.querySelector('.dash-greeting-title');
     const avatarName = document.querySelector('.dash-header-user-name');
@@ -86,6 +203,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderStats(modulos);
         renderHomeModulesGrid(modulos);
         updateContinueLearning(modulos);
+        marcarModulosRenderizados();
 
         try {
             const conquistas = await TeacherMakersApi.getConquistas();
@@ -93,7 +211,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (errConquistas) {
             console.warn("Conquistas não carregadas do backend, exibindo base:", errConquistas);
             renderAchievements([
-                { codigo: 'primeiro-circuito', nome: 'Primeiro Circuito', descricao: 'Concluiu a primeira prática de circuitos.', desbloqueado: false },
+                // Fallback espelha Back/src/config/achievements.js (D-35): descrições
+                // divergentes aqui mostram critérios errados quando a API falha.
+                { codigo: 'primeiro-circuito', nome: 'Primeiro Circuito', descricao: 'Concluiu a prática de Eletrônica – O Inseto Vibratório (primeiro circuito).', desbloqueado: false },
                 { codigo: 'mestre-decomposicao', nome: 'Mestre da Decomposição', descricao: 'Concluiu a prática de Decomposição.', desbloqueado: false },
                 { codigo: 'cacador-padroes', nome: 'Caçador de Padrões', descricao: 'Concluiu a prática de Reconhecimento de Padrões.', desbloqueado: false },
                 { codigo: 'pensador-computacional', nome: 'Pensador Computacional', descricao: 'Concluiu práticas dos quatro pilares do pensamento computacional.', desbloqueado: false }
@@ -101,7 +221,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     } catch (erro) {
         console.error("Erro no dashboard:", erro);
-        alert("Ocorreu um erro no carregamento do painel: " + erro.message);
+        renderDashboardError(erro);
     }
 });
 
@@ -272,37 +392,39 @@ function renderAchievements(conquistas) {
 }
 
 function renderStats(modulos) {
-    const user = JSON.parse(localStorage.getItem('tm_user')) || {};
-    const totalModulos = modulos.length;
+    const lista = Array.isArray(modulos) ? modulos : [];
+    let user = {};
+    try { user = JSON.parse(localStorage.getItem('tm_user')) || {}; } catch (_) { }
+    const totalModulos = lista.length;
     
     let totalAulas = 0;
     let aulasConcluidas = 0;
     let totalPraticas = 0;
     let praticasConcluidas = 0;
 
-    modulos.forEach(m => {
+    lista.forEach(m => {
         const ehIntro = m.isIntro;
         
-        const aulasNaTrilha = m.trilha.filter(item => item.tipo === 'aula');
+        const aulasNaTrilha = (Array.isArray(m.trilha) ? m.trilha : []).filter(item => item.tipo === 'aula');
         const totalAulasModulo = aulasNaTrilha.length;
         const aulasConcluidasModulo = (ehIntro && user.onboarding_concluido) ? totalAulasModulo : aulasNaTrilha.filter(item => item.status === 'concluido').length;
         
         totalAulas += totalAulasModulo;
         aulasConcluidas += aulasConcluidasModulo;
 
-        const praticasNaTrilha = m.trilha.filter(item => item.tipo === 'pratica');
+        const praticasNaTrilha = (Array.isArray(m.trilha) ? m.trilha : []).filter(item => item.tipo === 'pratica');
         totalPraticas += praticasNaTrilha.length;
         praticasConcluidas += praticasNaTrilha.filter(item => item.status === 'concluido').length;
     });
 
-    const modulosConcluidos = modulos.filter(m => {
+    const modulosConcluidos = lista.filter(m => {
         const ehIntro = m.isIntro;
         return m.status === 'concluido' || (ehIntro && user.onboarding_concluido);
     }).length;
     
     
-    const totalItensGlobal = modulos.reduce((acc, m) => acc + (m.totalItens || 0), 0);
-    const itensConcluidosGlobal = modulos.reduce((acc, m) => {
+    const totalItensGlobal = lista.reduce((acc, m) => acc + (m.totalItens || 0), 0);
+    const itensConcluidosGlobal = lista.reduce((acc, m) => {
         const ehIntro = m.isIntro;
         return acc + ((ehIntro && user.onboarding_concluido) ? (m.totalItens || 0) : (m.itensConcluidos || 0));
     }, 0);
@@ -330,7 +452,7 @@ function renderStats(modulos) {
     if (statPraticasFill) statPraticasFill.style.width = `${totalPraticas > 0 ? (praticasConcluidas / totalPraticas) * 100 : 0}%`;
 
     if (statModulos) statModulos.textContent = modulosConcluidos;
-    if (statModulosFill) statModulosFill.style.width = `${(modulosConcluidos / totalModulos) * 100}%`;
+    if (statModulosFill) statModulosFill.style.width = `${totalModulos > 0 ? (modulosConcluidos / totalModulos) * 100 : 0}%`;
     
     if (globalProgressPct) globalProgressPct.textContent = `${progressoGlobal}%`;
     if (globalProgressFill) globalProgressFill.style.width = `${progressoGlobal}%`;
@@ -341,40 +463,58 @@ function renderStats(modulos) {
 }
 
 function updateContinueLearning(modulos) {
-    const user = JSON.parse(localStorage.getItem('tm_user')) || {};
-    
-    let trilhaPlana = [];
-    modulos.forEach(modulo => {
+    const lista = Array.isArray(modulos) ? modulos : [];
+    let user = {};
+    try { user = JSON.parse(localStorage.getItem('tm_user')) || {}; } catch (_) { }
+
+    const trilhaPlana = [];
+    lista.forEach(modulo => {
         const ehIntro = modulo.isIntro;
-        modulo.trilha.forEach(item => {
-            
+        (Array.isArray(modulo.trilha) ? modulo.trilha : []).forEach(item => {
+            // O onboarding concluído encerra a introdução, mas não autoriza
+            // módulos bloqueados pelo pré-teste: o CTA nunca pode apontar para
+            // um item que o backend recusaria (403).
             const status = (ehIntro && user.onboarding_concluido) ? 'concluido' : item.status;
             trilhaPlana.push({
                 ...item,
                 status,
+                isIntro: !!ehIntro,
+                bloqueado: !!modulo.bloqueado,
                 moduloId: modulo.id,
                 moduloTitulo: modulo.titulo
             });
         });
     });
 
-    const itemAtual = trilhaPlana.find(i => i.status !== 'concluido') || trilhaPlana[trilhaPlana.length - 1];
-    
+    const itemAtual = trilhaPlana.find(i => i.status !== 'concluido' && !i.bloqueado) || null;
+    const hero = document.getElementById('continue-learning');
     const titleEl = document.getElementById('continue-mod-title');
     const subEl = document.getElementById('continue-aula-title');
+    const btnText = document.getElementById('btn-continue-text');
     const btnContinue = document.getElementById('btn-continue');
 
-    if (itemAtual) {
-        if (titleEl) titleEl.textContent = itemAtual.moduloTitulo;
-        if (subEl) subEl.textContent = itemAtual.titulo;
-        
-        if (btnContinue) {
-            
-            btnContinue.onclick = (e) => {
-                e.preventDefault();
-                handleItemClick(itemAtual);
-            };
-        }
+    // Tudo concluído (ou só restam módulos bloqueados): não compete com o
+    // cartão do pré-teste nem com as conquistas.
+    if (!itemAtual) {
+        if (hero) hero.style.display = 'none';
+        if (btnContinue) btnContinue.onclick = null;
+        return;
+    }
+
+    if (hero) hero.style.display = '';
+    if (titleEl) titleEl.textContent = itemAtual.moduloTitulo;
+    if (subEl) subEl.textContent = getContentItemLabel(itemAtual, itemAtual.isIntro) + ' · ' + itemAtual.titulo;
+    if (btnText) {
+        const jaIniciou = trilhaPlana.some(i => i.status === 'concluido');
+        btnText.textContent = jaIniciou ? 'Continuar' : 'Comece por aqui';
+    }
+
+    if (btnContinue) {
+        btnContinue.onclick = (e) => {
+            e.preventDefault();
+            registrarPrimeiroCliqueModulo('cta');
+            handleItemClick(itemAtual);
+        };
     }
 }
 
@@ -412,6 +552,12 @@ function ensureModuleContentModal() {
         overlay.classList.remove('open');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
+        // Teclado: devolve o foco a quem abriu o modal (aria-modal exige isso).
+        if (ultimoFocoAntesModal && typeof ultimoFocoAntesModal.focus === 'function'
+            && document.contains(ultimoFocoAntesModal)) {
+            try { ultimoFocoAntesModal.focus(); } catch (_) { }
+        }
+        ultimoFocoAntesModal = null;
     };
 
     overlay.addEventListener('click', (event) => {
@@ -419,7 +565,27 @@ function ensureModuleContentModal() {
     });
     overlay.querySelector('.content-modal-close')?.addEventListener('click', closeModal);
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+        if (!overlay.classList.contains('open')) return;
+        if (event.key === 'Escape') {
+            closeModal();
+            return;
+        }
+        if (event.key !== 'Tab') return;
+        // Trap de foco sem depender de layout: em jsdom getClientRects() é vazio
+        // e o trap simplesmente não atua; no navegador ele circula pelos alvos visíveis.
+        const alvos = Array.from(overlay.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter((el) => typeof el.getClientRects !== 'function' ? true : el.getClientRects().length > 0);
+        if (!alvos.length) return;
+        const primeiro = alvos[0];
+        const ultimo = alvos[alvos.length - 1];
+        if (event.shiftKey && document.activeElement === primeiro) {
+            event.preventDefault();
+            ultimo.focus();
+        } else if (!event.shiftKey && document.activeElement === ultimo) {
+            event.preventDefault();
+            primeiro.focus();
+        }
     });
 
     document.body.appendChild(overlay);
@@ -447,11 +613,13 @@ function openModuleContentModal({ title, description, progress, color, aulasHTML
         // construção do HTML) e nunca é interpolado em código executável.
         listEl.querySelectorAll('a[data-item-id][data-storage-key]').forEach((anchor) => {
             anchor.addEventListener('click', () => {
+                registrarPrimeiroCliqueModulo('item-modal');
                 sessionStorage.setItem(anchor.dataset.storageKey, anchor.dataset.itemId);
             });
         });
     }
 
+    ultimoFocoAntesModal = document.activeElement;
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -509,6 +677,7 @@ function renderHomeModulesGrid(modulos) {
     if (!gridEl) return;
     const escape = escapeHtmlObrigatorio;
     gridEl.innerHTML = '';
+    gridEl.removeAttribute('aria-busy');
     
     let currentFound = false;
     let startFound = false;
@@ -516,7 +685,7 @@ function renderHomeModulesGrid(modulos) {
     const returnModuleId = sessionStorage.getItem('tm_return_module_id');
     const returnAulaId = sessionStorage.getItem('tm_return_aula_id');
 
-    modulos.forEach(mod => {
+    (Array.isArray(modulos) ? modulos : []).forEach(mod => {
         const ehIntro = mod.isIntro;
         // Cor da API nunca entra direto em `style`: allowlist antes da interpolação.
         const corModulo = corSegura(mod.cor);
@@ -556,7 +725,11 @@ function renderHomeModulesGrid(modulos) {
             let grupoConcluido = true;
             const groupRows = groupItems.map(groupItem => {
                 const itemConcluido = forcarModuloConcluido || groupItem.status === 'concluido';
-                const itemAtualCheck = !forcarModuloConcluido && !currentFound && groupItem.status !== 'concluido';
+                // Causa-raiz PB-04: sem o guard de bloqueio, o primeiro item de um
+                // módulo bloqueado ganhava link "Iniciar" ativo (inclusive no
+                // modal aberto pelo retorno da aula) e gerava 403 no backend.
+                const itemAtualCheck = !moduloBloqueado && !forcarModuloConcluido
+                    && !currentFound && groupItem.status !== 'concluido';
                 if (itemAtualCheck) currentFound = true;
 
                 const itemBloqueado = !itemConcluido && !itemAtualCheck;
@@ -657,6 +830,7 @@ function renderHomeModulesGrid(modulos) {
         const openModal = (e) => {
             if (e) e.stopPropagation();
             if (!moduloBloqueado) {
+                if (e && typeof e.type === 'string') registrarPrimeiroCliqueModulo('card');
                 openModuleContentModal({
                     title: cleanTitle,
                     description: mod.descricao,
@@ -673,7 +847,7 @@ function renderHomeModulesGrid(modulos) {
         
         gridEl.appendChild(el);
 
-        if (returnModuleId && String(mod.id) === String(returnModuleId)) {
+        if (returnModuleId && String(mod.id) === String(returnModuleId) && !moduloBloqueado) {
             pendingReturnModal = {
                 title: cleanTitle,
                 description: mod.descricao,
@@ -692,10 +866,18 @@ function renderHomeModulesGrid(modulos) {
 }
 
 function handleItemClick(item) {
+    if (!item) return;
 
-    
+    // Causa-raiz PB-04: o CTA principal e o modal levavam o mesmo item da
+    // introdução a destinos diferentes (aula.html x introducao.html), pulando
+    // o fluxo de onboarding/pré-teste. Mantém os dois caminhos equivalentes.
+    if (item.isIntro) {
+        window.location.href = 'introducao.html';
+        return;
+    }
+
     if (item.id === undefined || item.id === null) {
-        alert('Erro: Este item não possui um ID válido no banco de dados.');
+        renderDashboardError(new Error('Este item não possui um ID válido no banco de dados.'));
         return;
     }
 

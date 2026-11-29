@@ -69,6 +69,25 @@
           <section class="dash-section active" id="section-home">
             <div class="home-dashboard-layout">
 
+                <!-- PB-04: CTA principal único, no topo da grade (visível no
+                     primeiro viewport também em smartphone/tablet). -->
+                <section class="continue-learning dashboard-card" id="continue-learning" aria-labelledby="continue-mod-title" style="display:none; grid-column: 1 / -1;">
+                  <div class="continue-learning-info">
+                    <span class="continue-tag">Próxima atividade</span>
+                    <h2 id="continue-mod-title"></h2>
+                    <p id="continue-aula-title"></p>
+                    <button class="btn btn-continue" id="btn-continue" type="button">
+                      <span id="btn-continue-text">Continuar</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                  </div>
+                  <div class="continue-learning-visual" aria-hidden="true">
+                    <div class="continue-illustration">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                  </div>
+                </section>
+
               <aside class="stats-column animate-fade-in-up" style="animation-delay:0s;">
                 <h2 style="font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; font-weight: 700;">Meu Progresso</h2>
                 
@@ -110,7 +129,7 @@
               </aside>
 
               <div class="home-learning-column">
-                
+
                 <!-- Div de Pré-teste (Pendente: Vermelho | Concluído: Verde) -->
                 <section id="diagnostic-summary" class="diagnostic-summary is-pending" data-status="pending" aria-labelledby="diagnostic-summary-title">
                   <div class="diagnostic-summary-copy">
@@ -151,7 +170,8 @@
                         <p>Acesse os conteúdos dos módulos e aulas diretamente por aqui.</p>
                       </div>
 
-                      <div class="syllabus-list" id="home-modules-grid">
+                      <div class="syllabus-list" id="home-modules-grid" aria-busy="true">
+                        <p id="home-modules-loading" role="status">Carregando módulos…</p>
                       </div>
                     </section>
 

@@ -234,8 +234,12 @@ function openQuizModal() {
 
     const focusables = () => Array.from(dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
         .filter((el) => el.offsetParent !== null || el.type === 'radio');
-    const firstFocusable = focusables()[0];
-    if (firstFocusable && typeof firstFocusable.focus === 'function') firstFocusable.focus();
+    // PB-02: focar o enunciado da questão dá o contexto ao leitor de tela antes
+    // das alternativas; o título tem tabindex="-1" e por isso não entra no trap.
+    if (!focarEnunciadoQuiz()) {
+        const firstFocusable = focusables()[0];
+        if (firstFocusable && typeof firstFocusable.focus === 'function') firstFocusable.focus();
+    }
 
     wrapper.onkeydown = (event) => {
         if (event.key === 'Escape') {
@@ -256,6 +260,18 @@ function openQuizModal() {
             first.focus();
         }
     };
+}
+
+// PB-02: o enunciado é atualizado dinamicamente (showQuestion). Focá-lo mantém
+// o foco dentro do diálogo quando se avança de questão — sem isso o elemento
+// focado é removido do DOM e o foco cai no <body>.
+function focarEnunciadoQuiz() {
+    const wrapper = document.getElementById('quiz-modal-wrapper');
+    if (!wrapper || wrapper.style.display === 'none') return false;
+    const titulo = document.getElementById('quiz-question-title');
+    if (!titulo || typeof titulo.focus !== 'function') return false;
+    titulo.focus({ preventScroll: true });
+    return document.activeElement === titulo;
 }
 
 function closeQuizModal() {
@@ -305,7 +321,7 @@ function showQuestion() {
 
     container.innerHTML = `
         <div class="quiz-question animate-fade-in-up">
-            <h4 id="quiz-question-title">${indiceQuestaoAtual + 1}. ${escapeHtmlObrigatorio(q.pergunta)}</h4>
+            <h4 id="quiz-question-title" tabindex="-1">${indiceQuestaoAtual + 1}. ${escapeHtmlObrigatorio(q.pergunta)}</h4>
             <div class="quiz-options" role="radiogroup" aria-labelledby="quiz-question-title">
                 ${htmlOpcoes}
             </div>
@@ -317,6 +333,10 @@ function showQuestion() {
             window.selectOption(Number(input.value), input.closest('.quiz-opt'));
         });
     });
+
+    // Na abertura/showQuestion inicial (modal fechado) não se rouba o foco da
+    // página; quando o diálogo está aberto, o foco volta ao novo enunciado.
+    focarEnunciadoQuiz();
 }
 
 window.selectOption = (opcaoId, el) => {
@@ -337,6 +357,8 @@ async function handleCheckAnswer() {
     try {
         const resultado = await TeacherMakersApi.submeterQuiz(question.id, indiceRespostaSelecionada);
         const sobreposicao = showFeedbackToast(resultado.acertou);
+        // PB-02: o botão é desabilitado ao enviar; sem isso o foco cai no body.
+        focarEnunciadoQuiz();
 
         setTimeout(() => {
             dismissToast(sobreposicao);
@@ -346,7 +368,10 @@ async function handleCheckAnswer() {
                     showQuestion();
                 } else {
                     document.getElementById('btn-verificar').style.display = 'none';
-                    document.getElementById('btn-concluir').style.display = 'inline-flex';
+                    const btnConcluir = document.getElementById('btn-concluir');
+                    btnConcluir.style.display = 'inline-flex';
+                    // PB-02: o botão que tinha o foco acabou de ser ocultado.
+                    btnConcluir.focus({ preventScroll: true });
                     saveAulaStepState('quiz');
                 }
             } else {
@@ -379,6 +404,14 @@ async function handleFinishAula() {
 }
 
 function setupAulaUI() {
+    // PB-02 (axe label-content-name-mismatch): o aria-label dizia "Marcar vídeo
+    // como concluído", mas o texto visível é "Marcar como concluído". Remover o
+    // rótulo redundante faz o nome acessível coincidir com o texto visível.
+    const btnConcluirVideo = document.getElementById('complete-video-btn');
+    if (btnConcluirVideo && btnConcluirVideo.textContent.trim()) {
+        btnConcluirVideo.removeAttribute('aria-label');
+    }
+
     document.getElementById('btn-verificar')?.addEventListener('click', handleCheckAnswer);
     document.getElementById('btn-next')?.addEventListener('click', () => {
         indiceQuestaoAtual++;
@@ -410,6 +443,11 @@ function setupAulaUI() {
 function showFeedbackToast(estaCorreto) {
     const sobreposicao = document.createElement('div');
     sobreposicao.className = 'toast-overlay active';
+    // PB-02: o feedback era apenas visual e ficava fora de qualquer landmark.
+    // Como região viva dentro de <main>, é anunciado e não gera nó órfão no axe.
+    sobreposicao.setAttribute('role', 'status');
+    sobreposicao.setAttribute('aria-live', 'polite');
+    sobreposicao.setAttribute('aria-atomic', 'true');
     const toast = document.createElement('div');
     toast.className = 'toast-card';
 
@@ -426,7 +464,7 @@ function showFeedbackToast(estaCorreto) {
     `;
 
     sobreposicao.appendChild(toast);
-    document.body.appendChild(sobreposicao);
+    (document.querySelector('main') || document.body).appendChild(sobreposicao);
     return sobreposicao;
 }
 

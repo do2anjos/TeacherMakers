@@ -57,6 +57,10 @@ const TeacherMakersApi = {
         if (!resposta.ok) {
             const erro = new Error(resultado?.erro || 'Erro na requisição');
             erro.status = resposta.status;
+            // Códigos controlados do backend (ex.: DIAGNOSTIC_REQUIRED) são o
+            // único sinal confiável do gate no front — preservá-los evita
+            // adivinhar variáveis de ambiente que a API não expõe.
+            erro.code = resultado?.code;
             throw erro;
         }
 
@@ -89,6 +93,9 @@ const TeacherMakersApi = {
         method: 'PATCH'
     }),
     getDiagnostic: () => TeacherMakersApi.request('/diagnostic'),
+    saveDiagnosticAnswers: (answers) => TeacherMakersApi.request('/diagnostic/answers', {
+        method: 'PUT', body: JSON.stringify({ answers })
+    }),
     submitDiagnostic: (answers) => TeacherMakersApi.request('/diagnostic/submit', {
         method: 'POST', body: JSON.stringify({ answers })
     }),

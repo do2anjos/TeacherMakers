@@ -66,23 +66,37 @@ document.addEventListener('DOMContentLoaded', () => {
       if (etapaAtual < maxEtapas) {
         etapaAtual++;
         updateSlides();
-      } else {
-        try {
-          const attempt = await TeacherMakersApi.getDiagnostic();
-          if (!attempt || attempt.status !== 'completed') {
-            gateWarning.hidden = false;
-            diagnosticLink.focus();
-            return;
-          }
-          await TeacherMakersApi.completeOnboarding();
-          const user = TeacherMakersApi.getUser();
-          user.onboarding_concluido = 1;
-          localStorage.setItem('tm_user', JSON.stringify(user));
-          window.location.href = 'home.html';
-        } catch (erro) {
-          console.error('Falha ao concluir a introdu\u00e7\u00e3o.', erro);
+        return;
+      }
+      gateWarning.hidden = true;
+      btnProximo.disabled = true;
+      try {
+        // REQUIRE_DIAGNOSTIC_PRETEST não é exposto ao front (nem no login, nem
+        // no GET /diagnostic). A API é a fonte única de decisão: com a flag
+        // ativa responde 403 DIAGNOSTIC_REQUIRED e o aluno permanece aqui; sem
+        // a flag, o onboarding é concluído normalmente. Nunca liberamos com
+        // base apenas no estado local, que é modificável pelo cliente.
+        await TeacherMakersApi.completeOnboarding();
+        const user = TeacherMakersApi.getUser();
+        user.onboarding_concluido = 1;
+        localStorage.setItem('tm_user', JSON.stringify(user));
+        window.location.href = 'home.html';
+      } catch (erro) {
+        btnProximo.disabled = false;
+        if (erro.status === 403 && erro.code === 'DIAGNOSTIC_REQUIRED') {
+          gateWarning.textContent = 'Conclua o pré-teste obrigatório antes de finalizar a introdução.';
           gateWarning.hidden = false;
+          diagnosticLink.focus();
+          return;
         }
+        if (erro.status === 404) {
+          // Contrato do backend: quem já concluiu recebe 404 antes do gate.
+          window.location.href = 'home.html';
+          return;
+        }
+        console.error('Falha ao concluir a introdução.', erro);
+        gateWarning.textContent = 'Não foi possível concluir a introdução agora. Tente novamente em instantes.';
+        gateWarning.hidden = false;
       }
     });
   }
