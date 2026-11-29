@@ -1,3 +1,22 @@
+// Fail-closed: se api.js não tiver carregado, aborta a renderização em vez de
+// degradar silenciosamente para identidade (que reintroduziria o XSS).
+function escapeHtmlObrigatorio(valor) {
+    if (typeof window.tmEscapeHtml !== 'function') {
+        throw new Error('Utilitário de escape HTML indisponível. Recarregue a página.');
+    }
+    return window.tmEscapeHtml(valor);
+}
+
+// Aceita apenas URLs http(s) absolutas e já normalizadas; demais esquemas são descartados.
+function urlHttpSegura(valor) {
+    try {
+        const url = new URL(String(valor));
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+    } catch (_) {
+        return null;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     
     if (!TeacherMakersApi.isAuthenticated()) {
@@ -85,25 +104,34 @@ function renderPratica(pratica) {
         tituloProjeto = "Testar";
     }
 
-    if (linkProjeto) {
+    const linkProjetoSeguro = linkProjeto ? urlHttpSegura(linkProjeto) : null;
+    let linksStepLocal = null;
+    if (linkProjetoSeguro) {
+        const tituloProjetoSeguro = escapeHtmlObrigatorio(tituloProjeto);
         const linksStep = {
             titulo: 'Ideias de Projetos Práticos',
+            // HTML local confiável: o único dado interpolado é validado/escapado acima.
             texto_instrucao: `
-                <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Aqui estão algumas ideias de projetos práticos fantásticos para você aplicar sobre <strong>${tituloProjeto}</strong> com seus alunos!</p>
+                <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Aqui estão algumas ideias de projetos práticos fantásticos para você aplicar sobre <strong>${tituloProjetoSeguro}</strong> com seus alunos!</p>
                 <div style="text-align: center; margin-top: 2rem; margin-bottom: 2.5rem;">
-                    <a href="${linkProjeto}" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; background-color: #4f46e5; color: white; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.2s ease;">
-                        Acessar Ideias de ${tituloProjeto}
+                    <a href="${escapeHtmlObrigatorio(linkProjetoSeguro)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; background-color: #4f46e5; color: white; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.2s ease;">
+                        Acessar Ideias de ${tituloProjetoSeguro}
                     </a>
                 </div>
             `
         };
+        linksStepLocal = linksStep;
         pratica.etapas.splice(3, 0, linksStep);
     }
 
     pratica.etapas.forEach((etapa, index) => {
         const isLast = index === pratica.etapas.length - 1;
-        
-        
+        const tituloEtapa = escapeHtmlObrigatorio(etapa.titulo);
+        // Confiança por identidade do objeto local: um campo vindo da API nunca é tratado como HTML.
+        const instrucaoEtapa = etapa === linksStepLocal
+            ? etapa.texto_instrucao
+            : escapeHtmlObrigatorio(etapa.texto_instrucao);
+
         const dot = document.createElement('div');
         dot.className = `intro-dot ${index === 0 ? 'active' : ''}`;
         dotsContainer.appendChild(dot);
@@ -114,10 +142,10 @@ function renderPratica(pratica) {
         slide.innerHTML = `
             <div style="text-align: left; width: 100%; max-width: 480px; margin: 0 auto;">
               <span class="etapa-label">ETAPA ${index + 1}</span>
-              <h2 class="intro-title">${etapa.titulo}</h2>
+              <h2 class="intro-title">${tituloEtapa}</h2>
             </div>
             <div class="pratica-dialog-box">
-              ${etapa.texto_instrucao}
+              ${instrucaoEtapa}
               
               ${isLast ? `
                 <div style="margin-top: 1.5rem; border-top: 1px solid #eee; padding-top: 1.5rem;">

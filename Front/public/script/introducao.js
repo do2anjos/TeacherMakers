@@ -27,6 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
   diagnosticLink.className = 'btn btn-primary';
   slides[maxEtapas].appendChild(diagnosticLink);
 
+  const gateWarning = document.createElement('p');
+  gateWarning.className = 'intro-gate-warning';
+  gateWarning.setAttribute('role', 'alert');
+  gateWarning.hidden = true;
+  gateWarning.textContent = 'Conclua o pré-teste obrigatório antes de finalizar a introdução.';
+  slides[maxEtapas].appendChild(gateWarning);
+
   function updateSlides() {
     
     slides.forEach((sl, idx) => {
@@ -61,6 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
         updateSlides();
       } else {
         try {
+          const attempt = await TeacherMakersApi.getDiagnostic();
+          if (!attempt || attempt.status !== 'completed') {
+            gateWarning.hidden = false;
+            diagnosticLink.focus();
+            return;
+          }
           await TeacherMakersApi.completeOnboarding();
           const user = TeacherMakersApi.getUser();
           user.onboarding_concluido = 1;
@@ -68,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
           window.location.href = 'home.html';
         } catch (erro) {
           console.error('Falha ao concluir a introdu\u00e7\u00e3o.', erro);
+          gateWarning.hidden = false;
         }
       }
     });

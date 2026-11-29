@@ -3,6 +3,24 @@ const icon = (name, size = 14) => {
     return raw ? raw.replace('<svg ', `<svg width="${size}" height="${size}" `) : '';
 };
 
+// Fail-closed: se api.js não carregou, aborta a renderização em vez de degradar
+// o escape para identidade (o que reintroduziria XSS nos dados da API).
+function escapeHtmlObrigatorio(valor) {
+    if (typeof window.tmEscapeHtml !== 'function') {
+        throw new Error('Utilitário de escape HTML indisponível. Recarregue a página.');
+    }
+    return window.tmEscapeHtml(valor);
+}
+
+// REM-11: aceita apenas cores "#hex" ou variáveis CSS conhecidas antes de
+// interpolá-las em atributo style (o escape HTML não protege contra CSS).
+function corSegura(cor) {
+    const valor = String(cor ?? '').trim();
+    if (/^#[0-9a-f]{3,8}$/i.test(valor)) return valor;
+    if (/^var\(--[a-z0-9-]+\)$/i.test(valor)) return valor;
+    return 'var(--primary)';
+}
+
 function initDashboardIcons() {
   if (typeof icons === 'undefined') return;
 
@@ -33,7 +51,14 @@ function initDashboardIcons() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     initDashboardIcons();
-    initializeDashboardCarousel();
+    const parametrosUrl = new URLSearchParams(window.location.search);
+    const showDashboardPanel = initializeDashboardCarousel();
+
+    // REM-11 / B-07: a sidebar aponta para home.html?panel=conquistas.
+    // Reutiliza o showPanel do carrossel, sem duplicar a lógica de transição.
+    if (parametrosUrl.get('panel') === 'conquistas' && typeof showDashboardPanel === 'function') {
+        showDashboardPanel('panel-achievements');
+    }
 
     
     const user = JSON.parse(localStorage.getItem('tm_user'));
@@ -91,7 +116,13 @@ function initializeDashboardCarousel() {
     let activePanel = 0;
     const titles = ['Jornada de Aprendizado', 'Conquistas Maker'];
 
-    const showPanel = (index) => {
+    // Aceita índice ou o id do painel (ex.: 'panel-achievements') para que
+    // links profundos usem o mesmo mecanismo dos botões do carrossel.
+    const showPanel = (destino) => {
+        const index = typeof destino === 'number'
+            ? destino
+            : panels.findIndex((panel) => panel.id === destino);
+        if (index < 0) return;
         activePanel = Math.max(0, Math.min(index, panels.length - 1));
         track.style.transform = `translateX(-${activePanel * 100}%)`;
         panels.forEach((panel, panelIndex) => {
@@ -111,9 +142,11 @@ function initializeDashboardCarousel() {
     previous.addEventListener('click', () => showPanel(activePanel - 1));
     next.addEventListener('click', () => showPanel(activePanel + 1));
     showPanel(0);
+    return showPanel;
 }
 
 async function loadDiagnosticSummary() {
+    const urlParams = new URLSearchParams(window.location.search);
     const card = document.getElementById('diagnostic-summary');
     const status = document.getElementById('diagnostic-summary-status');
     const description = document.getElementById('diagnostic-summary-description');
@@ -140,6 +173,13 @@ async function loadDiagnosticSummary() {
         if (linkText) linkText.textContent = isCompleted ? 'Ver resultado' : 'Iniciar pré-teste';
         link.href = isCompleted ? 'pre-teste.html?view=result' : 'pre-teste.html';
         link.setAttribute('aria-label', isCompleted ? 'Consultar resultado do pré-teste' : 'Iniciar pré-teste diagnóstico');
+
+        // REM-11 / D-38: ?view=result (quando o link do resumo existe) abre a
+        // consulta de respostas do pré-teste. Só redireciona com resultado pronto.
+        if (urlParams.get('view') === 'result' && isCompleted) {
+            window.location.href = link.href;
+            return;
+        }
     } catch (error) {
         if (error.message && (error.message.includes('não foi configurado') || error.message.includes('indisponível'))) {
             card.dataset.status = 'unavailable';
@@ -170,6 +210,7 @@ function renderAchievements(conquistas) {
         countEl.textContent = `${unlockedCount} de ${conquistas.length} desbloqueadas`;
     }
 
+    const escape = escapeHtmlObrigatorio;
     list.innerHTML = '';
     conquistas.forEach((badge) => {
         const item = document.createElement('div');
@@ -218,8 +259,8 @@ function renderAchievements(conquistas) {
                     </div>
                     ${chipHtml}
                 </div>
-                <h3 class="achievement-title">${badge.nome}</h3>
-                <p class="achievement-desc">${badge.descricao}</p>
+                <h3 class="achievement-title">${escape(badge.nome)}</h3>
+                <p class="achievement-desc">${escape(badge.descricao)}</p>
             </div>
             <div class="achievement-card-footer">
                 ${footerHtml}
@@ -398,9 +439,18 @@ function openModuleContentModal({ title, description, progress, color, aulasHTML
     if (progressText) progressText.textContent = `${progress}%`;
     if (progressFill) {
         progressFill.style.width = `${progress}%`;
-        progressFill.style.background = color || 'var(--primary)';
+        progressFill.style.background = corSegura(color);
     }
-    if (listEl) listEl.innerHTML = aulasHTML;
+    if (listEl) {
+        listEl.innerHTML = aulasHTML;
+        // Substitui o antigo onclick inline: o id vem de data-* (escapado na
+        // construção do HTML) e nunca é interpolado em código executável.
+        listEl.querySelectorAll('a[data-item-id][data-storage-key]').forEach((anchor) => {
+            anchor.addEventListener('click', () => {
+                sessionStorage.setItem(anchor.dataset.storageKey, anchor.dataset.itemId);
+            });
+        });
+    }
 
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
@@ -447,14 +497,17 @@ function buildContentActionHtml(item, isItemLocked, isItemDone, isIntro) {
         link = `aula.html?id=${item.id}`;
     }
     const storageKey = isPratica ? 'tm_current_pratica_id' : 'tm_current_aula_id';
+    // REM-11 / S-06: sem onclick inline. O id da API viaja em data-* escapado e
+    // é lido por listener (ver openModuleContentModal).
     return isItemLocked
         ? `<button class="btn ${btnClass} btn-sm" ${btnAttr} style="opacity: 0.6; background: transparent; border: 1px solid var(--border); color: var(--text-muted); cursor: not-allowed;">${btnText}</button>`
-        : `<a href="${link}" class="btn ${btnClass} btn-sm" onclick="sessionStorage.setItem('${storageKey}', '${item.id}')">${btnText}</a>`;
+        : `<a href="${escapeHtmlObrigatorio(link)}" class="btn ${btnClass} btn-sm" data-storage-key="${escapeHtmlObrigatorio(storageKey)}" data-item-id="${escapeHtmlObrigatorio(String(item.id ?? ''))}">${btnText}</a>`;
 }
 
 function renderHomeModulesGrid(modulos) {
     const gridEl = document.getElementById('home-modules-grid');
     if (!gridEl) return;
+    const escape = escapeHtmlObrigatorio;
     gridEl.innerHTML = '';
     
     let currentFound = false;
@@ -465,6 +518,8 @@ function renderHomeModulesGrid(modulos) {
 
     modulos.forEach(mod => {
         const ehIntro = mod.isIntro;
+        // Cor da API nunca entra direto em `style`: allowlist antes da interpolação.
+        const corModulo = corSegura(mod.cor);
         const user = typeof TeacherMakersApi !== 'undefined' ? TeacherMakersApi.getUser() : {};
         const forcarModuloConcluido = ehIntro && user.onboarding_concluido;
 
@@ -513,7 +568,7 @@ function renderHomeModulesGrid(modulos) {
                     <div class="module-drawer-row ${itemConcluido ? 'done' : ''} ${itemAtualCheck ? 'current' : ''}">
                         <div class="module-drawer-info">
                             <span class="aula-module-tag">${groupItem.tipo === 'pratica' ? 'Prática' : 'Aula'}</span>
-                            <p class="aula-title">${getContentItemLabel(groupItem, ehIntro)}</p>
+                            <p class="aula-title">${escape(getContentItemLabel(groupItem, ehIntro))}</p>
                         </div>
                         <div class="aula-action">
                             ${actionHtml}
@@ -530,7 +585,7 @@ function renderHomeModulesGrid(modulos) {
             aulasHTML += `
                 <details class="module-content-drawer ${grupoConcluido ? 'done' : ''} ${grupoTemAtual ? 'current' : ''}" ${shouldOpenOnReturn ? 'open' : ''}>
                     <summary>
-                        <span class="module-drawer-title">${topicTitle}</span>
+                        <span class="module-drawer-title">${escape(topicTitle)}</span>
                         <span class="module-drawer-status">${statusTopico}</span>
                         <span class="module-drawer-icon">${drawerIcon}</span>
                     </summary>
@@ -579,14 +634,14 @@ function renderHomeModulesGrid(modulos) {
                     <div class="syllabus-badge-row">
                         ${statusBadge}
                     </div>
-                    <h3 class="syllabus-title">${cleanTitle}</h3>
-                    <p class="syllabus-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">${mod.descricao || 'Conteúdos da formação.'}</p>
+                    <h3 class="syllabus-title">${escape(cleanTitle)}</h3>
+                    <p class="syllabus-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">${escape(mod.descricao || 'Conteúdos da formação.')}</p>
                 </div>
                 
                 <div class="syllabus-progress" style="width: 100%;">
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem; display:flex; justify-content:space-between;"><span>Progresso</span> <span>${progresso}%</span></p>
                     <div class="s-progress-bar" style="width: 100%; display: block; height: 8px;">
-                        <div class="s-progress-fill" style="width:${progresso}%; background:${mod.cor || 'var(--primary)'}; height: 100%;"></div>
+                        <div class="s-progress-fill" style="width:${progresso}%; background:${corModulo}; height: 100%;"></div>
                     </div>
                 </div>
 
@@ -606,7 +661,7 @@ function renderHomeModulesGrid(modulos) {
                     title: cleanTitle,
                     description: mod.descricao,
                     progress: progresso,
-                    color: mod.cor,
+                    color: corModulo,
                     aulasHTML
                 });
             }
@@ -623,7 +678,7 @@ function renderHomeModulesGrid(modulos) {
                 title: cleanTitle,
                 description: mod.descricao,
                 progress: progresso,
-                color: mod.cor,
+                color: corModulo,
                 aulasHTML
             };
         }

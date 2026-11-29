@@ -3,6 +3,12 @@ const URL_BASE = ehLocal
     ? 'http://localhost:5000/api'
     : 'https://teachermakers-back.onrender.com/api';
 
+// Helper de escape exposto aos scripts que interpolam dados dinâmicos.
+// Os consumidores devem exigi-lo (fail-closed), sem fallback para identidade.
+const HTML_ESCAPE_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const tmEscapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char]);
+window.tmEscapeHtml = tmEscapeHtml;
+
 const TeacherMakersApi = {
     getToken: () => localStorage.getItem('tm_token'),
 
@@ -49,7 +55,9 @@ const TeacherMakersApi = {
         }
 
         if (!resposta.ok) {
-            throw new Error(resultado?.erro || 'Erro na requisição');
+            const erro = new Error(resultado?.erro || 'Erro na requisição');
+            erro.status = resposta.status;
+            throw erro;
         }
 
         if (!resultado || resultado.sucesso !== true || !Object.prototype.hasOwnProperty.call(resultado, 'dados')) {
@@ -95,6 +103,12 @@ const TeacherMakersApi = {
 
     getPraticas: (moduloId) => TeacherMakersApi.request(`/content/modulos/${moduloId}/praticas`),
     getConquistas: () => TeacherMakersApi.request('/progress/conquistas'),
+
+    getCertificado: () => TeacherMakersApi.request('/progress/certificado'),
+
+    emitirCertificado: () => TeacherMakersApi.request('/progress/certificado/emitir', {
+        method: 'POST'
+    }),
 
     concluirAula: (aulaId) => TeacherMakersApi.request(`/progress/aula/${aulaId}/complete`, {
         method: 'POST'

@@ -1,3 +1,11 @@
+// Fail-closed: sem api.js, aborta a renderização em vez de cair em escape identidade.
+function escapeHtmlObrigatorio(valor) {
+  if (typeof window.tmEscapeHtml !== 'function') {
+    throw new Error('Utilitário de escape HTML indisponível. Recarregue a página.');
+  }
+  return window.tmEscapeHtml(valor);
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const form = document.getElementById('diagnostic-form');
   const alertBox = document.getElementById('diagnostic-alert');
@@ -21,9 +29,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     alertBox.hidden = false;
   };
 
+  // REM-11 / D-38: ?view=result (gerado no dashboard) abre a consulta de
+  // respostas; só quando a seção de revisão existe na página.
+  const urlParams = new URLSearchParams(window.location.search);
+  const pedirResultado = urlParams.get('view') === 'result' && Boolean(review && reviewList);
+
   try {
     const attempt = await TeacherMakersApi.getDiagnostic();
-    if (attempt.status === 'completed') {
+    if (attempt.status === 'completed' || pedirResultado) {
       showReview(attempt);
       return;
     }
@@ -92,14 +105,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     alertBox.hidden = true;
 
     const response = attempt.answers || {};
+    const escape = escapeHtmlObrigatorio;
     const items = (attempt.questions || []).map((question, position) => {
       const escolhida = response[question.id];
       const opcao = (question.options || []).find((option) => option.id === escolhida);
       const rotulo = opcao ? `${opcao.id}) ${opcao.label}` : 'Não respondida';
       return `
         <article class="diagnostic-review-item">
-          <h3>${position + 1}. ${question.prompt}</h3>
-          <p class="diagnostic-review-answer">Sua resposta: ${rotulo}</p>
+          <h3>${position + 1}. ${escape(question.prompt)}</h3>
+          <p class="diagnostic-review-answer">Sua resposta: ${escape(rotulo)}</p>
         </article>
       `;
     });
