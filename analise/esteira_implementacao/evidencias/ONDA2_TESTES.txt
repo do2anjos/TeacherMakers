@@ -1,0 +1,83 @@
+ONDA 2/3 — LOGS RESUMIDOS DE VALIDAÇÃO (Agente 06)
+Data: 28/11/2026 · Branch: release/2.0-baseline-de-avaliacao · Node local: v24.22.0 · npm: 11.19.1
+Nenhum commit foi feito.
+
+=== 1) Backend: suíte completa ===
+Comando (cwd = Back): npm test -- --silent
+Env: NODE_ENV=test, JWT_SECRET=ci-test-secret
+EXIT CODE: 0
+Test Suites: 6 passed, 6 total
+Tests:       73 passed, 73 total
+Snapshots:   0 total
+Time:        4.415 s
+
+=== 2) Backend: cobertura ===
+Comando (cwd = Back): npm run test:coverage
+Env: NODE_ENV=test, JWT_SECRET=ci-test-secret
+EXIT CODE: 0
+Test Suites: 6 passed, 6 total
+Tests:       73 passed, 73 total
+Time:        4.789 s
+
+Tabela de cobertura (Jest):
+--------------------------|---------|----------|---------|---------|
+File                      | % Stmts | % Branch | % Funcs | % Lines |
+--------------------------|---------|----------|---------|---------|
+All files                 |   93.97 |    84.50 |   97.43 |   95.81 |
+ controllers              |   96.40 |    93.22 |  100.00 |   96.34 |
+  authController.js       |  100.00 |   100.00 |  100.00 |  100.00 |
+  contentController.js    |   96.96 |   100.00 |  100.00 |   96.96 |
+  diagnosticController.js |  100.00 |   100.00 |  100.00 |  100.00 |
+  progressController.js   |   93.67 |    89.74 |  100.00 |   93.58 |
+ middlewares              |  100.00 |    90.90 |  100.00 |  100.00 |
+  errorHandler.js         |  100.00 |    90.90 |  100.00 |  100.00 |
+ services                 |   92.56 |    81.28 |   96.55 |   95.39 |
+  authService.js          |  100.00 |   100.00 |  100.00 |  100.00 |
+  contentService.js       |   96.77 |    83.09 |   96.42 |  100.00 |
+  diagnosticService.js    |   87.87 |    79.03 |   96.42 |   90.97 |
+--------------------------|---------|----------|---------|---------|
+Thresholds: 8/8 arquivos instrumentados atendem aos limites de jest.config.js;
+nenhuma mensagem "does not meet threshold" foi emitida.
+
+=== 3) Frontend: harness jsdom REAL ===
+Comando: npm test --prefix Front  (node --test tests/dom.test.js)
+EXIT CODE: 0
+tests 4 | suites 0 | pass 4 | fail 0 | cancelled 0 | skipped 0 | todo 0
+  ✔ a) tmEscapeHtml produz entidades e não executa markup hostil
+  ✔ b) hydrateHeaderUser preserva o h1 próprio "Sala de Aula"
+  ✔ c) certificado.js renderiza código hostil como texto, sem <script> injetado
+  ✔ d) praticas.js com etapa.titulo hostil não cria <img onerror> no DOM
+Dependência instalada: jsdom@24.1.3 (engines node >=18 — compatível com node 22 do CI).
+Scripts carregados em window real via window.eval, na ordem:
+  api.js -> sidebar.js -> praticas.js -> certificado.js
+Stubs de INFRAESTRUTURA apenas: URL http://localhost/praticas.html?id=1,
+localStorage (token de fixture), fetch com fixtures locais e alert que lança erro.
+Nenhuma regra de negócio foi mockada; as funções reais dos scripts são chamadas.
+
+Instalação reprodutível no CI: npm ci --prefix Front → EXIT CODE 0.
+
+=== 4) Frontend: checagem de sintaxe ===
+Comando: node --check em Front/public/script/*.js
+NODE_CHECK_OK=11 NODE_CHECK_FAIL=0 TOTAL=11
+
+=== 5) Auditoria de dependências de produção ===
+Comando (cwd = Back): npm audit --omit=dev --audit-level=high
+EXIT CODE: 0 — found 0 vulnerabilities
+
+=== 6) Configuração do pré-teste (render.yaml) ===
+Verificação registrada em evidencias/BLUEPRINT_CHECK.txt:
+Back/docs/diagnostic-questions.json existe; metadata.status = approved;
+version = 1.0; 10 questões. render.yaml mantém DIAGNOSTIC_QUESTIONS_FILE=
+docs/diagnostic-questions.json (valor inalterado; segredos e sync: false intactos).
+
+=== Observações ===
+- jsdom é devDependency: `npm install` reportou 12 vulnerabilidades transitivas de dev
+  (5 moderate, 6 high, 1 critical). A política de CI cobre somente produção
+  (--omit=dev), que permanece com 0 vulnerabilidades. Nenhuma correção de devDeps
+  foi aplicada (fora do escopo desta onda).
+- Caminho `node --test tests/` não é aceito como diretório por Node 24 nesta
+  plataforma (tentou resolver `tests` como módulo). O script usa o equivalente
+  explícito `node --test tests/dom.test.js`.
+- O erro 403 do gate de onboarding NÃO expõe `code` no corpo: errorHandler
+  serializa apenas status + mensagem. O teste asserta 403 + mensagem e valida
+  `code === 'DIAGNOSTIC_REQUIRED'` condicionalmente se passar a ser serializado.

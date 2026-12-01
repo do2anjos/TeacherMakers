@@ -1,0 +1,60 @@
+AUDITORIA DE DEPENDÊNCIAS E VERIFICAÇÃO DE SINTAXE DO FRONT — AGENTE 06
+======================================================================
+Data: 28/11/2026 · Node v24.22.0 · npm 11.19.1 · Windows (win32)
+Comando idêntico nos três diretórios: npm audit --omit=dev --audit-level=high
+(política: apenas dependências de produção; falha se houver vulnerabilidade high/critical).
+
+1) RAÍZ (package.json: teachermakers-root)
+------------------------------------------
+$ cd <raiz>; npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+EXIT CODE: 0
+
+2) BACK (package.json: teachermakers-back)
+------------------------------------------
+$ cd Back; npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+EXIT CODE: 0
+
+3) FRONT (package.json: teachermakers-front)
+--------------------------------------------
+$ cd Front; npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+EXIT CODE: 0
+
+RESULTADO: 3/3 diretórios limpos, nenhuma vulnerabilidade high/critical em produção.
+ESCOPAMENTO: `--omit=dev` exclui devDependencies (jest, nodemon, supertest no Back;
+live-server no Front). Vulnerabilidades em ferramentas de desenvolvimento NÃO são
+detectadas por este comando — lacuna conhecida e aceita pela política do CI.
+Saídas brutas: %TEMP%\agente06_audit_root.txt, agente06_audit_back.txt,
+agente06_audit_front.txt (fora do repositório).
+
+
+4) VERIFICAÇÃO DE SINTAXE — Front/public/script/*.js
+----------------------------------------------------
+Comando executado na raiz (equivalente ao step "Frontend syntax check" do CI):
+
+$ scripts = Get-ChildItem -Path 'Front/public/script/*.js' | Sort-Object Name
+  foreach ($f in $scripts) { node --check $f.FullName }
+
+OK   api.js
+OK   aula.js
+OK   auth.js
+OK   certificado.js
+OK   dashboard.js
+OK   icons.js
+OK   introducao.js
+OK   praticas.js
+OK   pre-teste.js
+OK   sidebar.js
+OK   theme.js
+TOTAL=11  |  OK=11  |  FAIL=0
+
+`node --check` valida apenas sintaxe (parse), não resolução de imports nem
+comportamento em DOM. É exatamente o mesmo escopo do step de CI; não substitui
+testes de interface.
+
+NOTA DE PORTABILIDADE: o step do CI usa um loop `for ... in Front/public/script/*.js`
+em `run: |`. No ubuntu-latest o shell padrão é `bash -e`, então funciona; em
+windows-latest o shell padrão é pwsh e a sintaxe quebraria. Falta `shell: bash`
+explicitamente. Ver detalhes no relatório do Agente 06.

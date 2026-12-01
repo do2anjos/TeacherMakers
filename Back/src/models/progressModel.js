@@ -71,6 +71,20 @@ const progressModel = {
     });
   },
 
+  getQuizAnswersForAula: (userId, aulaId) => {
+    return new Promise((resolve, reject) => {
+      const query = `
+        SELECT q.id AS questao_id, COALESCE(MAX(r.acertou), 0) AS acertou
+        FROM quizzes quiz
+        JOIN questoes q ON q.quiz_id = quiz.id
+        LEFT JOIN resposta_quiz r ON r.questao_id = q.id AND r.usuario_id = ?
+        WHERE quiz.aula_id = ?
+        GROUP BY q.id
+      `;
+      db.all(query, [userId, aulaId], (err, rows) => err ? reject(err) : resolve(rows));
+    });
+  },
+
   saveRespostaQuiz: (userId, questaoId, opcaoId, acertou) => {
     return new Promise((resolve, reject) => {
       const query = `
@@ -128,12 +142,30 @@ const progressModel = {
     });
   },
 
-  createCertificado: (userId, codigo, cargaHoraria) => {
+  findCertificadoByUser: (userId, executor = db) => {
+    const query = `
+      SELECT codigo_validacao, carga_horaria, data_emissao
+      FROM certificados
+      WHERE usuario_id = ?
+      ORDER BY data_emissao DESC, id DESC
+      LIMIT 1
+    `;
+    if (executor !== db) return executor.get(query, [userId]);
     return new Promise((resolve, reject) => {
-      const query = `
-        INSERT INTO certificados (usuario_id, codigo_validacao, carga_horaria)
-        VALUES (?, ?, ?)
-      `;
+      db.get(query, [userId], (err, row) => {
+        if (err) reject(err);
+        else resolve(row);
+      });
+    });
+  },
+
+  createCertificado: (userId, codigo, cargaHoraria, executor = db) => {
+    const query = `
+      INSERT INTO certificados (usuario_id, codigo_validacao, carga_horaria)
+      VALUES (?, ?, ?)
+    `;
+    if (executor !== db) return executor.run(query, [userId, codigo, cargaHoraria]);
+    return new Promise((resolve, reject) => {
       db.run(query, [userId, codigo, cargaHoraria], function(err) {
         if (err) reject(err);
         else resolve(this.lastID);

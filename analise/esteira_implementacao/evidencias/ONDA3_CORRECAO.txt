@@ -1,0 +1,74 @@
+ONDA 3 — CICLO DE CORREÇÃO (AGENTE 03)
+Data: 28/11/2026 · Modo: correção · Nenhum commit.
+
+PROPRIEDADE EXCLUSIVA (handoff do A06)
+  Back/src/services/diagnosticService.js
+  Back/src/controllers/authController.js
+  Back/tests/integration/authFlows.test.js
+  Back/tests/integration/qualityFlows.test.js
+NÃO editados: diagnosticStability.test.js, arquivos de Front, CI, contentService.js.
+
+CORREÇÕES APLICADAS
+  REM-09 — getForUser consulta a tentativa ANTES de loadQuestionBank(); tentativa
+    'completed' com banco ausente/inválido devolve 200 com questions: [] e
+    bancoIndisponivel: true + logger.warn('diagnostic_review_bank_unavailable').
+    Erros de configuração reconhecidos por prefixo DIAGNOSTIC_CONTENT_*/DIAGNOSTIC_DRAFT_*.
+    Sem tentativa / 'in_progress': banco continua obrigatório (503 legível).
+    Checagem de versão preservada quando o banco carrega; criação/atualização
+    'in_progress' inalterada.
+  Gate — authController.completeOnboarding passou a usar
+    process.env.REQUIRE_DIAGNOSTIC_PRETEST === 'true' (igual a
+    contentService.pretesteGateAtivo(), :7). Testes de bloqueio passaram a
+    definir 'true' explicitamente e restaurar a env em finally.
+
+VALIDAÇÃO OBRIGATÓRIA — resultados medidos
+
+[1] Back — suíte completa
+  CWD: Back
+  $env:NODE_ENV='test'; $env:JWT_SECRET='ci-test-secret'; npm test -- --silent
+  Test Suites: 6 passed, 6 total
+  Tests:       77 passed, 77 total (0 falhas)
+  Snapshots:   0 total
+  EXIT=0
+  Contagem exata (npx jest --runInBand --silent --json): numTotalTests=77,
+  numPassedTests=77, numFailedTests=0, numTotalTestSuites=6, EXIT=0.
+  Por suíte: diagnosticStability=9, authFlows=18, qualityFlows=19,
+  contentFlows=16, diagnosticConfig=10, achievementsCatalog=5.
+  O teste REM-09 (diagnosticStability.test.js:338) passou SEM ALTERAÇÃO.
+  Nota: o enunciado da missão previa 75 testes (A06 registrou 74/75); o
+  worktree atual contém 77 declarações após as inclusões da ONDA 3 de A03.
+  O critério de 0 falhas foi integralmente atendido (77/77).
+
+[2] Back — cobertura
+  CWD: Back
+  $env:NODE_ENV='test'; $env:JWT_SECRET='ci-test-secret'; npm run test:coverage -- --silent
+  All files         | 93.24% stmts | 84.83% branches | 97.50% funcs | 95.12% lines
+  authController.js |   100%       |   100%          |   100%       |   100%
+  diagnosticService.js | 86.48%    | 79.86%          | 96.66%       | 89.50%
+  Testes: 77 passed, 77 total · 6 suítes · EXIT=0 (nenhum limite violado).
+  Limites aplicáveis a diagnosticService.js: stmts>=85, branches>=75,
+  funcs>=90, lines>=85 — todos atendidos.
+  Os 8 arquivos instrumentados permanecem dentro dos seus limiares.
+
+[3] Front — não regressão (raiz do repositório)
+  npm test --prefix Front
+  node --test tests/dom.test.js
+  ✔ a) tmEscapeHtml produz entidades e não executa markup hostil
+  ✔ b) hydrateHeaderUser preserva o h1 próprio "Sala de Aula"
+  ✔ c) certificado.js renderiza código hostil como texto, sem <script>
+  ✔ d) praticas.js com etapa.titulo hostil não cria <img onerror>
+  ✔ e) certificado.html não fixa "Matheus"/"M" e hidrata com o usuário da API
+  ✔ f) hydrateHeaderUser preserva o h1 próprio de aula.html e preenche placeholders
+  ✔ g) player de aula: javascript: não cria <video>; URL https permitida cria <video>
+  ✔ h) ?panel=conquistas ativa o painel correto no carrossel do dashboard
+  tests 8 · pass 8 · fail 0 · duration_ms 516.6763 · EXIT=0
+
+EVIDÊNCIA ADICIONAL DE COMPORTAMENTO (log da suíte)
+  {"attemptId":7,"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","level":"warn",
+   "message":"diagnostic_review_bank_unavailable","service":"teachermakers-api"}
+  → aviso emitido, nenhum path/stack na resposta ao cliente.
+
+ESTADO FINAL
+  Back:  77/77 OK · cobertura 8/8 limiares
+  Front: 8/8 OK
+  Commit: NÃO executado, conforme instrução.

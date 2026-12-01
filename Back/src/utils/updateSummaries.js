@@ -1,6 +1,10 @@
-require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
 const db = require('../config/database');
 const logger = require('../config/logger');
+
+// REM-19: `--dry-run` apenas planeja; `--force` autoriza sobrescrever uma descrição
+// já preenchida. Sem `--force`, a proteção anti-sobrescrita preserva o conteúdo existente.
+const dryRun = process.argv.includes('--dry-run');
+const force = process.argv.includes('--force');
 
 const dados = {
     5: {
@@ -108,25 +112,74 @@ const dados = {
     }
 };
 
-async function update() {
-    try {
-        await db.initDatabase();
-        for (const [id, item] of Object.entries(dados)) {
-            await new Promise((resolve, reject) => {
-                db.run('UPDATE aulas SET resumo = ? WHERE id = ?',
-                    [item.resumo.trim(), parseInt(id)], (erro) => {
-                    if (erro) reject(erro);
-                    else resolve();
-                });
-            });
-            logger.info(` Aula ${id} updated (resumo).`);
-        }
-        console.log(' Summaries updated successfully!');
-        process.exit(0);
-    } catch (erro) {
-        console.error(' Error updating summaries:', erro);
-        process.exit(1);
-    }
+function queryGet(sql, params) {
+    return new Promise((resolve, reject) => {
+        db.get(sql, params, (erro, linha) => erro ? reject(erro) : resolve(linha));
+    });
 }
 
-update();
+function runSql(sql, params) {
+    return new Promise((resolve, reject) => {
+        db.run(sql, params, function (erro) {
+            if (erro) reject(erro);
+            else resolve(this.changes);
+        });
+    });
+}
+
+async function update() {
+    await db.initDatabase();
+
+    // REM-19 (D-32/F-17): `aulas` não tem coluna `resumo` (database.js:151-162).
+    // O texto editorial é gravado em `descricao`, coluna real usada pela tela de aula
+    // como fonte do passo "Resumo" (aula.js: `aula.resumo || aula.descricao`).
+    const relatorio = {
+        modo: dryRun ? 'dry-run' : 'apply',
+        force,
+        coluna: 'descricao',
+        atualizadas: [],
+        preservadas: [],
+        ausentes: []
+    };
+
+    for (const [id, item] of Object.entries(dados)) {
+        const aulaId = Number.parseInt(id, 10);
+        const aula = await queryGet('SELECT titulo, descricao FROM aulas WHERE id = ?', [aulaId]);
+        if (!aula) {
+            relatorio.ausentes.push(aulaId);
+            logger.warn(` Aula ${id} não encontrada; nada foi alterado.`);
+            continue;
+        }
+
+        const preenchida = typeof aula.descricao === 'string' && aula.descricao.trim().length > 0;
+        if (preenchida && !force) {
+            relatorio.preservadas.push(aulaId);
+            logger.info(` Aula ${id} preservada (descricao já preenchida; use --force para sobrescrever).`);
+            continue;
+        }
+
+        if (!dryRun) {
+            await runSql('UPDATE aulas SET descricao = ? WHERE id = ?', [item.resumo.trim(), aulaId]);
+        }
+        relatorio.atualizadas.push(aulaId);
+        logger.info(`${dryRun ? '[DRY-RUN] ' : ''}Aula ${id} ${preenchida ? 'sobrescrita' : 'atualizada'} (descricao).`);
+    }
+
+    process.stdout.write(`${JSON.stringify(relatorio, null, 2)}\n`);
+    console.log(dryRun ? ' Dry-run concluído: nenhuma alteração foi gravada.' : ' Summaries updated successfully!');
+}
+
+function fecharBanco() {
+    return new Promise((resolve) => db.close((erro) => {
+        if (erro) console.error(' Erro ao fechar o banco:', erro);
+        resolve();
+    }));
+}
+
+update()
+    .then(fecharBanco)
+    .then(() => process.exit(0))
+    .catch((erro) => {
+        console.error(' Error updating summaries:', erro);
+        process.exit(1);
+    });

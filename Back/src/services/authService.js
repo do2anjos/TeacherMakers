@@ -1,7 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
-const logger = require('../config/logger');
 
 const SALT_ROUNDS = 10;
 const JWT_EXPIRATION = '7d';
@@ -24,7 +23,6 @@ const authService = {
       senha: senhaCriptografada
     });
 
-    logger.info(`Novo usuário registrado: ${email}`);
 
     const { senha: _, ...usuarioSemSenha } = novoUsuario;
     return usuarioSemSenha;
@@ -45,13 +43,19 @@ const authService = {
       throw erro;
     }
 
+    // Nunca deixe o jsonwebtoken lançar um erro cru (500) quando a chave estiver ausente.
+    if (!process.env.JWT_SECRET) {
+      const erro = new Error('Serviço de autenticação indisponível. Contate o suporte.');
+      erro.status = 503;
+      throw erro;
+    }
+
     const token = jwt.sign(
       { id: usuario.id, email: usuario.email },
       process.env.JWT_SECRET,
       { expiresIn: JWT_EXPIRATION }
     );
 
-    logger.info(`Usuário logado: ${email}`);
 
     const { senha: _, ...usuarioSemSenha } = usuario;
     return {

@@ -1,0 +1,394 @@
+﻿================================================================================
+CORRECAO FINAL - EVIDENCIAS DE VALIDACAO (AGENTE 12)
+Data: 2026-11-28
+Raiz: C:\Users\Matheus Pinheiro\OneDrive - Am Tech\Área de Trabalho\TeacherMakers
+HEAD: 9ff22eb (baseline; nenhum commit executado)
+================================================================================
+
+
+----- BACK - suite completa -----
+COMANDO: npm test -- --silent (NODE_ENV=test, JWT_SECRET=ci-test-secret)
+
+> teachermakers-back@1.0.0 test
+> jest --runInBand --silent
+
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database migration applied: 001_v2_progress_diagnostics_achievements","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database migration applied: 002_diagnostic_content_version","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database migration applied: 003_repair_legacy_diagnostics","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database migration applied: 004_repair_diagnostic_attempt_constraints","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database migration applied: 005_evidencia_foto_blob","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:00"}
+{"durationMs":2.27,"error":{"message":"Todos os campos são obrigatórios.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"48aec7fe-68e1-49ce-8ef3-49791a288b0f","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:00"}
+{"durationMs":113.94,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"640497af-d715-4ffe-9744-bda73be71200","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":0.88,"error":{"message":"E-mail já cadastrado no sistema.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"943bbd5c-ccc2-43b2-bcb1-2fa14abe4262","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":0.4,"error":{"message":"E-mail e senha são obrigatórios.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"86397ed2-723a-42d0-b501-b9a3c0cb4c67","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":0.77,"error":{"message":"E-mail ou senha inválidos.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"040a4580-8cfd-456f-9ead-a3a8c7887991","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":65.49,"error":{"message":"E-mail ou senha inválidos.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"ab7e395c-1fca-4f0e-910e-9280b61ba0f8","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":67.25,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"ea31480c-c5b8-4783-941f-2b76988c33fd","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":65.91,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"e475e9d5-ccbd-42de-b9fb-d0488d2887ea","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":0.45,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"4d278b18-5b37-4d9f-ab98-6e6c3eb750fa","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":132.18,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"4293ca11-ac33-4d55-a2c4-038c7688c556","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":68.82,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"933cb939-5aea-45b4-bf29-8dacc8e992fc","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":2.18,"error":{"code":"DIAGNOSTIC_REQUIRED","message":"Conclua o pré-teste diagnóstico antes de finalizar a introdução.","name":"Error"},"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"30ecd38b-6ae1-4b84-bcb6-3360df42739e","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":105.26,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"04dd90e7-96ab-468c-b128-a7b510d5872e","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":66.2,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"7e09b89e-2afb-4fb9-ba26-534371cfa063","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":7.81,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"f1da8d47-c65c-45fb-92e1-121d9ee9e9be","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":66.01,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"d9601649-683f-4888-9733-e06f87d44419","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":5.32,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"1a594ce5-619f-41c2-a01b-8274d9209089","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":65.64,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"3bbf594c-0be3-43d4-9937-0052a03ff5eb","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":1.49,"error":{"message":"Usuário não encontrado ou onboarding já concluído.","name":"Error"},"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"a206f588-69f7-428f-8982-b5d59966d39a","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":99.02,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"e1e335e8-7a19-492d-bb7e-89cbe17bc743","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:01"}
+{"durationMs":64.87,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"47e71a44-78b2-47a8-855e-ca9a174b87a9","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.71,"error":{"message":"Usuário não encontrado ou onboarding já concluído.","name":"Error"},"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"f5d9613d-18f8-493a-af31-6bce27fbe470","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":0.42,"level":"info","message":"http_request","method":"GET","path":"/health","requestId":"38de201e-ebd9-423b-9e73-f9b4bf42ef31","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":65.99,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"555c24b2-a066-4069-baa1-cb71b78beda9","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"level":"error","message":"CRITICAL: JWT_SECRET não está definido no ambiente!","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"durationMs":0.37,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos","requestId":"e8feb986-6035-40b8-83bc-2becc13ac913","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":104.32,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"391f4e14-dbaf-4c9d-ad64-709ccf8d2ba1","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":69.22,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"31bacfd4-95c6-441d-9312-070999f0eb6c","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":0.8,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos","requestId":"1c933b4e-776a-45ed-bcf1-aad86bf47858","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database migration applied: 001_v2_progress_diagnostics_achievements","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database migration applied: 002_diagnostic_content_version","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database migration applied: 003_repair_legacy_diagnostics","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database migration applied: 004_repair_diagnostic_attempt_constraints","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database migration applied: 005_evidencia_foto_blob","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:02"}
+{"durationMs":4.38,"error":{"message":"É obrigatório anexar uma imagem.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"2f245483-5d72-40c5-ae45-216b096b080b","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":2.53,"error":{"message":"O Diário de Bordo deve conter pelo menos 100 caracteres.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"8ba4edaa-0ca7-4675-abd0-a1668d11841c","service":"teachermakers-api","statusCode":422,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.34,"error":{"message":"O conteúdo do arquivo não corresponde a uma imagem válida.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"ea07d50c-a84b-401d-b9c9-2b25af5823a1","service":"teachermakers-api","statusCode":415,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":16.51,"error":{"code":"LIMIT_FILE_SIZE","message":"File too large","name":"MulterError"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"cdffb4c1-8a36-41d8-bbe4-5653a16cf983","service":"teachermakers-api","statusCode":413,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":16.2,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"895cbcff-313f-4562-8254-9fe9efb87986","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.46,"level":"info","message":"http_request","method":"GET","path":"/api/progress/evidencias/ff58b2bd-1d2c-4e24-89e0-9a619728763c/foto","requestId":"3c74c621-f8d6-4fd4-8518-0b16f88d7e24","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":7.44,"error":{"message":"Internal server error","name":"Error","stack":"Error: Falha injetada no armazenamento da evidência\n    at Object.run (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\tests\\integration\\qualityFlows.test.js:154:85)\n    at run (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\services\\progressService.js:298:40)\n    at queryRun (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\services\\progressService.js:154:32)\n    at db.withTransaction (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\config\\database.js:92:28)\n    at Object.finalizarPratica (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\services\\progressService.js:143:22)\n    at finalizarPratica (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\controllers\\progressController.js:101:25)"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"8e959a48-f6de-4472-9c03-9f76f154fcdb","service":"teachermakers-api","statusCode":500,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.96,"error":{"message":"Este módulo ainda está bloqueado. Conclua os pré-requisitos da trilha.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/2/praticas","requestId":"d993b889-e8c2-4c5a-9d68-d28bdce281f3","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":0.21,"level":"info","message":"http_request","method":"GET","path":"/api/progress/conquistas","requestId":"81c1f694-1990-4451-a725-164b7b48bdff","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.25,"level":"info","message":"http_request","method":"GET","path":"/api/progress/conquistas","requestId":"38b57c2c-3ad3-4a45-96f3-27686cfed022","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.23,"error":{"message":"ID da questão e da opção são obrigatórios.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/quiz/submit","requestId":"77612036-477a-442b-9b32-f00617d1ee08","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":2.69,"error":{"message":"Opção inválida para esta questão.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/quiz/submit","requestId":"360674fd-5a81-47b8-969c-460e461e56cb","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":6.13,"level":"info","message":"http_request","method":"POST","path":"/api/progress/quiz/submit","requestId":"b32b8fa5-bd82-4c2e-8b5d-fb526a57dbe8","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":6.15,"level":"info","message":"http_request","method":"POST","path":"/api/progress/quiz/submit","requestId":"a500dbfc-e122-4bb2-afba-1ad58dff1950","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":21.82,"level":"info","message":"http_request","method":"POST","path":"/api/progress/aula/1/complete","requestId":"390d228a-5b0f-4527-b43d-a2c91afa58a7","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.92,"error":{"message":"Aula não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/aula/999/complete","requestId":"1bd9471a-0b6c-4d0a-887c-f37d3662e997","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":2.37,"error":{"message":"Você precisa concluir todos os módulos antes de emitir o certificado.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"94a79738-c0eb-47b6-a061-cad8c3990703","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":8.49,"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"04ff8c86-fd4e-4794-acae-52a01644ec63","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.33,"level":"info","message":"http_request","method":"GET","path":"/api/progress/certificado","requestId":"5cadca5a-c12a-48c7-87df-bacf734e1ccd","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.18,"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"068b60dc-54aa-444b-9fe7-5f3d925004b9","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:02"}
+{"durationMs":1.7,"error":{"message":"Prática não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"07f9f5ce-670a-4980-80a7-16d527634e85","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.29,"error":{"message":"Diário de Bordo é obrigatório.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"78a3f038-551c-410d-a680-5d9c78726f43","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":76.69,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"7a2ea4d5-0ee9-4110-a99d-7dc0814c4b70","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":66.38,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"3ba4d464-603e-4b4a-b176-4fbb155e60b3","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:03","version":"fixture-1.0"}
+{"durationMs":8.77,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"6cae75b3-e0c9-41f1-b27b-329d9d6ec6f6","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":10.14,"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"25d72381-2d0c-424b-9d0c-505219a7912c","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":4.1,"error":{"message":"O pré-teste deste perfil já foi concluído.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"f32c4e77-0e1c-473b-b2d6-1aca8af33e68","service":"teachermakers-api","statusCode":409,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.79,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"7abfec5d-6b81-4ee7-8dd5-0fbc1a4d44d3","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":2.34,"error":{"code":"DIAGNOSTIC_REQUIRED","message":"Conclua o pré-teste diagnóstico antes de finalizar a introdução.","name":"Error"},"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"7e4732ae-2d77-44cf-86ab-e494bde71d5a","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":5.61,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"0bb018ca-4987-473c-8b77-d7161ffa93cc","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":12.25,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"2e772075-efcc-40ae-9f5a-dd06c9d7f793","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":14.99,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"45d2a3d4-0d61-4a80-87ff-28a5faecfaac","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":10.09,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"6f86f09f-aa5d-4a40-9cb1-8c3b2773dbbd","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":10.94,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"9123bce8-dc9a-4bda-8d65-b8ff46d1e16d","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.01,"level":"info","message":"http_request","method":"GET","path":"/api/progress/conquistas","requestId":"75b6b95a-2f2e-4e0d-b8e6-9c8bde0ed7df","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.05,"error":{"message":"Foto da evidência não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/progress/evidencias/token-inexistente/foto","requestId":"2650247c-0d9b-48e7-a817-8768835a88d8","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":0.93,"level":"info","message":"http_request","method":"GET","path":"/api/progress/certificado","requestId":"aae89f38-4036-40a7-ac38-c897a2c9fd27","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.31,"error":{"message":"ID da prática é obrigatório.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"1039683e-a763-4416-989e-be60ccbaa9be","service":"teachermakers-api","statusCode":400,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.7,"error":{"message":"Prática não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"30500e06-bce1-4a9b-847c-e91fd197ffb6","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":5.12,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"08d9b282-93c5-4416-967b-0c5c17741cf3","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":10.82,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"95041374-b35e-4d0b-b2ea-4cf918e3cb12","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":7.22,"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"f62e3e91-8e0c-4e70-b7a7-e00b0039919d","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":4.89,"level":"info","message":"http_request","method":"PATCH","path":"/api/auth/onboarding","requestId":"13d6d7be-a475-444a-b11a-7bb30f3bf45f","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":10.43,"level":"info","message":"http_request","method":"POST","path":"/api/progress/pratica/finish","requestId":"dbde7fb0-86cb-4543-9f8f-eb96fc02fc74","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":8.59,"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"2e8f0694-f7f9-4bab-b781-f4a001abdc92","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":22.51,"level":"info","message":"http_request","method":"POST","path":"/api/progress/certificado/emitir","requestId":"8b5e544d-9820-4d72-bc75-08a89ba03e2e","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database migration applied: 001_v2_progress_diagnostics_achievements","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database migration applied: 002_diagnostic_content_version","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database migration applied: 003_repair_legacy_diagnostics","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database migration applied: 004_repair_diagnostic_attempt_constraints","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database migration applied: 005_evidencia_foto_blob","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:03"}
+{"code":"DIAGNOSTIC_CONTENT_NOT_CONFIGURED","configuredFile":false,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"not_configured","timestamp":"2026-11-28 22:50:03"}
+{"durationMs":0.28,"level":"info","message":"http_request","method":"GET","path":"/health","requestId":"bc984d76-9dc2-4cbf-a433-3807c7be27d0","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":81.07,"level":"info","message":"http_request","method":"POST","path":"/api/auth/register","requestId":"2af4297b-0401-4bd5-86d7-22277b6f67c5","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":66.66,"level":"info","message":"http_request","method":"POST","path":"/api/auth/login","requestId":"d1dd5d25-3e32-422d-8698-93c035b602d1","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":3.46,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos","requestId":"3ea84318-43a0-4eaf-81b4-a35903496db3","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.56,"level":"info","message":"http_request","method":"GET","path":"/api/progress/conquistas","requestId":"9baaab4d-3312-4130-92f9-2571e7932271","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.62,"error":{"code":"DIAGNOSTIC_CONTENT_NOT_CONFIGURED","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"00832a65-2807-42ad-ab4b-493d95d85949","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:03"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:03","version":"test-1.0"}
+{"durationMs":8.51,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"264bf746-0801-4cff-af65-dcd876c3d038","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":1.83,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"dd58cc2b-a824-4b76-af08-38b50e928233","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":9.74,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"d8e03cac-cb54-455f-ac1d-404f6ec1dd19","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"configuredFile":true,"contentStatus":"draft","draftAuthorizationEnabled":true,"environment":"development","level":"warn","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:03","version":"0.1"}
+{"durationMs":8.13,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"eb85b17a-98fc-4dbd-b480-f736df95aa70","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:03"}
+{"durationMs":9.62,"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"7d114d08-816c-43ba-9e74-436259a3ea37","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":4.42,"error":{"message":"O pré-teste deste perfil já foi concluído.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"970c1799-1226-4ab1-beb2-70fdfb48fa6a","service":"teachermakers-api","statusCode":409,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.93,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"25dd9f40-896b-444c-8807-3a1d59bbc032","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:04","version":"test-1.0"}
+{"durationMs":7.95,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"95fe0294-8ece-4af6-83c0-a697ca0eba29","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.25,"error":{"code":"DIAGNOSTIC_ATTEMPT_INCONSISTENT","message":"Internal server error","name":"Error","stack":"Error: Não foi possível recuperar a tentativa diagnóstica deste perfil.\n    at assertAttemptBelongsToUser (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\services\\diagnosticService.js:146:19)\n    at Object.assertAttemptBelongsToUser [as getForUser] (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\services\\diagnosticService.js:240:15)\n    at get (C:\\Users\\Matheus Pinheiro\\OneDrive - Am Tech\\Área de Trabalho\\TeacherMakers\\Back\\src\\controllers\\diagnosticController.js:6:46)"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"c328be4c-2afd-4207-a30a-1e7ad492418c","service":"teachermakers-api","statusCode":500,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.17,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"8c045aae-3d78-4945-b5c5-10b6eadedfc0","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":0.75,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"feb50fa0-5af2-42d1-b526-3a7862870b71","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:04"}
+{"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","configuredFile":true,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"file_unavailable","timestamp":"2026-11-28 22:50:04"}
+{"attemptId":7,"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","level":"warn","message":"diagnostic_review_bank_unavailable","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.02,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"471028d3-95fe-43ba-b09b-d7f50618e21a","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.29,"error":{"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"09da4874-bd81-4ca0-987c-75d03377042b","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:04"}
+{"code":"DIAGNOSTIC_CONTENT_INVALID","configuredFile":true,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"invalid_contract","timestamp":"2026-11-28 22:50:04"}
+{"attemptId":7,"code":"DIAGNOSTIC_CONTENT_INVALID","level":"warn","message":"diagnostic_review_bank_unavailable","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.09,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"003e8245-4f04-4840-ae6c-4f420e670d7a","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.67,"error":{"code":"DIAGNOSTIC_CONTENT_INVALID","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"61e26531-85c3-4a52-9bc5-b2c700d90a76","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:04"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:04","version":"v2-new"}
+{"durationMs":2.21,"error":{"code":"DIAGNOSTIC_CONTENT_VERSION_MISMATCH","message":"A tentativa foi iniciada com outra versão do pré-teste. Contate a equipe responsável para preservar as respostas.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"69961433-179b-4ffc-b8d7-70831f24cd0c","service":"teachermakers-api","statusCode":409,"timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 001_v2_progress_diagnostics_achievements","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 002_diagnostic_content_version","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 003_repair_legacy_diagnostics","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 004_repair_diagnostic_attempt_constraints","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 005_evidencia_foto_blob","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"durationMs":0.34,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos","requestId":"0d39d334-3aa9-4510-a262-1293ced0ec48","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.62,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos","requestId":"b4010960-edeb-44a4-a785-011315caa15d","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.22,"error":{"code":"DIAGNOSTIC_REQUIRED","message":"Conclua o pré-teste diagnóstico antes de acessar os módulos.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/2/aulas","requestId":"c0d0c91d-0887-4175-9cb5-a03b9bfdf0f5","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.49,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/1/aulas","requestId":"9573c315-ce56-412f-8ac8-9d1c8c2352ce","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.97,"error":{"message":"Este módulo ainda está bloqueado. Conclua os pré-requisitos da trilha.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/2/aulas","requestId":"638b328c-f18a-4e71-8285-a8bbe78d8d6e","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.75,"error":{"message":"Aula não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/aulas/999","requestId":"1244db49-2b20-47eb-bbc7-d07083e7be53","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.77,"level":"info","message":"http_request","method":"GET","path":"/api/content/aulas/1","requestId":"aaa5e570-cb65-4439-93df-96980190783d","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.84,"error":{"message":"Este módulo ainda está bloqueado. Conclua os pré-requisitos da trilha.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/2/praticas","requestId":"5e637c3b-6140-4980-94ad-a5efbcbf32ec","service":"teachermakers-api","statusCode":403,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.4,"level":"info","message":"http_request","method":"GET","path":"/api/content/modulos/1/praticas","requestId":"c011a1a6-4f2c-4011-af0e-390635dea457","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":1.68,"error":{"message":"Prática não encontrada.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/content/praticas/999","requestId":"448518d8-e383-4d2a-8995-6b9ac264c17f","service":"teachermakers-api","statusCode":404,"timestamp":"2026-11-28 22:50:04"}
+{"durationMs":2.57,"level":"info","message":"http_request","method":"GET","path":"/api/content/praticas/1","requestId":"92afeae4-8540-4273-9020-e61d6e29a686","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:04"}
+{"level":"info","message":"Database migration applied: 001_v2_progress_diagnostics_achievements","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"level":"info","message":"Database migration applied: 002_diagnostic_content_version","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"level":"info","message":"Database migration applied: 003_repair_legacy_diagnostics","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"level":"info","message":"Database migration applied: 004_repair_diagnostic_attempt_constraints","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"level":"info","message":"Database migration applied: 005_evidencia_foto_blob","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:50:05"}
+{"code":"DIAGNOSTIC_CONTENT_NOT_CONFIGURED","configuredFile":false,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"not_configured","timestamp":"2026-11-28 22:50:05"}
+{"durationMs":2.29,"error":{"code":"DIAGNOSTIC_CONTENT_NOT_CONFIGURED","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"d0d3ffbb-c0bb-43f5-831e-029a2bfcbadc","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","configuredFile":true,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"file_unavailable","timestamp":"2026-11-28 22:50:05"}
+{"durationMs":2.02,"error":{"code":"DIAGNOSTIC_CONTENT_FILE_NOT_FOUND","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"c1d5a0a9-4998-4232-ae95-e1ed053243f9","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"code":"DIAGNOSTIC_CONTENT_JSON_INVALID","configuredFile":true,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"invalid_json","timestamp":"2026-11-28 22:50:05"}
+{"durationMs":1.85,"error":{"code":"DIAGNOSTIC_CONTENT_JSON_INVALID","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"c6ab4730-7bee-40c4-81ac-e2639977875b","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"1.3"}
+{"durationMs":8.97,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"1b98c486-95c3-48f8-86d5-c14c4eb01911","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"draftAuthorizationEnabled":false,"environment":"development","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"draft_not_authorized","timestamp":"2026-11-28 22:50:05","version":"0.1"}
+{"durationMs":1.94,"error":{"code":"DIAGNOSTIC_DRAFT_NOT_AUTHORIZED","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"0b220845-15b1-43fd-93a5-1c978a8dcf2f","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"code":"DIAGNOSTIC_DRAFT_BLOCKED_IN_PRODUCTION","configuredFile":true,"draftAuthorizationEnabled":true,"environment":"production","level":"error","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"draft_blocked_in_production","timestamp":"2026-11-28 22:50:05","version":"0.1"}
+{"durationMs":2,"error":{"code":"DIAGNOSTIC_DRAFT_BLOCKED_IN_PRODUCTION","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"b4249f87-ed58-4645-b140-37b60f19294b","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"draft","draftAuthorizationEnabled":true,"environment":"development","level":"warn","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"0.1"}
+{"durationMs":9.73,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"48b1e6a8-f99c-4e9e-bee5-946fa55227ad","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:05"}
+{"code":"DIAGNOSTIC_CONTENT_INVALID","configuredFile":true,"draftAuthorizationEnabled":false,"environment":"test","level":"warn","message":"diagnostic_content_configuration","service":"teachermakers-api","state":"invalid_contract","timestamp":"2026-11-28 22:50:05"}
+{"durationMs":2.42,"error":{"code":"DIAGNOSTIC_CONTENT_INVALID","message":"Internal server error","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"a3056443-3ca8-4aa3-9984-90ae1856144e","service":"teachermakers-api","statusCode":503,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"1.0"}
+{"durationMs":1.89,"error":{"message":"Responda às 10 questões antes de concluir o pré-teste.","name":"Error"},"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"86bce644-0079-4eb4-8603-2b8b7b75ce71","service":"teachermakers-api","statusCode":422,"timestamp":"2026-11-28 22:50:05"}
+{"durationMs":0.24,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"562e8d65-0e0c-48d6-8ea3-7b4c41a1d7d8","service":"teachermakers-api","statusCode":401,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"2.0"}
+{"durationMs":10.46,"level":"info","message":"http_request","method":"POST","path":"/api/diagnostic/submit","requestId":"1a4c7a11-961c-4bb4-82c4-91d75fbed47e","service":"teachermakers-api","statusCode":201,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"1.0"}
+{"durationMs":9.56,"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"edb6c82e-6288-4df1-8c9d-3ac80c90e288","service":"teachermakers-api","statusCode":200,"timestamp":"2026-11-28 22:50:05"}
+{"configuredFile":true,"contentStatus":"approved","draftAuthorizationEnabled":false,"environment":"test","level":"info","message":"diagnostic_content_configuration","questionCount":10,"service":"teachermakers-api","state":"loaded","timestamp":"2026-11-28 22:50:05","version":"2.0"}
+{"durationMs":2.31,"error":{"code":"DIAGNOSTIC_CONTENT_VERSION_MISMATCH","message":"A tentativa foi iniciada com outra versão do pré-teste. Contate a equipe responsável para preservar as respostas.","name":"Error"},"level":"info","message":"http_request","method":"GET","path":"/api/diagnostic","requestId":"196ec9ba-7940-4400-9e16-def1ebf87c9d","service":"teachermakers-api","statusCode":409,"timestamp":"2026-11-28 22:50:05"}
+node.exe : 
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 6 passed, 6 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        5.751 s, estimated 6 s
+EXIT=0
+
+----- BACK - cobertura e limiares -----
+COMANDO: npm run test:coverage
+
+> teachermakers-back@1.0.0 test:coverage
+> jest --runInBand --coverage
+
+--------------------------|---------|----------|---------|---------|---------------------------------------
+File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                     
+--------------------------|---------|----------|---------|---------|---------------------------------------
+All files                 |   93.65 |    85.57 |    97.5 |   95.34 |                                       
+ controllers              |   96.42 |    93.44 |     100 |   96.36 |                                       
+  authController.js       |     100 |      100 |     100 |     100 |                                       
+  contentController.js    |   96.96 |      100 |     100 |   96.96 | 11                                    
+  diagnosticController.js |     100 |      100 |     100 |     100 |                                       
+  progressController.js   |   93.67 |    89.74 |     100 |   93.58 | 31,70-72,125                          
+ middlewares              |     100 |     92.3 |     100 |     100 |                                       
+  errorHandler.js         |     100 |     92.3 |     100 |     100 | 18-20                                 
+ services                 |   92.17 |    82.66 |   96.66 |   94.68 |                                       
+  authService.js          |     100 |      100 |     100 |     100 |                                       
+  contentService.js       |   96.77 |    83.09 |   96.42 |     100 | 28,37-54,115,117,133-159,177-183      
+  diagnosticService.js    |    87.7 |     81.5 |   96.66 |   90.18 | 54,74,135-138,183-193,256,261,265,275 
+--------------------------|---------|----------|---------|---------|---------------------------------------
+node.exe : 
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 6 passed, 6 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        5.978 s, estimated 6 s
+Ran all test suites.
+EXIT=0
+
+----- BACK - auditoria de producao -----
+COMANDO: npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+EXIT=0
+
+----- FRONT - suite jsdom -----
+COMANDO: npm test --prefix Front
+
+> teachermakers-front@1.0.0 test
+> node --test tests/dom.test.js
+
+✔ a) tmEscapeHtml produz entidades e não executa markup hostil (53.5198ms)
+✔ b) hydrateHeaderUser preserva o h1 próprio "Sala de Aula" (33.6492ms)
+✔ c) certificado.js renderiza código hostil como texto, sem <script> injetado (12.5338ms)
+✔ d) praticas.js com etapa.titulo hostil não cria <img onerror> no DOM (13.2551ms)
+✔ e) certificado.html não fixa "Matheus"/"M" e hidrata com o usuário da API (22.6771ms)
+✔ f) hydrateHeaderUser preserva o h1 próprio de aula.html e preenche placeholders vazios (16.8057ms)
+✔ g) player de aula: javascript: não cria <video>; URL https permitida cria <video> (7.6705ms)
+✔ h) ?panel=conquistas ativa o painel correto no carrossel do dashboard (9.382ms)
+✔ i) aula.js sem tmEscapeHtml aborta a renderização do quiz (fail-closed, sem <img>/<script>) (6.9474ms)
+✔ j) aula.js com tmEscapeHtml renderiza pergunta/opção hostil como texto (8.1483ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 628.7005
+EXIT=0
+
+----- FRONT - auditoria de producao -----
+COMANDO: npm audit --prefix Front --omit=dev --audit-level=high
+found 0 vulnerabilities
+EXIT=0
+
+----- FRONT - checagem de sintaxe -----
+COMANDO: node --check em 11 scripts + 1 teste
+node --check api.js -> EXIT=0
+node --check aula.js -> EXIT=0
+node --check auth.js -> EXIT=0
+node --check certificado.js -> EXIT=0
+node --check dashboard.js -> EXIT=0
+node --check icons.js -> EXIT=0
+node --check introducao.js -> EXIT=0
+node --check praticas.js -> EXIT=0
+node --check pre-teste.js -> EXIT=0
+node --check sidebar.js -> EXIT=0
+node --check theme.js -> EXIT=0
+node --check dom.test.js -> EXIT=0
+EXIT=0
+
+----- CI - parsing do workflow -----
+COMANDO: js-yaml load(.github/workflows/backend-tests.yml)
+YAML OK
+[
+  {
+    "i": 0,
+    "wd": null
+  },
+  {
+    "i": 1,
+    "wd": null
+  },
+  {
+    "i": 2,
+    "name": "npm ci",
+    "wd": null
+  },
+  {
+    "i": 3,
+    "name": "Install frontend dependencies (jsdom harness)",
+    "wd": "."
+  },
+  {
+    "i": 4,
+    "name": "npm run test:coverage",
+    "wd": null
+  },
+  {
+    "i": 5,
+    "name": "Dependency audit (produção — Back)",
+    "wd": "Back"
+  },
+  {
+    "i": 6,
+    "name": "Dependency audit (produção — Front)",
+    "wd": "Front"
+  },
+  {
+    "i": 7,
+    "name": "Root production dependencies check (audit não aplicável na raiz)",
+    "wd": "."
+  },
+  {
+    "i": 8,
+    "name": "Frontend DOM tests (jsdom, scripts reais)",
+    "wd": "."
+  },
+  {
+    "i": 9,
+    "name": "Frontend syntax check",
+    "wd": "."
+  }
+]
+EXIT=0
+
+----- ARVORE - estado final -----
+COMANDO: git status --short (nenhum commit)
+ M .github/workflows/backend-tests.yml
+ M Back/jest.config.js
+ M Back/src/config/swagger.js
+ M Back/src/controllers/authController.js
+ M Back/src/controllers/progressController.js
+ M Back/src/middlewares/authMiddleware.js
+ M Back/src/middlewares/errorHandler.js
+ M Back/src/models/contentModel.js
+ M Back/src/models/progressModel.js
+ M Back/src/routes/authRoutes.js
+ M Back/src/routes/contentRoutes.js
+ M Back/src/routes/diagnosticRoutes.js
+ M Back/src/routes/progressRoutes.js
+ M Back/src/server.js
+ M Back/src/services/authService.js
+ M Back/src/services/diagnosticService.js
+ M Back/src/services/progressService.js
+ M Back/src/utils/migrateUploads.js
+ M Back/src/utils/updateSummaries.js
+ M Back/tests/integration/authFlows.test.js
+ M Back/tests/integration/contentFlows.test.js
+ M Back/tests/integration/diagnosticStability.test.js
+ M Back/tests/integration/qualityFlows.test.js
+ M Front/package-lock.json
+ M Front/package.json
+ M Front/public/404.html
+ M Front/public/aula.html
+ M Front/public/certificado.html
+ M Front/public/home.html
+ M Front/public/script/api.js
+ M Front/public/script/aula.js
+ M Front/public/script/certificado.js
+ M Front/public/script/dashboard.js
+ M Front/public/script/introducao.js
+ M Front/public/script/praticas.js
+ M Front/public/script/pre-teste.js
+ M Front/public/script/sidebar.js
+ M Front/public/style.css
+ M render.yaml
+?? Front/tests/
+?? analise/auditoria_implementacao/
+?? analise/esteira_implementacao/
+?? opencode.json
+EXIT=0

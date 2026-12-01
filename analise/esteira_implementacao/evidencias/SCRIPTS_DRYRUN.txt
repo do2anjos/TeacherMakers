@@ -1,0 +1,99 @@
+﻿REM-19 - SCRIPTS UTILITARIOS: EXECUCAO DRY-RUN CONTRA BANCO DE TESTE ISOLADO
+Data: 28/11/2026 (Agente 06, ONDA 3)
+Banco: C:\Users\Matheus Pinheiro\OneDrive - Am Tech\Área de Trabalho\TeacherMakers\analise\esteira_implementacao\evidencias\.tmp-rem19-db\rem19.sqlite
+Modo: somente leitura / dry-run. NENHUMA migracao destrutiva foi aplicada.
+Fixture: 7 aulas (id 5 vazia, id 6 com descricao preenchida), 4 evidencias (BLOB, /uploads/, legado ausente, caminho inseguro).
+
+=== updateSummaries.js --dry-run (anti-sobrescrita ATIVA) ===
+CMD: node Back/src/utils/updateSummaries.js --dry-run
+
+◇ injecting env (4) from Back\.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 5 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":" Aula 6 preservada (descricao já preenchida; use --force para sobrescrever).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 7 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 8 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 9 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 10 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 11 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{
+  "modo": "dry-run",
+  "force": false,
+  "coluna": "descricao",
+  "atualizadas": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "preservadas": [
+    6
+  ],
+  "ausentes": []
+}
+ Dry-run concluído: nenhuma alteração foi gravada.
+EXIT=0
+
+=== updateSummaries.js --dry-run --force (sobrescrita AUTORIZADA) ===
+CMD: node Back/src/utils/updateSummaries.js --dry-run --force
+
+◇ injecting env (4) from Back\.env // tip: ⌘ suppress logs { quiet: true }
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 5 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 6 sobrescrita (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 7 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 8 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 9 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 10 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"[DRY-RUN] Aula 11 atualizada (descricao).","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{
+  "modo": "dry-run",
+  "force": true,
+  "coluna": "descricao",
+  "atualizadas": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "preservadas": [],
+  "ausentes": []
+}
+ Dry-run concluído: nenhuma alteração foi gravada.
+EXIT=0
+
+=== migrateUploads.js (modo dry-run padrao; sem --apply) ===
+CMD: node Back/src/utils/migrateUploads.js
+
+◇ injecting env (4) from Back\.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{"level":"info","message":"Connected to the SQLite database.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{"level":"info","message":"Database schema initialized.","service":"teachermakers-api","timestamp":"2026-11-28 22:23:36"}
+{
+  "mode": "dry-run",
+  "referenced": 4,
+  "alreadyMigrated": 2,
+  "copied": 0,
+  "missing": [
+    3
+  ],
+  "unsafe": [
+    4
+  ],
+  "collisions": []
+}
+EXIT=2
+
+LEITURA DOS RESULTADOS:
+- updateSummaries: usa a coluna real "descricao" (nao existe "resumo" em aulas).
+- Sem --force: aula 6 (descricao preenchida) e preservada; com --force: 7/7 atualizacoes planejadas.
+- migrateUploads: URL BLOB /api/progress/evidencias/<token>/foto contada como alreadyMigrated (nao missing).
+- O arquivo /uploads/evidencias/antiga-migrada.png tambem e alreadyMigrated, como esperado.
+- missing=[3] e unsafe=[4] permanecem detectados; EXIT=2 e o contrato existente do script (nao e falha de execucao).
+

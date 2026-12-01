@@ -2,13 +2,19 @@ services:
   # Backend Service
   - type: web
     name: teachermakers-back
-    env: node
-    plan: free
+    runtime: node
+    plan: starter
     buildCommand: npm install && cd Back && npm install
     startCommand: cd Back && npm start
     envVars:
       - key: NODE_ENV
         value: production
+      - key: UPLOAD_MAX_BYTES
+        value: 10485760
+      - key: REQUIRE_DIAGNOSTIC_PRETEST
+        value: true
+      - key: DIAGNOSTIC_QUESTIONS_FILE
+        value: docs/diagnostic-questions.json
       - key: PORT
         value: 5000
       - key: JWT_SECRET

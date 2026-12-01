@@ -1,0 +1,25 @@
+BLUEPRINT CHECK — configuracao de conteudo do pre-teste diagnostico
+Data: 28/11/2026 · Agente 06 (onda 2/3)
+
+Comando executado (na raiz do repositorio):
+  node -e "const fs=require('fs'),p='Back/docs/diagnostic-questions.json',j=JSON.parse(fs.readFileSync(p,'utf8'));console.log(JSON.stringify({exists:fs.existsSync(p),status:j.metadata.status,version:j.metadata.version,questions:j.questions.length}))"
+
+Resultado real:
+  caminho relativo conferido: Back/docs/diagnostic-questions.json
+  existe: true
+  metadata.status: approved
+  metadata.version: 1.0
+  total de questoes: 10
+
+Conferencia cruzada com render.yaml (somente leitura; nenhum valor alterado):
+  render.yaml -> services[0].envVars[key=DIAGNOSTIC_QUESTIONS_FILE].value
+  valor configurado: docs/diagnostic-questions.json
+  resolvido a partir da raiz do backend (Back/):
+    Back/docs/diagnostic-questions.json  -> MESMO ARQUIVO conferido acima
+  status 'approved' e compativel com a politica de ambiente de producao
+  (diagnosticService.validateQuestionBank aceita 'approved' e 'draft';
+   'draft' seria bloqueado em NODE_ENV=production).
+
+Decisao: NENHUMA alteracao em render.yaml. O valor de DIAGNOSTIC_QUESTIONS_FILE
+ja estava correto; segredos (TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, JWT_SECRET)
+e campos sync: false foram preservados. Este arquivo registra apenas a validacao.

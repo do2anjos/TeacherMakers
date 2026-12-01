@@ -1,0 +1,641 @@
+{
+  "browser": "158.0.4370.45",
+  "api": "synthetic fixtures",
+  "accessibility": [
+    {
+      "page": "index.html",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "45.6pt (60.8px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section class=\"landing-hero\">",
+                      "target": [
+                        ".landing-hero"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h1>\n        Inovação na Prática: Formação em Cultura Maker e Robótica Educacional.\n      </h1>",
+              "target": [
+                "h1"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "15.0pt (20px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section class=\"landing-hero\">",
+                      "target": [
+                        ".landing-hero"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p>\n        Desenvolva competências em pensamento computacional, cultura maker e robótica através de uma metodologia que une\n        teoria e prática\n      </p>",
+              "target": [
+                ".landing-hero-content > p"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "13.2pt (17.6px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section class=\"landing-hero\">",
+                      "target": [
+                        ".landing-hero"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<a href=\"Login.html\" class=\"btn btn-outline\">\n          Já tenho conta\n        </a>",
+              "target": [
+                ".btn-outline"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-purple\">",
+                      "target": [
+                        ".card-purple"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3 class=\"landing-card-title\">Pensamento Computacional</h3>",
+              "target": [
+                ".card-purple > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.6pt (14.08px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-purple\">",
+                      "target": [
+                        ".card-purple"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p class=\"landing-card-text\">Desenvolva habilidades de resolução de problemas, decomposição e\n          abstração através de práticas estruturadas</p>",
+              "target": [
+                ".card-purple > .landing-card-text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-orange\">",
+                      "target": [
+                        ".card-orange"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3 class=\"landing-card-title\">Cultura Maker</h3>",
+              "target": [
+                ".card-orange > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.6pt (14.08px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-orange\">",
+                      "target": [
+                        ".card-orange"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p class=\"landing-card-text\">Aprenda a filosofia \"mão na massa\" e crie projetos práticos que\n          engajam seus alunos</p>",
+              "target": [
+                ".card-orange > .landing-card-text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-blue\">",
+                      "target": [
+                        ".card-blue"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3 class=\"landing-card-title\">Robótica</h3>",
+              "target": [
+                ".card-blue > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.6pt (14.08px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"card pilar-card card-blue\">",
+                      "target": [
+                        ".card-blue"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p class=\"landing-card-text\">Domine conceitos de robótica educacional e aplique em atividades\n          transformadoras</p>",
+              "target": [
+                ".card-blue > .landing-card-text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "Login.html",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "page": "Cadastro.html",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "page": "home.html",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.0pt (12px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section id=\"diagnostic-summary\" class=\"diagnostic-summary is-pending\" data-status=\"pending\" aria-labelledby=\"diagnostic-summary-title\">",
+                      "target": [
+                        "#diagnostic-summary"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"diagnostic-summary-kicker\">Avaliação Inicial</span>",
+              "target": [
+                ".diagnostic-summary-kicker"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "14.4pt (19.2px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section id=\"diagnostic-summary\" class=\"diagnostic-summary is-pending\" data-status=\"pending\" aria-labelledby=\"diagnostic-summary-title\">",
+                      "target": [
+                        "#diagnostic-summary"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h2 id=\"diagnostic-summary-title\">Pré-teste de Cultura Maker</h2>",
+              "target": [
+                "#diagnostic-summary-title"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.8pt (14.4px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section id=\"diagnostic-summary\" class=\"diagnostic-summary is-pending\" data-status=\"pending\" aria-labelledby=\"diagnostic-summary-title\">",
+                      "target": [
+                        "#diagnostic-summary"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p id=\"diagnostic-summary-description\">Registre sua linha de base diagnóstica. O pré-teste não altera seu progresso nas aulas.</p>",
+              "target": [
+                "#diagnostic-summary-description"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "aula.html?id=1",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "description": "Ensure ARIA attributes are not prohibited for an element's role",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+          "nodes": [
+            {
+              "any": [],
+              "all": [],
+              "none": [
+                {
+                  "id": "aria-prohibited-attr",
+                  "data": {
+                    "role": null,
+                    "nodeName": "div",
+                    "messageKey": "noRoleSingular",
+                    "prohibited": [
+                      "aria-label"
+                    ]
+                  },
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ],
+              "impact": "serious",
+              "html": "<div class=\"video-placeholder\" aria-label=\"Vídeo da aula ainda não disponível\"><p class=\"video-unavailable\">Vídeo ainda não disponível para esta aula.</p></div>",
+              "target": [
+                ".video-placeholder"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "praticas.html?id=1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "page": "certificado.html",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "page": "404.html",
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "tablets": [
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "diary": {
+        "left": 91.03125,
+        "right": 680.96875,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "width": 800,
+      "scrollWidth": 800,
+      "diary": {
+        "left": 92,
+        "right": 712,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "width": 834,
+      "scrollWidth": 834,
+      "diary": {
+        "left": 93.015625,
+        "right": 744.984375,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "diary": {
+        "left": 116,
+        "right": 912,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "width": 1180,
+      "scrollWidth": 1180,
+      "diary": {
+        "left": 378,
+        "right": 806,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "diary": {
+        "left": 428,
+        "right": 856,
+        "height": 100
+      },
+      "buttons": [
+        {
+          "id": "btn-next",
+          "height": 48
+        },
+        {
+          "id": "btn-prev",
+          "height": 48
+        }
+      ]
+    }
+  ],
+  "modal": {
+    "visible": true,
+    "protocol": "Prática concluída\n\nA evidência foi registrada com sucesso.\n\nProtocolo: TM-E-FIXTURE\n\nRegistrada em: 28/11/2026, 08:00:00\n\nProgresso do módulo: 100%\n\nVocê chegou ao último módulo disponível.\n\nVoltar ao Painel",
+    "keyboardContained": true,
+    "openAfterEscape": 0
+  }
+}
