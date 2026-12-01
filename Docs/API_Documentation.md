@@ -128,6 +128,10 @@ Requerem JWT. O banco é carregado somente de `DIAGNOSTIC_QUESTIONS_FILE`; camin
 Sem configuração, arquivo ausente ou JSON inválido, a API responde 503 com mensagem segura. Um banco aprovado (`metadata.status: "approved"`) pode ser carregado após validação. Um banco `draft` exige simultaneamente `NODE_ENV=development`, `DIAGNOSTIC_ALLOW_DRAFT_CONTENT=true` e o caminho explícito; o backend sempre bloqueia rascunhos em produção. O rascunho 0.1 atual é apenas para validação local e não deve ser configurado no Render. Veja `Back/docs/diagnostic-content-contract.md`.
 ### `PATCH /auth/onboarding`
 
-O onboarding pode ser concluido sem tentativa diagnostica. O pre-teste registra uma linha de base e nao altera o progresso dos modulos nem condiciona o onboarding.
+Requer JWT. Quando `REQUIRE_DIAGNOSTIC_PRETEST=true` (valor declarado no Blueprint de produção), a conclusão do onboarding exige que a tentativa diagnóstica esteja `completed`; sem ela a API responde **403** com `code: DIAGNOSTIC_REQUIRED`. Com a variável ausente ou `false`, o gate não é exigido — a regra é a mesma de `contentService.pretesteGateAtivo()`. Usuários com onboarding já concluído continuam recebendo 404. O pré-teste registra a linha de base e não altera o progresso dos módulos.
 
-As rotas de conteúdo e conclusão também aplicam as travas de acesso do módulo no backend; acesso a módulo bloqueado retorna 403.
+### `GET /progress/certificado` e `POST /progress/certificado/emitir`
+
+Ambas requerem JWT. `GET` devolve `null` em `dados` quando ainda não há certificado. `POST` é idempotente: a primeira emissão responde **201** com `jaEmitido: false`; emissões seguintes (inclusive em paralelo) respondem **200** com o mesmo `codigo` e `jaEmitido: true`. A elegibilidade considera os módulos concluídos por progresso **ou**, no módulo introdutório, por `onboarding_concluido`. O código de validação é imprevisível (`crypto.randomBytes`). Sem todos os módulos concluídos, a API responde 400 com mensagem explicativa.
+
+As rotas de conteúdo e conclusão também aplicam as travas de acesso do módulo no backend; acesso a módulo bloqueado retorna 403. Rotas autenticadas respondem **503** controlado quando `JWT_SECRET` não está configurado; em produção o processo encerra no boot com log `CRITICAL` (fail-fast).
