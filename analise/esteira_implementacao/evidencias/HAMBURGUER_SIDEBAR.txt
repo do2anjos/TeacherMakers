@@ -1,0 +1,35 @@
+Mudança solicitada: efeito de hambúrguer na sidebar (class="sidebar").
+Data: 28/11/2026. Nenhum commit realizado.
+
+Arquivos alterados:
+- Front/public/script/sidebar.js — setupSidebarToggle(): botão com 3 barras em CSS (sem dependency de icons.js), classe .open no botão (X), estado inicial por breakpoint, resize, Escape, aria-expanded/aria-label/aria-controls.
+- Front/public/style.css — .sidebar-toggle sempre visível (44x44), .hamburger com transição bars→X, recolhimento da sidebar no desktop (.dashboard-wrapper.sidebar-collapsed), slide transform no mobile, overlay z-index 199 e desativado no desktop.
+- Front/tests/dom.test.js — teste k) abre/fecha, alterna ícone, aria, classe de colapso e Escape.
+
+Comandos executados:
+  npm test --prefix Front
+  -> 12 testes, 12 aprovados, 0 falhas (inclui k) hambúrguer e l) overlay sem cinza)
+
+Ajuste posterior: usuário relatou tela acinzentada ao abrir.
+Causa: a regra desktop `.sidebar-overlay.open { display:none }` vinha ANTES da regra geral `.sidebar-overlay.open { display:block }` (mesma especificidade) e o overlay usava `background: rgba(0,0,0,.35)`.
+Correção: overlay com `background: transparent`, z-index 90 (abaixo do header, que é 100) e regra desktop com especificidade maior (`body .sidebar-overlay.open`). O clique fora continua fechando; a tela não escurece.
+
+  Get-ChildItem Front\public\script\*.js | ForEach-Object { node --check $_.FullName }
+  -> OK em todos os scripts
+
+  contagem de chaves em style.css
+  -> 705 abertas / 705 fechadas
+
+Ajuste posterior 2: usuário pediu que a sidebar comece FECHADA.
+- setupSidebarToggle(): `setOpen(false)` no carregamento e também ao cruzar breakpoint (antes era `setOpen(!eraMobile)`).
+- Teste k atualizado: estado inicial = `aria-expanded=false`, ícone de 3 barras, `.sidebar-collapsed` no wrapper desktop; clique abre (X), Escape fecha.
+- `npm test --prefix Front` -> 12/12, 0 falhas.
+
+Ajuste posterior 3: usuário pediu para remover "Aulas" da sidebar.
+- `injectSidebarMarkup()`: links finais = Jornada (home.html), Conquistas (home.html?panel=conquistas), Certificado (certificado.html).
+- Removidos o item Aulas, o `id="sidebar-link-aulas"`, a função `apontarLinkAulas()` e sua chamada no sync da API (código morto eliminado).
+- Teste m) agora afirma que a sidebar contém exatamente esses 3 rótulos, com seus hrefs, e que não existe `#sidebar-link-aulas`.
+- `npm test --prefix Front` -> 13/13, 0 falhas.
+
+Nota: o total de testes front passou de 10/10 (registrado nos pareceres A10/A11 como snapshot) para 13/13. Os relatórios históricos não foram reescritos; este arquivo registra o delta.
+Não foi possível validar visualmente a animação em navegador real neste ambiente (apenas DOM/jsdom e CSS estático).

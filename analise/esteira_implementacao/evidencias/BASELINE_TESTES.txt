@@ -1,0 +1,103 @@
+BASELINE DE TESTES E COBERTURA — AGENTE 06 (Evidências Técnicas)
+================================================================
+Data da execução: 28/11/2026 (aprox. 21:43-21:45, horário local)
+Raiz: C:\Users\Matheus Pinheiro\OneDrive - Am Tech\Área de Trabalho\TeacherMakers
+HEAD: 9ff22eb (release/2.0-baseline-de-avaliacao)
+Working tree: 21 arquivos modificados não commitados (sessão prévia) + analise/ e opencode.json não versionados.
+Ambiente: Windows (win32), Node v24.22.0, npm 11.19.1.
+Variáveis exportadas antes dos comandos: NODE_ENV=test, JWT_SECRET=ci-test-secret.
+Integridade: NENHUM teste, código-fonte ou dado de produção foi alterado. Saídas brutas capturadas
+em %TEMP%\agente06_npm_test.txt e %TEMP%\agente06_coverage.txt (fora do repositório).
+
+
+1) COMANDO — suíte completa (sem cobertura)
+--------------------------------------------
+cd Back
+$env:NODE_ENV='test'; $env:JWT_SECRET='ci-test-secret'
+npm test -- --silent
+
+Saída bruta resumida (trecho final, após os logs estruturados do Winston):
+
+> teachermakers-back@1.0.0 test
+> jest --runInBand --silent
+Test Suites: 6 passed, 6 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        7.099 s, estimated 8 s
+
+EXIT CODE: 0
+OBSERVAÇÃO: o PowerShell emitiu um "NativeCommandError" (CategoryInfo: NotSpecified)
+porque o Winston escreve logs no stderr; é ruído do host, não falha de teste —
+o exit code do Jest foi 0 e o resumo reportou 6/6 suítes e 63/63 testes.
+
+
+2) COMANDO — suíte completa com cobertura
+------------------------------------------
+cd Back
+$env:NODE_ENV='test'; $env:JWT_SECRET='ci-test-secret'
+npm run test:coverage
+
+Saída bruta resumida (tabela integral de cobertura):
+
+> teachermakers-back@1.0.0 test:coverage
+> jest --runInBand --coverage
+--------------------------|---------|----------|---------|---------|-------------------------------------
+File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+--------------------------|---------|----------|---------|---------|-------------------------------------
+All files                 |   92.09 |    82.48 |   97.43 |   94.05 |
+ controllers              |   91.55 |    88.23 |     100 |   91.39 |
+  authController.js       |     100 |      100 |     100 |   100   |
+  contentController.js    |   96.96 |      100 |     100 |   96.96 | 11
+  diagnosticController.js |     100 |      100 |     100 |   100   |
+  progressController.js   |   84.81 |    84.61 |     100 |   84.61 | 13-15,22,31,70-72,76-78,125
+ middlewares              |     100 |     90.9  |     100 |   100   |
+  errorHandler.js         |     100 |     90.9  |     100 |   100   | 20-22
+ services                 |   92.16 |    80.09 |   96.55 |   95.32 |
+  authService.js          |     100 |      100 |     100 |   100   |
+  contentService.js       |   95.96 |    80.28 |   96.42 |   100   | 28-32,37-54,115,117,133-159,177-183
+  diagnosticService.js    |   87.87 |    79.03 |   96.42 |   90.97 | 38,54,74,156-166,213,218,222,232
+--------------------------|---------|----------|---------|---------|-------------------------------------
+Test Suites: 6 passed, 6 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        7.705 s
+Ran all test suites.
+
+EXIT CODE: 0
+NENHUMA linha "Jest: Coverage for ... does not meet threshold" foi emitida.
+Arquivos instrumentados: 8. Thresholds configurados: 8 (jest.config.js:19-28).
+=> 8/8 arquivos com threshold atendido.
+
+
+3) CONFERÊNCIA ESTÁTICA INDEPENDENTE
+------------------------------------
+Contagem de `test(` por arquivo em Back/tests/integration/:
+  achievementsCatalog.test.js : 5
+  authFlows.test.js           : 11
+  contentFlows.test.js        : 16
+  diagnosticConfig.test.js    : 10
+  diagnosticStability.test.js : 8
+  qualityFlows.test.js        : 13
+  TOTAL                       : 63   (coerente com a execução)
+
+Diferença em relação ao documento 06_EVIDENCIAS_TECNICAS.md (auditoria anterior,
+HEAD 9ff22eb / working tree limpa): 62 -> 63 testes; authFlows passou de 10 para 11
+(working tree modificado). Métricas passaram de 92,21/82,22/94,19 para
+92,09/82,48/94,05 — variações esperadas pela inclusão de 1 teste e de 3 thresholds
+adicionais em jest.config.js. Os números REPRODUZIDOS nesta sessão são, portanto:
+
+  TESTES .............. 63/63 (6/6 suítes)
+  STATEMENTS .......... 92,09%
+  BRANCHES ............ 82,48%
+  FUNCTIONS ........... 97,43%
+  LINES ............... 94,05%
+  THRESHOLDS .......... 8/8 arquivos
+
+
+4) COMANDOS NÃO EXECUTADOS (registro de limite de evidência)
+-------------------------------------------------------------
+- `npm test` em Front: NÃO executado como teste válido. O script é o placeholder
+  default do npm init (`echo "Error: no test specified" && exit 1`) — ver análise
+  no relatório do Agente 06.
+- Lighthouse / Playwright / leitor de tela: NÃO executados (sem dependências,
+  artefatos ou participantes no repositório).
